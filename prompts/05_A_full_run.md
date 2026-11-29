@@ -1,0 +1,5 @@
+# A – pełny eksperyment
+
+Przeczytaj AGENTS.md i wszystkie pliki specification/ oraz konfigurację. Sprawdź git status. Pracuj po polsku, nazwy techniczne EN. Nie zmieniaj założeń po cichu, nie commituj/pushuj bez zgody. Na końcu podaj zmienione pliki, wykonane polecenia i faktyczne wyniki, otwarte problemy i warunek przejścia dalej. Zapisz własny status.
+
+Rozpocznij dopiero po GO D i potwierdzeniu użytkownika. Zweryfikuj commit po poprawkach, config i pytest. Uruchom pełny eksperyment 5×30×365 (plus 28 warmup, 84 history); bez strojenia parametrów na wyniku. Zapisz full do results/runs/full lub nowego jawnego katalogu; sprawdź 150 portfolio rekordów i 1800 SKU rekordów, 150×12×393 dziennych rekordów, klucze, bilans i zgodność sum kosztów/manifest. Jeżeli liczby niezgodne, wyjaśnij. Nie zastępuj pełnych wyników quick. Zapisz runtime, manifest, logi, dostępność plików, ewentualne braki, oraz instrukcję dla C. Nie interpretuj wstępnych wyników jako danych rzeczywistych. STOP po pełnym eksperymencie; nie edytuj raportu.

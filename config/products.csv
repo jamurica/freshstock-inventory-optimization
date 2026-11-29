@@ -1,0 +1,13 @@
+sku,name,base_demand,shelf_life_min,shelf_life_max,lead_time_days,unit_cost,supplier_id,season_amplitude,season_peak_day
+P01,Mleko świeże,180,4,6,1,2.8,D1,0.05,190
+P02,Jogurt naturalny,140,12,18,2,1.7,D1,0.08,190
+P03,Jogurt truskawkowy,110,10,14,2,1.9,D2,0.12,190
+P04,Jogurt proteinowy,70,10,16,2,3.5,D2,0.1,190
+P05,Kefir,90,8,12,1,2.3,D1,0.2,190
+P06,Maślanka,65,7,10,1,2.2,D1,0.25,190
+P07,Twaróg półtłusty,80,5,8,1,4.2,D3,0.1,350
+P08,Twaróg tłusty,45,5,8,1,4.5,D3,0.1,350
+P09,Śmietana 18%,95,10,16,2,2.6,D3,0.12,350
+P10,Serek wiejski,100,7,12,2,2.9,D2,0.08,190
+P11,Deser mleczny,60,7,12,2,2.1,D2,0.15,190
+P12,Serek homogenizowany,85,10,14,2,2.0,D2,0.12,190

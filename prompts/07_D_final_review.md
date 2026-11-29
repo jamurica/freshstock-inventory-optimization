@@ -1,0 +1,5 @@
+# D – recenzja końcowa
+
+Przeczytaj AGENTS.md i wszystkie pliki specification/ oraz konfigurację. Sprawdź git status. Pracuj po polsku, nazwy techniczne EN. Nie zmieniaj założeń po cichu, nie commituj/pushuj bez zgody. Na końcu podaj zmienione pliki, wykonane polecenia i faktyczne wyniki, otwarte problemy i warunek przejścia dalej. Zapisz własny status.
+
+Na stabilnym commicie, po pełnym eksperymencie i raporcie, sprawdź zgodność z sześcioma wytycznymi i etapami, spójność P1–P4/U1–U8/S0–S4, wyniki z CSV kontra tabelki/wykresy/PDF, zakres KPI, sparowane CI, analizę wrażliwości, ograniczenia, ryzyka i interpretację. Sprawdź manifest, brak danych z quick w raporcie, brak materiałów prywatnych w tracked files, instrukcję uruchomienia i testy; odtwórz quick do osobnej ścieżki. Sprawdź render raportu jeśli możliwe. Zapisz reviews/final_review.md z hashem, dowodami, findings i właścicielami, GO/NO-GO, listą czynności użytkownika (dane tytułowe, notacja u prowadzącego, prezentacja). Nie poprawiaj sam, nie gwarantuj oceny 5. STOP.

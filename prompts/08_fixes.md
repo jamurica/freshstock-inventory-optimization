@@ -1,0 +1,5 @@
+# Poprawki i re-review – szablon
+
+Przeczytaj AGENTS.md i wszystkie pliki specification/ oraz konfigurację. Sprawdź git status. Pracuj po polsku, nazwy techniczne EN. Nie zmieniaj założeń po cichu, nie commituj/pushuj bez zgody. Na końcu podaj zmienione pliki, wykonane polecenia i faktyczne wyniki, otwarte problemy i warunek przejścia dalej. Zapisz własny status.
+
+Wklej do sesji właściciela błędu: przeczytaj wskazany reviews/technical_review.md albo final_review.md. Dla każdej przypisanej uwagi potwierdź lub rzeczowo zakwestionuj z dowodem. Napraw wyłącznie swój zakres, dodaj test regresji jeśli kod, nie zmieniaj założeń bez zgody. Jeśli zmiana wpływa na wyniki full, oznacz wszystkie zależne wyniki/raport jako nieaktualne i wygeneruj je ponownie we właściwej kolejności. Zapisz listę findings -> zmiana -> test -> status, STOP. Po commicie użytkownik wraca do D: sprawdź poprawki względem pierwotnych findings, uruchom istotne testy, podaj zamknięte/otwarte i GO/NO-GO, bez samodzielnych modyfikacji.

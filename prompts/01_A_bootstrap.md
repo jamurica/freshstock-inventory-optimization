@@ -1,0 +1,5 @@
+# A – bootstrap (tylko przygotowanie)
+
+Przeczytaj AGENTS.md i wszystkie pliki specification/ oraz konfigurację. Sprawdź git status. Pracuj po polsku, nazwy techniczne EN. Nie zmieniaj założeń po cichu, nie commituj/pushuj bez zgody. Na końcu podaj zmienione pliki, wykonane polecenia i faktyczne wyniki, otwarte problemy i warunek przejścia dalej. Zapisz własny status.
+
+Sprawdź szkielet, spójność YAML/CSV, kontrakt i matematyczne konwencje. Sprawdź interpreter Python 3.12 i zależności .venv; nie instaluj globalnie, jeśli brakuje uprawnień, zgłoś to. Przygotuj brakujące __init__.py, ewentualnie pyproject konfigurujący pytest i minimalny run.py z trybami jako jawne niezaimplementowane funkcje. Nie generuj danych ani nie implementuj silnika. Zamroź kontrakt i zakresy agentów; jeśli wykryjesz potrzebę zmiany, przedstaw różnicę do zatwierdzenia. Ustal callable dla experiments i plots. Nie edytuj diagramów/raportu. Brama: katalogi i kontrakt gotowe, środowisko sprawdzone lub dokładnie opisany blocker, lista kolejnych kroków; STOP po bootstrapie, użytkownik robi commit i uruchamia A+B.

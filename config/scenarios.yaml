@@ -1,0 +1,21 @@
+scenarios:
+  S0:
+    policy: A
+    issue_rule: FIFO
+    proactive_alerts: false
+  S1:
+    policy: B
+    issue_rule: FIFO
+    proactive_alerts: false
+  S2:
+    policy: A
+    issue_rule: FEFO
+    proactive_alerts: false
+  S3:
+    policy: B
+    issue_rule: FEFO
+    proactive_alerts: false
+  S4:
+    policy: C
+    issue_rule: FEFO
+    proactive_alerts: true

@@ -1,0 +1,5 @@
+# A – silnik i testy
+
+Przeczytaj AGENTS.md i wszystkie pliki specification/ oraz konfigurację. Sprawdź git status. Pracuj po polsku, nazwy techniczne EN. Nie zmieniaj założeń po cichu, nie commituj/pushuj bez zgody. Na końcu podaj zmienione pliki, wykonane polecenia i faktyczne wyniki, otwarte problemy i warunek przejścia dalej. Zapisz własny status.
+
+Implementuj src/ i tests/, run.py, dane i surowe wyniki w swoim zakresie. Zacznij od modelu partii i deterministycznych testów, następnie generator CRN, prognozowanie bez leakage, A/B/C, pętlę dzienną, metryki, eksperymenty i eksporty wg kontraktu. Użyj całej metodyki, w tym momentu dostawy i granicy ważności; nie zastępuj C prostym odjęciem wszystkich krótkich partii. P4 alert bez podwójnego odejmowania, brak przyszłych losowań w politykach. Obsłuż config sensitivity w wspólnym runnerze, nie duplikuj silnika. Uruchom pytest, quick 5×2×30, sprawdź bilanse, klucze i manifest oraz zgodność CRN. Nie uruchamiaj jeszcze full, nie twórz raportu ani diagramów. Zapisz wyniki quick wyłącznie w quick. STOP po testach, przed niezależną recenzją D. Jeżeli testy nie przechodzą, podaj blocker i nie deklaruj gotowości.

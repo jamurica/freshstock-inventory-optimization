@@ -1,0 +1,75 @@
+measurement_start: '2025-01-01'
+history_days: 84
+warmup_days: 28
+measurement_days: 365
+quick_measurement_days: 30
+quick_seeds:
+- 0
+- 1
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+weekday_factors:
+- 1.15
+- 1
+- 0.95
+- 1.05
+- 1.25
+- 0.9
+- 0.7
+gamma_shape: 25
+gamma_scale: 0.04
+forecast_weeks: 8
+error_window: 28
+z: 1.645
+static_order_days: 2
+initial_stock_days: 2
+holding_cost_per_unit_day: 0.01
+ordering_cost_per_sku_order: 10
+shortage_cost_fraction: 0.35
+fill_rate_target_pct: 95
+sensitivity:
+  A1:
+    demand_multiplier: 1.2
+    from: measurement
+  A2:
+    demand_multiplier: 0.8
+    from: measurement
+  A3:
+    gamma_shape: 9
+    gamma_scale: 0.1111111111111111
+    from: measurement
+  A4:
+    lead_time_add_days: 1
+    from: warmup
+  A5:
+    shelf_life_multiplier: 0.8
+    from: warmup

@@ -1,6 +1,6 @@
 # Architektura techniczna (etap 5)
 
-Python 3.12, VS Code + Codex, .venv, NumPy/Pandas/Matplotlib/Seaborn/SciPy/PyYAML/pytest. Bez SimPy, ML, SQL, Docker, API. Nazwy plików i kolumn EN, treści PL. Repo `freshstock-inventory-optimization`, początkowo prywatne. Wersja EN dopiero po zaliczeniu.
+Python 3.13.14, VS Code + Codex, .venv, NumPy/Pandas/Matplotlib/Seaborn/SciPy/PyYAML/pytest. Bez SimPy, ML, SQL, Docker, API. Nazwy plików i kolumn EN, treści PL. Repo `freshstock-inventory-optimization`, początkowo prywatne. Wersja EN dopiero po zaliczeniu.
 
 ## Moduły i właściciele
 A: `src/data_generator.py`, `forecasting.py`, `inventory.py`, `policies.py`, `simulation.py`, `metrics.py`, `experiments.py`, `run.py`, `tests/`, `config/` (parametry niezmienne bez zgody). `analysis/` jest własnością C (używa gotowego interfejsu experiments do sensitivity; nie duplikuje silnika). B: `diagrams/source/`, `diagrams/exports/`, `report/inputs/business/`. C: `analysis/statistics.py` (import jako analysis.statistics), `visualizations.py`, `sensitivity.py`, `report/main.tex`, `sections/`, `references.bib`, `results/tables/`, `results/figures/`. D: `reviews/technical_review.md`, `final_review.md`. Wspólne pliki zamrożone po bootstrapie. Nie edytować cudzego zakresu. Cztery niezależne sesje; A i B mogą pracować równolegle. Folder wspólny nie zapewnia izolacji; jeśli ryzyko konfliktów, osobne Git worktrees i gałęzie. Użytkownik odpowiada za commity i merge.

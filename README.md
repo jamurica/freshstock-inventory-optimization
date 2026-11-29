@@ -5,14 +5,14 @@ Projekt zaliczeniowy (Informatyka stosowana, Data Science). Fikcyjna hurtownia n
 ## Start (Windows / PowerShell)
 W prywatnym repo GitHub sklonowanym do lokalnego folderu rozpakuj zawartość pakietu (nie dodatkowy poziom katalogu). Otwórz folder w VS Code. Nie nadpisuj istniejących zmian. Materiały uczelniane i dwa wcześniejsze pakiety PDF/PNG skopiuj do `materials_local/` (ignorowany przez Git). Nie są wymagane do samego uruchomienia symulacji.
 
+Wersja referencyjna to Python 3.13.14. W tym repozytorium użyj istniejącego `.venv`.
+
 ```powershell
-py -3.12 --version
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe --version
 .\.venv\Scripts\python.exe -m pip check
 git status --short
 ```
-Jeśli `py` brak, użyj `python` po sprawdzeniu wersji. Aktywacja opcjonalna: `.\.venv\Scripts\Activate.ps1`; bez aktywacji używaj pełnej ścieżki python.exe (nie zmieniaj globalnych zasad PowerShell). W VS Code wybierz interpreter `.venv`. Instalację Java/PlantUML, edytora BPMN i LaTeX przeprowadź tylko jeśli potrzebna, wg komunikatów agentów i za zgodą. Nie trzeba instalować ich teraz.
+Na nowej kopii repozytorium bez `.venv` sprawdź `py -3.13 --version`. Gdy polecenie zwróci 3.13.14, utwórz środowisko przez `py -3.13 -m venv .venv` i zainstaluj zależności przez `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Jeśli `py` jest niedostępne, użyj `python` po sprawdzeniu wersji. Aktywacja przez `.\.venv\Scripts\Activate.ps1` jest opcjonalna. W VS Code wybierz interpreter `.venv`. Instalację Java/PlantUML, edytora BPMN i LaTeX przeprowadź w razie potrzeby, wg komunikatów agentów i za zgodą.
 
 ## Kolejność agentów
 1. Zrób commit startowy (tylko pliki projektu, sprawdź gitignore). Otwórz osobną sesję A, wklej `prompts/01_A_bootstrap.md`.
@@ -23,6 +23,11 @@ Jeśli `py` brak, użyj `python` po sprawdzeniu wersji. Aktywacja opcjonalna: `.
 
 ## Docelowe polecenia (dopiero po implementacji)
 `python run.py --mode generate`, `--mode quick`, `--mode full`, `--mode sensitivity`, `--mode plots`, `python -m pytest -v`. Użyj interpretera .venv. Wyniki lokalne w results/runs; zagregowane tabele i wykresy przeznaczone do repo. Szczegóły w specyfikacji.
+
+Szkielet CLI udostępnia pomoc przez `.\.venv\Scripts\python.exe run.py --help`. Tryby zgłaszają brak implementacji. Poniższe podpisy obowiązują przy implementacji kolejnych etapów.
+
+- A udostępni `src.experiments.run_experiments(config_dir, output_dir, conditions, scenario_ids, seeds, measurement_days)` do uruchamiania wybranych warunków, scenariuszy i seedów. Wyniki zapisze w `output_dir` zgodnie z kontraktem v1.
+- C udostępni `analysis.visualizations.generate_plots(full_dir, sensitivity_dir, output_dir)` do odczytu wyników i zapisu wykresów. A zintegruje wywołanie z trybem `plots` po dostarczeniu funkcji przez C.
 
 ## Dokumentacja
 `AGENTS.md`, `specification/`, `config/`, `prompts/`. Notacja UML/BPMN do potwierdzenia u prowadzącego. Nie publikuj materiałów dydaktycznych lub danych osobowych. Po zaliczeniu planowana wersja angielska.

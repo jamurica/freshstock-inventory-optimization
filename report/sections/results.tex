@@ -37,7 +37,7 @@ Porównania S0 z S1 oraz S2 z S3 pokazują podobny wzrost kosztu po zmianie A na
 Redukcja zapasu w S1, S3 i S4 utrzymywała się w przebiegu roku. Wykres przedstawia średnią po seedach i wygładzenie z ostatnich maksymalnie siedmiu dni, aby ograniczyć wpływ tygodniowego cyklu na czytelność przebiegu.
 \diagram{inventory}{Dzienny stan portfela na koniec dnia.}{.28}
 
-Średni FR poszczególnych SKU w S4 wynosił od 98,90\% dla P06 do 99,15\% dla P01. W S0 zakres wynosił od 99,63\% dla P11 do 99,93\% dla P08. Tabele długiego formatu dostarczają rozkłady replikacji, FR, WR, koszty, błędy prognoz, zapasy, straty i stany końcowe dla każdego SKU i portfela.
+Średni FR poszczególnych SKU w S4 wynosił od 98,90\% dla P06 do 99,15\% dla P01. W S0 zakres wynosił od 99,63\% dla P11 do 99,93\% dla P08. Pliki CSV w \texttt{results/tables/} zawierają statystyki opisowe i przedziały ufności dla KPI portfela i poszczególnych SKU, a także dla sparowanych różnic. Wartości poszczególnych replikacji, oznaczone numerem seeda, znajdują się w lokalnych plikach \texttt{simulation\_results.csv} w katalogach \texttt{results/runs/full/} i \texttt{results/runs/sensitivity/}.
 \diagram{sku_fill_rate}{Średni FR według SKU i scenariusza.}{.39}
 \clearpage
 \input{sections/sensitivity_results.tex}

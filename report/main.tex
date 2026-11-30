@@ -1,6 +1,11 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+\fi
 \usepackage[polish]{babel}
 \usepackage[a4paper,margin=22mm]{geometry}
 \usepackage{amsmath,graphicx,booktabs,array}
@@ -15,9 +20,10 @@
   \includegraphics[angle=90,width=.77\textwidth,height=.85\textheight,keepaspectratio]{#1.png}
   \caption{#2}\end{figure}}
 \begin{document}
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \centering
-{\large [Nazwa uczelni i wydziału]\par}
+{\large [Politechnika Łódzka, FTIMS]\par}
 \vspace{10mm}
 {\large Modelowanie procesów biznesowych\\ Studia magisterskie, Data Science\par}
 \vfill
@@ -26,13 +32,13 @@
 {\large Studium symulacyjne dystrybutora produktów mlecznych FreshStock\par}
 \vfill
 \begin{tabular}{ll}
-Autor & [Imię i nazwisko]\\
-Numer albumu & [Numer albumu]\\
-Prowadzący & [Imię i nazwisko]\\
-Miejsce i rok & [Miejscowość i rok]
+Autor & [Jakub Mirowski]\\
+Numer albumu & [264354]\\
+Miejsce i rok & [Łódź, 2026]
 \end{tabular}
 \vfill
 \end{titlepage}
+\hypersetup{pageanchor=true}
 \tableofcontents
 \clearpage
 \section{Firma, cel i zakres}
@@ -62,8 +68,9 @@ U1 automatyzuje pobranie i konsolidację danych. U2 udostępnia zweryfikowany re
 W AS-IS planista porównuje pozycję zapasu ze stałym progiem i zamawia stałą ilość, gdy pozycja spadnie poniżej progu. Dwie partie o tej samej liczbie sztuk mają ten sam wpływ na decyzję bez względu na pozostałą ważność. Stałe parametry słabiej reagują na sezon i różnice między dniami tygodnia.
 
 W TO-BE U3 prognozuje popyt, U4 aktualizuje zapas bezpieczeństwa, a U5 oblicza zapas użyteczny w dniu dostawy i ogranicza wielkość rekomendacji. Model procesu zawiera weryfikację przez planistę. W symulacji rekomendacja jest akceptowana automatycznie.
-\diagram{p2_as_is}{P2 w wariancie AS-IS, UML.}{.32}
-\diagram{p2_to_be}{P2 w wariancie TO-BE, UML.}{.32}
+\diagram{p2_as_is}{P2 w wariancie AS-IS, UML.}{.56}
+\clearpage
+\diagram{p2_to_be}{P2 w wariancie TO-BE, UML.}{.79}
 \clearpage
 \subsection{Współpraca z dostawcą w AS-IS}
 Wysłanie zamówienia i potwierdzenie dostawcy są przepływami komunikatów między uczestnikami. Decyzja o zamówieniu zależy od relacji pozycji zapasu do progu.
@@ -77,8 +84,9 @@ Prognoza, projekcja i weryfikacja rekomendacji należą do procesu hurtowni. Kom
 Przyjęcie dostawy obejmuje kontrolę i zapis daty utraty ważności. Zamówienie sklepu uruchamia osobną ścieżkę wydania. Przy częściowej realizacji lub braku niezaspokojona ilość przepada. Niezgodności dostawy są wyjątkami procesu biznesowego pozostającymi poza symulacją.
 
 FIFO wydaje według kolejności przyjęcia. Później przyjęta partia może mieć wcześniejszą datę utraty ważności. U6 zmienia regułę na FEFO, czyli wydanie najpierw partii o najwcześniejszym terminie. Data przyjęcia i identyfikator rozstrzygają remisy. W obu wariantach wydawane są wyłącznie partie ważne.
-\diagram{p3_as_is}{P3 w wariancie AS-IS, dwa niezależne wyzwalacze, UML.}{.32}
-\diagram{p3_to_be}{P3 w wariancie TO-BE, dwa niezależne wyzwalacze, UML.}{.32}
+\diagram{p3_as_is}{P3 w wariancie AS-IS, dwa niezależne wyzwalacze, UML.}{.56}
+\clearpage
+\diagram{p3_to_be}{P3 w wariancie TO-BE, dwa niezależne wyzwalacze, UML.}{.79}
 \clearpage
 \section{P4. Nadwyżki i straty}
 W AS-IS codzienne wycofanie, utylizacja i ewidencja ujmują straty po utracie ważności. TO-BE zachowuje wycofanie i dodaje projekcję zagrożenia aktualnych partii (U7), z informacją zwrotną dla planowania (U8). Raport obejmuje zagrożone partie, prognozowane sztuki i ich wartość. Ta sama partia może wystąpić w kolejnych migawkach. Rzeczywistą stratę ewidencjonuje się przy wycofaniu.
@@ -150,7 +158,8 @@ Model przyjmuje stałe czasy pełnych dostaw, brak zamówień oczekujących ze s
 
 \section{Źródła projektowe}
 \begin{itemize}
-\item \texttt{specification/business\_specification.md} i \texttt{specification/analytical\_methodology.md} określają zakres, reguły i sposób oceny.
+\item \texttt{specification/business\_specification.md} określa zakres biznesowy.
+\item \texttt{specification/analytical\_methodology.md} określa reguły symulacji i sposób oceny.
 \item \texttt{specification/data\_contract.md} i \texttt{config/} określają dane, jednostki i parametry eksperymentu.
 \item \texttt{diagrams/} i \texttt{report/inputs/business/} zawierają formalne modele i opis biznesowy B.
 \item \texttt{results/runs/full/} i \texttt{results/runs/sensitivity/} zawierają lokalne wyniki uruchomień. Zagregowane wyniki znajdują się w \texttt{results/tables/} i \texttt{results/figures/}.

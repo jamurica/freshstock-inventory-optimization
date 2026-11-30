@@ -1,5 +1,21 @@
 # Agent C
 
+## Poprawki po recenzji końcowej
+
+**STATUS: COMPLETED w zakresie C** (2026-11-30, recenzowany commit `65681d1`).
+
+| Uwaga D | Zmiana i sprawdzenie | Status |
+| --- | --- | --- |
+| HIGH — brak PDF | Potwierdzono brak gotowego PDF na początku. Przenośny Tectonic 0.17.0, pobrany z oficjalnego wydania i zweryfikowany po SHA-256, skompilował `report/build/main.pdf`. Dodano obsługę fontów Unicode dla XeTeX, poprawiono kotwicę strony tytułowej, usunięto przepełnienie w źródłach i powiększono diagramy P2 oraz P3. Obejrzano render wszystkich 20 stron, w tym obrócone BPMN i wzory. Sprawdzono 17 z 17 wierszy tabel PDF względem CSV. Log TeX nie wykazał brakujących glifów ani przepełnień. Tectonic wypisał komunikat o konfiguracji Fontconfig i zakończył kompilację kodem 0. | C wykonał kompilację i kontrolę. Strona tytułowa zachowuje podane dane. Pole prowadzącego jest pominięte i wymaga ustalenia przed oddaniem, jeśli jest obowiązkowe. D sprawdza skład przy ponownej recenzji. |
+| LOW — opis rozkładu replikacji | `report/sections/results.tex` wskazuje agregaty i przedziały w `results/tables/` oraz obserwacje poszczególnych seedów w obu lokalnych `simulation_results.csv`. W skompilowanym PDF potwierdzono obecność nowego opisu. | Poprawione. |
+| MEDIUM — `--mode plots` | Integracja `run.py` należy do A. | Otwarte poza zakresem C. A może pracować równolegle. |
+
+Zmieniono `report/main.tex`, `report/sections/results.tex`, `report/README.md` i ten status. `report/main.tex` zawiera również dane tytułowe zastane przed pracą C. PDF jest lokalny w ignorowanym `report/build/`. Użyto `tectonic -o build --keep-logs main.tex`, skryptów kontrolnych Python z PyMuPDF i `git diff --check`. Zmiany dotyczą składu i opisu. Przebiegi full/sensitivity, kod symulacji i agregaty zachowują ważność. Test regresji kodu nie dotyczy zmian LaTeX.
+
+Można commitować poprawki jako `fix(report): resolve final review findings`. Przed dodaniem `report/main.tex` sprawdź, czy chcesz utrwalić dane strony tytułowej w historii repozytorium. Po commicie przekaż D stabilny commit i lokalny PDF zgodnie z `prompts/08_fixes.md` oraz `prompts/07_D_final_review.md`. D może sprawdzić raport po otrzymaniu tych materiałów. Werdykt całego odbioru uwzględnia również stan integracji A i wymagania tytułu.
+
+## Pierwotne przekazanie etapu C
+
 **STATUS: COMPLETED** (2026-11-30, commit bazowy 02fbede).
 
 ## Zakres i wyniki

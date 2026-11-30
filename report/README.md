@@ -24,4 +24,6 @@ New-Item -ItemType Directory -Force build | Out-Null
 latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build main.tex
 ~~~
 
-Jeśli działa samo `pdflatex`, uruchom dwa razy `pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build main.tex` z katalogu `report/`. Wynik to `report/build/main.pdf`. Sprawdź log kompilacji, liczbę stron, spis treści, wzory, czytelność diagramów UML i obróconych BPMN oraz podpisy wykresów. Założone czasy U1/U2 są prowadzone oddzielnie od kosztów symulacji.
+Jeśli działa samo `pdflatex`, uruchom dwa razy `pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build main.tex` z katalogu `report/`. Przenośny Tectonic z dostępem do pakietów LaTeX pozwala skompilować raport poleceniem `tectonic -o build --keep-logs main.tex` z tego samego katalogu. Pierwsze uruchomienie Tectonic może pobrać pakiety i fonty.
+
+Wynik to `report/build/main.pdf`. Sprawdź log kompilacji, liczbę stron, spis treści, wzory, czytelność diagramów UML i obróconych BPMN oraz podpisy wykresów. Założone czasy U1/U2 są prowadzone oddzielnie od kosztów symulacji.

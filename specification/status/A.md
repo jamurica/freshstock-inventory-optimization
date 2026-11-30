@@ -1,5 +1,17 @@
 # Agent A
 
+## Pełny eksperyment
+
+**STATUS: COMPLETED.** Przebieg z 2026-11-30 wykonano na commicie `c67ade13849b14085d6688da5ec623cee19cfde6`, po GO D i zleceniu użytkownika. Kod, testy i konfiguracja odpowiadały recenzowanemu commitowi `76013ad`. Drzewo było czyste przed uruchomieniem. SHA-256 konfiguracji to `700d7e5f024fb94c2bb466914eae6c7d17b01b668d5e33b8521d311141f4de49`.
+
+- `.\.venv\Scripts\python.exe -B -m pytest -v -p no:cacheprovider` — 11 zaliczonych testów na Pythonie 3.13.14.
+- `.\.venv\Scripts\python.exe -B run.py --mode full` — 150 przebiegów BASE (S0–S4, seedy 0–29, 365 dni pomiaru oraz po 28 dni rozgrzewki i 84 dni historii). Czas w manifeście wyniósł 88,42 s. Parametry przyjęto z konfiguracji repozytorium.
+- Walidacja przez `.\.venv\Scripts\python.exe -B -` sprawdziła schematy, klucze, wszystkie liczniki i hash w manifeście, CRN popytu i ważności dostaw, terminy dostaw oraz bilanse zapasu, popytu i zamówień w drodze. Potwierdzono 707 400 zapisów dziennych (150 × 12 × 393), 150 agregatów portfela i 1 800 agregatów SKU. Wszystkie pięć pól kosztowych KPI uzgodniono z zapisami z pomiaru przy tolerancji względnej i bezwzględnej 1e-10.
+- W `results/runs/full/` są `manifest.json` z `completed=true`, `run.log`, `validation.log` oraz sześć odczytanych CSV. Liczby wierszy to 171 720 w `demand.csv`, 141 480 w `potential_supply.csv`, 566 474 w `purchase_orders.csv`, 566 030 w `inventory_batches.csv`, 707 400 w `daily_inventory.csv` i 1 950 w `simulation_results.csv`. Wyniki i logi są lokalne i ignorowane przez Git.
+- Dwa ustalenia LOW z recenzji D dotyczą daty w manifeście i precyzji testu okna błędów. Daty początku i końca są w `run.log`. Tryb `plots` oczekuje na moduł C.
+
+Jedyny plik śledzony zmieniony w tym etapie to ten status. Można go zatwierdzić jako `docs: record FreshStock full experiment validation`. Po zatwierdzeniu przekazania uruchom C według `prompts/06_C_analysis_report.md` w tym samym katalogu roboczym. C czyta syntetyczne wyniki z `results/runs/full/` i materiały B z `report/inputs/business/` oraz `diagrams/`. Analiza wrażliwości korzysta z tego samego runnera i osobnego katalogu `results/runs/sensitivity/`. C może już rozpocząć pracę, a końcowa recenzja D czeka na jego wyniki i raport. W sesji z tym sandboxem interpreter Microsoft Store i odczyt artefaktów full wymagały wykonania poza sandboxem.
+
 ## Implementacja i quick
 
 STATUS: COMPLETED. Commit bazowy `5572e64`. Wdrożono model partii, generator CRN, prognozowanie, polityki A/B/C, alert P4, pętlę dzienną, KPI i eksporty kontraktu v1.

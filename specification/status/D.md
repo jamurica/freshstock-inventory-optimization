@@ -1,5 +1,15 @@
 # Agent D
 
+## Ponowna recenzja końcowa
+
+**STATUS: COMPLETED. GO dla raportu.**
+
+Na commicie `f9d75dab4ad1b55d49673c8303fe44238650f47d` ponowna kompilacja Tectonic odtworzyła 20 stron identycznych z lokalnym PDF pod względem tekstu i obrazu. Sprawdzono skład oraz 17 wierszy PDF względem CSV. Zamknięto HIGH dotyczące PDF i LOW dotyczące statusu obserwacji per seed. Pytest 11/11, osobny quick przeszedł kontrakt i został odrzucony jako wejście analizy, a cztery tabele i osiem wykresów odtworzyły się z identycznymi SHA-256.
+
+Otwarte pozostaje MEDIUM `--mode plots` (A, kod 1), a instrukcja raportu wymienia nieobecne pole prowadzącego (LOW, C po ustaleniu wymogu). Użytkownik potwierdza wymagania strony tytułowej, notacji i prezentacji. W razie zmiany C używa `prompts/08_fixes.md`, a D czeka na nowy PDF i commit przed ponowieniem `prompts/07_D_final_review.md`. A może działać równolegle z C. Szczegóły i status danych tytułowych są w `reviews/final_review.md`.
+
+Można commitować dwa pliki D jako `docs: record FreshStock final re-review`. Użyj `git add -- reviews/final_review.md specification/status/D.md` i sprawdź `git diff --cached --name-only`.
+
 ## Recenzja końcowa
 
 **STATUS: NEEDS_FIXES. Werdykt NO-GO do oddania.**

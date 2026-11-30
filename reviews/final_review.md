@@ -1,5 +1,26 @@
 # Recenzja końcowa FreshStock
 
+## Ponowna recenzja po poprawkach C
+
+**2026-11-30 · STATUS: COMPLETED · GO dla raportu.** Commit `f9d75dab4ad1b55d49673c8303fe44238650f47d`, czyste drzewo przed pracą. Poniższa ocena aktualizuje wcześniejszy werdykt. Udokumentowane polecenie `--mode plots` pozostaje otwarte, a ścieżka przez moduł analizy działa.
+
+| Uwaga | Zmiana, dowód i test | Status i właściciel |
+| --- | --- | --- |
+| HIGH — brak zweryfikowanego PDF | C skompilował lokalny `report/build/main.pdf`. D ponowił kompilację z wersji commitowanej przez lokalny Tectonic 0.17.0 w trybie `--only-cached -o $out --keep-logs main.tex` z katalogu `report/`. Kompilacja zakończyła się kodem 0. Wszystkie 20 stron miały identyczne rastry i tekst względem lokalnego PDF. Obejrzano arkusze wszystkich stron, w tym BPMN, UML P2/P3, wzory, tabele i wykresy. W logu brak ostrzeżeń LaTeX, przepełnień i brakujących znaków. Komunikat Fontconfig na stderr nie wpłynął na wynik. | **Zamknięte**, C/D. PDF zweryfikowany ma SHA-256 `93e634dcaa83a3eeb1cca94d7039c509b08758927160568f44285fbc61480ae8`. |
+| MEDIUM — `--mode plots` | `run.py:18–19` pozostaje bez zmian. Ponowna próba skończyła się kodem 1. `python -B -m analysis.visualizations --output-dir $out` działa i reprodukuje wszystkie pliki. | **Otwarte**, A. Nie blokuje oddania zweryfikowanego raportu. |
+| LOW — opis replikacji | `report/sections/results.tex:40` oraz strona 18 PDF wskazują agregaty i CI w `results/tables/`, a obserwacje poszczególnych seedów w lokalnych `simulation_results.csv`. | **Zamknięte**, C/D. |
+| LOW — opis strony tytułowej | `report/README.md:3` nadal wymienia pole prowadzącego, którego nie ma w `report/main.tex` i PDF. Pozostałe dane tytułowe są wypełnione. | **Otwarte**, użytkownik potwierdza wymóg, C aktualizuje instrukcję i w razie potrzeby stronę tytułową. |
+
+Zmiany od poprzedniego przeglądu obejmują źródła raportu, instrukcję i status C. Kod symulacji, konfiguracja, dane zagregowane, przypisanie P1–P4/U1–U8/S0–S4, zakres KPI, założenia i wnioski pozostają zgodne z wcześniejszą kontrolą sześciu wytycznych. Nie ma podstaw do ponawiania pełnej symulacji. Walidator analizy ponownie zaakceptował manifesty 150 przebiegów full i 300 sensitivity oraz odtworzył cztery CSV i osiem PNG o identycznych SHA-256. Porównanie ekstrakcji PDF na stronach 16, 17 i 19 z CSV potwierdziło 17 wierszy tabel, w tym sparowane CI i A1–A5. To uzupełnia wcześniejsze niezależne przeliczenie 5330 agregatów z surowych CSV.
+
+`python -B -m pytest -q -p no:cacheprovider` zaliczył 11/11 testów w 1,07 s. `python -B run.py --mode quick --output-dir $out` zapisał osobny przebieg pod `freshstock-recheck-D-b95e017c-278c-4fa8-b13f-b6fd1bb34cf2/quick` w TEMP. `verify_simulation` przeszedł, a `load_run` odrzucił ten manifest zarówno jako full, jak i sensitivity. Do ekstrakcji PDF użyto lokalnego PyMuPDF z `report/build/pdf-tool`, ponieważ import ze standardowego środowiska venv był niedostępny.
+
+`git ls-files` nie wykazał śledzonych materiałów uczelnianych, surowych przebiegów ani PDF. Śledzony `report/main.tex` zawiera imię i nazwisko oraz numer albumu wprowadzone na stronę tytułową. Dane te służą wersji do oddania. Przed ewentualnym upublicznieniem repozytorium użytkownik powinien zdecydować o udostępnianiu danych także w historii Git.
+
+Przed oddaniem użytkownik potwierdza wymóg pola prowadzącego, zakres ośmiu UML i dwóch BPMN oraz potrzebę slajdów. Do obrony dostępny jest `report/defense.md`. Jeżeli wymóg tytułu lub zakres notacji się zmieni, C przejmuje poprawki według `prompts/08_fixes.md`, a D sprawdza ponownie zmieniony PDF według `prompts/07_D_final_review.md`. A może niezależnie domknąć `plots` według prompta 08. Można commitować `reviews/final_review.md` i `specification/status/D.md` jako `docs: record FreshStock final re-review`.
+
+## Pierwotna recenzja końcowa
+
 **2026-11-30 · STATUS: NEEDS_FIXES · Werdykt NO-GO do oddania.** Treść i wyniki liczbowe mogą przejść do składu. Odbiór wymaga skompilowanego i sprawdzonego PDF z uzupełnioną stroną tytułową. Odtworzenie obliczeń nie wykazało rozbieżności wymagających ponownego uruchomienia full.
 
 Commit recenzowany `65681d1f3464c4fe1bddb9baf789ea72318037d3`. `git status --short` przed recenzją zwrócił czyste drzewo. Przeczytano `AGENTS.md`, pliki `specification/` i `config/`, źródła raportu, materiały biznesowe B i instrukcje uruchomienia.

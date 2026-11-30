@@ -1,5 +1,13 @@
 # Agent D
 
+## Ostateczny odbiór akademicki i techniczny — etap 8
+
+**STATUS: COMPLETED. Decyzja GO.** Recenzja 2026-11-30 na stabilnym commicie `91e171cb0455e923ce116f4784c305c0ce5c236d`. Wyniki i dowody są w `reviews/academic_final_review.md`. Macierz R1–R27 zawiera sześć wymagań zweryfikowanych bezpośrednio na podstawie końcowego raportu. Zamknięto 21 uwag Claude'a, O1 świadomie nie dotyczy, oba wcześniejsze techniczne LOW i MEDIUM CLI są zamknięte.
+
+Pytest 26/26, małe przebiegi quick i A6 odtworzone pod TEMP. Zgodność 12 wyników `plots` i 21 artefaktów `analysis.academic` po SHA-256. Niezależnie przeliczono A6, H3 i H4 oraz zweryfikowano A5, sparowane CI, progi, bilanse i CRN. PlantUML kod 0, BPMN 10/10 XSD/DI i importów. Porównano i obejrzano 43 strony raportu oraz osiem slajdów. Porównanie 64 wierszy tabel generowanych i 12 SKU z PDF przeszło. Bibliografia obejmuje cztery sprawdzone źródła. Objętość wynika przede wszystkim z czytelnego układu modeli, a ewentualne skróty są redakcyjne. Ocena orientacyjna 4,5–5,0, bez oficjalnej rubryki.
+
+Można commitować oba pliki D jako `docs: verify final academic revision of FreshStock`. Dodaj wyłącznie `reviews/academic_final_review.md` i `specification/status/D.md`, sprawdź indeks i zatwierdź. Dalsza praca agentów i ponowny przebieg eksperymentów nie są wymagane. Do oddania służą aktualne lokalne PDF-y w `report/build/`, a do obrony `report/defense.md`.
+
 ## Ponowna recenzja integracji CLI i README
 
 **STATUS: COMPLETED. GO dla integracji technicznej i GO do oddania w zweryfikowanym zakresie.**

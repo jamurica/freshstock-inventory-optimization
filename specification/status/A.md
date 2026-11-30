@@ -1,5 +1,40 @@
 # Agent A
 
+## Etap 8 — test stresowy A6
+
+**STATUS: COMPLETED** (2026-11-30). Bazą prac był `0b495fd`. Zakres obejmuje izolowany A6 (O2) oraz dwa techniczne ustalenia LOW dotyczące daty manifestu i testu okna błędów.
+
+- Runner `src.stress_a6` stosuje zatwierdzoną regułę `max(1, floor(0.4 × ważność bazowa))` od początku rozgrzewki. Uruchamia S0, S3 i S4 dla seedów 0–29, korzystając z istniejącego `run_experiments`. Snapshot jest publikowany razem z wynikami w nowym katalogu.
+- Kompletność wcześniejszych `full` i `sensitivity` potwierdził `analysis.statistics.load_run`. Skrót ich bazowej konfiguracji to `700d7e5f024fb94c2bb466914eae6c7d17b01b668d5e33b8521d311141f4de49`. Porównanie SHA-256 wszystkich 16 plików z obu katalogów przed i po A6 potwierdziło ich tożsamość.
+- Nowe manifesty v1 zapisują opcjonalne `started_at_utc` w ISO 8601. Manifesty archiwalne nadal przechodzą walidację BASE i A1–A5. Test prognozy bezpośrednio sprawdza SD próbki z ostatnich 28 niejednorodnych błędów podczas 29 kolejnych aktualizacji.
+
+### Wykonanie i walidacja
+
+```powershell
+.\.venv\Scripts\python.exe -B -m src.stress_a6 --output-dir results/runs/a6
+.\.venv\Scripts\python.exe -B -m pytest -v -p no:cacheprovider
+.\.venv\Scripts\python.exe -B -c "from runpy import run_path; run_path('results/runs/a6/validate_run.py')"
+```
+
+- Pełny A6 ukończył **90 przebiegów** w **58,82 s** według manifestu. Python 3.13.14. Początek UTC `2026-11-30T17:41:19+00:00`. SHA-256 czterech plików snapshotu to `3e74265567221fe75f3bc91ecd03a5fe4bd0740c29684a211b0cb68dc923e0df`. Manifest ma `completed=true`.
+- Zapisano 171 720 wierszy popytu, 141 480 potencjalnych dostaw, 362 296 zamówień, 361 945 partii, **424 440 wierszy dziennych** i **1 170 wierszy KPI** (90 portfela i 1 080 SKU). Każdy CSV przeszedł kontrolę schematu, kluczy i liczników manifestu. Kalendarz obejmuje historię 2024-09-11–2024-12-03, rozgrzewkę 2024-12-04–2024-12-31 oraz pomiar 2025-01-01–2025-12-31.
+- Wszystkie wartości popytu A6 są zgodne z BASE po `seed,day,sku`, a wszystkie losowania ważności odpowiadają zatwierdzonej transformacji. Walidacja objęła 1 080 partii początkowych, 360 865 odbiorów w terminie i 1 431 zamówień w drodze. Odtworzono z CSV FIFO/FEFO, wycofania i wydania dla każdej pozycji dziennej, z usuwaniem nieważnych partii przed sprzedażą. Uzgodniono bilanse i wszystkie pola KPI wyłącznie za dni 0–364, z tolerancją 1e-10 dla liczb zmiennoprzecinkowych.
+- Spośród 131 400 decyzji S4 w pomiarze limit ważności obniżył ilość względem rekomendacji bez limitu w 9 876 pozycjach. W 4 071 projekcjach C wycofywała dodatnią ilość do dnia planowanej dostawy. To liczba projekcji, a wpływ samego wycofania na zamówienie zależy też od pozostałego zapasu i limitu. P4 zapisał 4 628 dodatnich migawek ryzyka w układzie seed–dzień–SKU. Migawki mają znaczenie informacyjne, a ilość zamówienia wynika z polityki C. Test z wyłączonym P4 potwierdził te same zamówienia i partie.
+- Końcowy pytest zaliczył **22 testy**. Osobne uruchomienia `generate`, `quick`, `full` i `sensitivity` na małej konfiguracji zakończyły się poprawnie. `plots` odtworzył cztery tabele i osiem PNG o identycznych SHA-256 względem śledzonych plików oraz odrzucił A6 podany jako A1–A5. Testy zapisywały do katalogów tymczasowych. Windowsowy interpreter Microsoft Store wymagał w tej sesji uruchomienia poza sandboxem.
+
+### Przekazanie do C
+
+Gotowe wejścia są w `results/runs/full/`, `results/runs/sensitivity/` oraz `results/runs/a6/`. W A6 są `manifest.json`, `config_snapshot/`, `run.log`, `regression.log`, `validation.log`, skrypt `validate_run.py` i `baseline_checksums.json`. Eksport A6 ma te same kolumny CSV v1, z `condition_id=A6` i `mode=sensitivity` odziedziczonym z runnera. Porównania korzystają z tego samego `seed`, KPI mają zakres `portfolio/ALL` albo `sku/P01–P12`. Do analizy dziennej użyj `phase=measurement`. Ilości są w sztukach, koszty w PLN, a FR i WR w procentach. Pola `at_risk_*` występują tylko w S4 i opisują stan prognozowanego ryzyka w chwili migawki. Suma migawek może zliczać tę samą partię wielokrotnie. Dla A6 waliduj `config_sha256` względem `config_snapshot/` i oczekuj osobnej siatki A6/S0,S3,S4. Domyślny walidator analiz BASE/A1–A5 ma zachować swój dotychczasowy zakres. Surowe artefakty A6 są lokalne i ignorowane przez Git.
+
+Można wykonać commit `feat: add isolated shelf-life stress experiment A6` po weryfikacji zakresu indeksu:
+
+```powershell
+git add -- config/stress_a6.yaml src/experiments.py src/stress_a6.py tests/test_experiments.py tests/test_model.py tests/test_stress_a6.py specification/status/A.md
+git diff --cached --name-only
+```
+
+B może kontynuować równolegle. Po zakończeniu i commitach A i B uruchom C z `prompts/11_C_academic_revision.md` w tym samym katalogu roboczym, z dostępem do wszystkich trzech zestawów wyników.
+
 ## Końcowa integracja techniczna
 
 **STATUS: COMPLETED.** Bazą prac był `bcdaf2f`. Przed zmianami drzewo było czyste. `git ls-remote origin refs/heads/main` i `git rev-list --left-right --count HEAD...origin/main` potwierdziły ten sam commit lokalnie i na GitHubie, bez rozbieżności.

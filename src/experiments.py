@@ -5,6 +5,7 @@ import hashlib
 import json
 import platform
 from contextlib import ExitStack
+from datetime import UTC, datetime
 from importlib.metadata import version
 from math import isnan
 from pathlib import Path
@@ -37,11 +38,12 @@ SCHEMAS = {
     ),
 }
 PACKAGES = ("numpy", "pandas", "matplotlib", "seaborn", "scipy", "PyYAML", "pytest")
+CONFIG_FILES = ("products.csv", "scenarios.yaml", "simulation.yaml", "suppliers.csv")
 
 
 def config_hash(config_dir):
     digest = hashlib.sha256()
-    for name in ("products.csv", "scenarios.yaml", "simulation.yaml", "suppliers.csv"):
+    for name in CONFIG_FILES:
         digest.update(name.encode("utf-8"))
         digest.update(b"\0")
         digest.update(hashlib.sha256((config_dir / name).read_bytes()).digest())
@@ -95,6 +97,7 @@ def run_mode(config_dir, output_dir, mode):
 
 def _run(config_dir, output_dir, mode, conditions, scenario_ids, seeds, measurement_days):
     started = perf_counter()
+    started_at = datetime.now(UTC)
     initial_hash = config_hash(config_dir)
     settings, scenarios, products = load_config(config_dir)
     variants = {"BASE": {}, **settings["sensitivity"]}
@@ -152,7 +155,8 @@ def _run(config_dir, output_dir, mode, conditions, scenario_ids, seeds, measurem
             schema_version=1, mode=mode, condition_ids=conditions, scenario_ids=scenario_ids, seeds=seeds,
             history_days=settings["history_days"], warmup_days=settings["warmup_days"],
             measurement_days=measurement_days, config_sha256=initial_hash,
-            runtime_seconds=perf_counter() - started, python_version=platform.python_version(),
+            runtime_seconds=perf_counter() - started, started_at_utc=started_at.isoformat(timespec="seconds"),
+            python_version=platform.python_version(),
             package_versions={name: version(name) for name in PACKAGES}, row_counts=counts, completed=True,
         )
         (staging / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

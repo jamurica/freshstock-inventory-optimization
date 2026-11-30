@@ -1,10 +1,12 @@
 from dataclasses import replace
 from math import isnan
 from pathlib import Path
+from statistics import mean, stdev
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import yaml
 
 from src.data_generator import effective_product, generate_inputs, load_config
 from src.forecasting import Forecast
@@ -57,6 +59,22 @@ def test_forecast_same_weekday_window_and_error_order():
     assert forecast.predict(-27) == 53.5
 
 
+def test_forecast_keeps_last_28_sample_errors():
+    observed = [30 + idx ** 2 % 43 for idx in range(84)]
+    forecast = Forecast(-112, observed, weeks=8, error_window=28)
+    errors = [
+        observed[idx] - mean(observed[idx - 7 * week] for week in range(1, 9))
+        for idx in range(56, 84)
+    ]
+    assert forecast.error_sd == pytest.approx(stdev(errors))
+    for offset in range(29):
+        actual = 16 + (3 * offset ** 2) % 73
+        errors.append(actual - mean(observed[-7 * week] for week in range(1, 9)))
+        forecast.observe(-28 + offset, actual)
+        observed.append(actual)
+        assert forecast.error_sd == pytest.approx(stdev(errors[-28:]))
+
+
 def test_projection_expiry_demand_confirmed_delivery_and_no_mutation():
     batches = [Batch("old", 0, 2, 5), Batch("new", 0, 5, 2)]
     orders = [Order("known", 0, 2, 4)]
@@ -85,16 +103,18 @@ def test_recommendations_static_dynamic_and_c_cap():
     assert recommend("C", [], [Order("x", 0, 1, 3)], 0, product, forecast, settings) == 0
 
 
-def test_future_demand_and_unreceived_life_do_not_change_past(config):
+@pytest.mark.parametrize("stress", [False, True], ids=["base", "a6"])
+def test_future_demand_and_unreceived_life_do_not_change_past(config, stress):
     settings, scenarios, products = config
     products = (products[0],)
-    inputs = generate_inputs(settings, products, {}, 0, 5)
+    condition = yaml.safe_load((CONFIG / "stress_a6.yaml").read_text(encoding="utf-8")) if stress else {}
+    inputs = generate_inputs(settings, products, condition, 0, 5)
     demand = inputs.demand.copy()
     demand[-3:] += 10000
     lives = inputs.shelf_lives.copy()
     lives[-4:] += 100
-    original, _, _ = simulate(settings, products, {}, scenarios["S4"], inputs)
-    changed, _, _ = simulate(settings, products, {}, scenarios["S4"],
+    original, _, _ = simulate(settings, products, condition, scenarios["S4"], inputs)
+    changed, _, _ = simulate(settings, products, condition, scenarios["S4"],
                              replace(inputs, demand=demand, shelf_lives=lives))
     assert original[:-3] == changed[:-3]
     assert original[-3]["forecast_1d"] == changed[-3]["forecast_1d"]

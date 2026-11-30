@@ -1,6 +1,7 @@
 import csv
 import json
 from collections import Counter
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from shutil import copytree
 
@@ -38,8 +39,8 @@ def read_artifacts(path, config_dir=CONFIG):
     return manifest, tables
 
 
-def verify_simulation(path):
-    manifest, tables = read_artifacts(path)
+def verify_simulation(path, config_dir=CONFIG):
+    manifest, tables = read_artifacts(path, config_dir)
     warmup = manifest["warmup_days"]
     history = manifest["history_days"]
     days = manifest["measurement_days"]
@@ -59,7 +60,7 @@ def verify_simulation(path):
     def group(row):
         return row["condition_id"], row["scenario_id"], row["seed"], row["sku"]
 
-    with (CONFIG / "products.csv").open(encoding="utf-8", newline="") as stream:
+    with (config_dir / "products.csv").open(encoding="utf-8", newline="") as stream:
         lead_times = {row["sku"]: int(row["lead_time_days"]) for row in csv.DictReader(stream)}
     shipped = {}
     ordered, received = Counter(), Counter()
@@ -139,8 +140,12 @@ def test_generate_exports_only_inputs(tmp_path):
     config_path.write_text(yaml.safe_dump(settings), encoding="utf-8")
 
     output = tmp_path / "generate"
+    earliest = datetime.now(UTC).replace(microsecond=0)
     run_mode(config, output, "generate")
     manifest, tables = read_artifacts(output, config)
+    started_at = datetime.fromisoformat(manifest["started_at_utc"])
+    assert started_at.utcoffset() == timedelta(0)
+    assert earliest <= started_at <= datetime.now(UTC)
     assert manifest["mode"] == "generate"
     assert manifest["scenario_ids"] == []
     demand_count = 12 * (84 + 28 + 2)

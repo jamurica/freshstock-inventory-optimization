@@ -1,5 +1,15 @@
 # Agent D
 
+## Ponowna recenzja integracji CLI i README
+
+**STATUS: COMPLETED. GO dla integracji technicznej i GO do oddania w zweryfikowanym zakresie.**
+
+Commit `773f1625d597ba658dcdef3f1441f44a921eddc8`. MEDIUM zamknięte. Pytest 15/15, `plots` z istniejących danych odtworzył cztery CSV i osiem PNG z identycznymi SHA-256. CLI zwróciło kod 1 dla quick jako wejścia full i dla istniejącego wyjścia, bez zapisu. Sprawdzono liczby, ścieżki, 18 linków README oraz śledzenie i ignorowanie artefaktów w Git. Raport jest identyczny z recenzowanym `f9d75da`, więc utrzymano wcześniejszy GO. PDF pozostał lokalny.
+
+LOW dotyczą daty manifestu, precyzji testu okna błędów i opisu pola prowadzącego. Użytkownik potwierdza stronę tytułową, notację i prezentację. Jeżeli potrzebne są zmiany raportu, C korzysta z `prompts/08_fixes.md`, a D czeka na nowy PDF i commit do weryfikacji według `prompts/07_D_final_review.md`. Opcjonalne LOW dla A można obsłużyć równolegle.
+
+Można commitować `reviews/final_review.md` i `specification/status/D.md` jako `docs: close FreshStock integration review`. Przed commitem sprawdź indeks przez `git diff --cached --name-only`.
+
 ## Ponowna recenzja końcowa
 
 **STATUS: COMPLETED. GO dla raportu.**

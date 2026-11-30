@@ -1,5 +1,29 @@
 # Recenzja końcowa FreshStock
 
+## Ponowna recenzja integracji CLI i README
+
+**2026-11-30 · STATUS: COMPLETED · GO dla integracji technicznej · GO do oddania w zweryfikowanym zakresie.** Sprawdzono bieżący stabilny commit `773f1625d597ba658dcdef3f1441f44a921eddc8` jako podstawienie `<SHA>`. `git status --short` przed pracą zwrócił czyste drzewo. Przeczytano instrukcje projektu, prompty 07 i 08, poprzednią recenzję, specyfikację, konfigurację i aktualne statusy.
+
+### Zamknięte ustalenia i dowody
+
+- **MEDIUM — zamknięte, A/D.** `run.py` kieruje tryb `plots` do istniejącego `analysis.visualizations.generate_plots`. Testy w `tests/test_cli.py` obejmują przekazanie domyślnych i jawnych ścieżek, istniejące wyjście i brak wejścia. `.`.venv` użyto przez lokalny interpreter poza sandboxem. `python -B -m pytest -q -p no:cacheprovider` zakończył się kodem 0, **15 testów zaliczonych w 2,27 s**.
+- `python -B run.py --mode plots --full-dir results/runs/full --sensitivity-dir results/runs/sensitivity --output-dir $out` zakończył się kodem 0. `$out` to `freshstock-integration-D-6db3238f-6e4e-45c7-b863-e3d302e87173/plots` pod TEMP. Powstały cztery CSV i osiem PNG. `Get-FileHash` potwierdził identyczny SHA-256 dla wszystkich 12 plików względem śledzonych agregatów i wykresów.
+- Próba `--mode plots --full-dir results/runs/quick --sensitivity-dir results/runs/sensitivity --output-dir $bad` zakończyła się kodem 1 z komunikatem o niezgodnym polu manifestu `mode`. Nie powstał katalog `$bad`. Próba `--mode plots --output-dir $out` na istniejącym wyjściu zakończyła się kodem 1 z komunikatem o istniejącym katalogu. Ponowna kontrola SHA-256 potwierdziła, że wszystkie pliki wyjścia pozostały identyczne. Pełnych eksperymentów nie ponawiano.
+- **README — zweryfikowane.** Tryby i ścieżki domyślne odpowiadają `run.py`, opcje niestandardowe działają, oba opisane interfejsy mają podane sygnatury, a wszystkie 18 odnośników lokalnych wskazuje istniejące pliki lub katalogi. `Import-Csv` potwierdził S2 jako najtańszy (29 175,88 PLN), sparowaną oszczędność S0−S2 13,38 PLN z CI [−0,35; 27,10] oraz wzrost kosztu S4 o 20 269,57 PLN, przede wszystkim przez zamawianie. S4 ma zero wycofań i średni zapas 573,55 wobec 1742,59 szt. w S0. Minima FR w bazie i A1–A5 przekraczają 95%. Koszt S0−S4 w każdym warunku wrażliwości jest ujemny nawet dla maksimum po seedach. Zakres 150/300 przebiegów odpowiada konfiguracji i manifestom zaakceptowanym przez walidator.
+- `git ls-files` potwierdził cztery CSV, osiem PNG analizy, 12 źródeł diagramów i 24 eksporty, cztery pliki LaTeX i cztery moduły testów. `git check-ignore -v` potwierdził reguły dla `results/runs/`, `data/synthetic/`, `.venv/`, `report/build/` i `materials_local/`. Brak śledzonego PDF i plików z tych lokalizacji. PDF pozostał lokalny.
+
+### Otwarte LOW i decyzje
+
+| Ustalenie | Status i właściciel |
+| --- | --- |
+| Data przebiegu w manifeście | LOW. Architektura ją wymienia, kontrakt v1 jej nie wymaga. Użytkownik rozstrzyga wymóg, A wdraża po uzgodnieniu. |
+| Precyzja testu okna 28 błędów | LOW, A. Wzmocnienie testu dokładnego SD po odrzuceniu najstarszej obserwacji. Wcześniejsza niezależna walidacja potwierdziła obecne działanie. |
+| Pole prowadzącego | LOW. `report/README.md` wymienia pole, którego nie zawiera strona tytułowa. Użytkownik potwierdza wymóg z prowadzącym, C aktualizuje opis i w razie potrzeby tytuł. |
+
+`git diff --exit-code f9d75da HEAD -- report` zwrócił 0. Zachowano wcześniejszy GO dla raportu i jego 20-stronicowego PDF. Użytkownik potwierdza u prowadzącego wymogi strony tytułowej, zakres ośmiu UML i dwóch BPMN P2 oraz ewentualną prezentację. Decyzja o udostępnieniu PDF i danych tytułowych należy do użytkownika. Jeżeli wymagania prowadzącego zmienią raport, C realizuje poprawkę według `prompts/08_fixes.md`, a D sprawdza nową wersję według `prompts/07_D_final_review.md`. Opcjonalne LOW dla A mogą być obsługiwane niezależnie.
+
+Można commitować tylko `reviews/final_review.md` i `specification/status/D.md` jako `docs: close FreshStock integration review`. Użyj `git add -- reviews/final_review.md specification/status/D.md` i sprawdź indeks przez `git diff --cached --name-only`.
+
 ## Ponowna recenzja po poprawkach C
 
 **2026-11-30 · STATUS: COMPLETED · GO dla raportu.** Commit `f9d75dab4ad1b55d49673c8303fe44238650f47d`, czyste drzewo przed pracą. Poniższa ocena aktualizuje wcześniejszy werdykt. Udokumentowane polecenie `--mode plots` pozostaje otwarte, a ścieżka przez moduł analizy działa.

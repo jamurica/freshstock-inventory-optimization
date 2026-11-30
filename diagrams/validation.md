@@ -44,12 +44,12 @@ Wszystkie arkusze PDF wyrenderowano poleceniem `pdftoppm -r 144 -png -singlefile
 | --- | ---: | ---: |
 | [organization](exports/organization.pdf) | 216,2 × 50,8 | 10,33 |
 | [p1_as_is](exports/p1_as_is.pdf) | 115 × 122,1 | 10,33 |
-| [p1_as_is_bpmn](exports/p1_as_is_bpmn.pdf) | 170 × 177,8 | 9,67 |
+| [p1_as_is_bpmn](exports/p1_as_is_bpmn.pdf) | 162,6 × 196,8 | 10,33 |
 | [p1_to_be](exports/p1_to_be.pdf) | 115 × 126,7 | 10,33 |
-| [p1_to_be_bpmn](exports/p1_to_be_bpmn.pdf) | 170 × 177,8 | 9,67 |
-| [p2_as_is](exports/p2_as_is.pdf) | 159,8 × 154,5 | 10,67 |
+| [p1_to_be_bpmn](exports/p1_to_be_bpmn.pdf) | 162,6 × 196,8 | 10,33 |
+| [p2_as_is](exports/p2_as_is.pdf) | 152,4 × 128,4 | 10,33 |
 | [p2_as_is_bpmn](exports/p2_as_is_bpmn.pdf) | 255,1 × 108 | 9 |
-| [p2_to_be](exports/p2_to_be.pdf) | 190,8 × 169 | 9 |
+| [p2_to_be](exports/p2_to_be.pdf) | 210,2 × 160,2 | 10,33 |
 | [p2_to_be_bpmn](exports/p2_to_be_bpmn.pdf) | 255,1 × 166,5 | 9 |
 | [p3_as_is_issue](exports/p3_as_is_issue.pdf) | 168,7 × 142,5 | 10,67 |
 | [p3_as_is_issue_bpmn](exports/p3_as_is_issue_bpmn.pdf) | 224 × 169 | 9,67 |
@@ -67,3 +67,18 @@ Wszystkie arkusze PDF wyrenderowano poleceniem `pdftoppm -r 144 -png -singlefile
 | [process_map](exports/process_map.pdf) | 170 × 181,7 | 9,33 |
 
 Układ A4 oraz podpisy znajdują się w [indeksie](README.md#indeks-do-raportu). Pomiary dotyczą arkuszy źródłowych w skali naturalnej. Po osadzeniu rysunków trzeba zweryfikować orientację i skalę na stronach końcowego raportu.
+
+## Końcowa korekta redakcyjna
+
+Względem `74719ad` zmieniono układ sześciu rysunków P1 i P2. Aktualne wymiary arkuszy są uwzględnione w tabeli powyżej. Kontrola PlantUML, XSD/DI i import bpmn-js przeszły. Porównanie XML poza BPMN DI oraz porównanie ról, czynności i przypisania ścieżek do warunków UML potwierdziły zgodność modeli z wersją bazową.
+
+Próbny raport skompilowano Tectonicem do katalogu tymczasowego. Po rasteryzacji obejrzano sześć zmienionych stron. Numeracja rysunków i 43 strony zostały zachowane. Tekst pozostałych 37 stron jest identyczny. Rozmiary poniżej dotyczą grafiki po osadzeniu w raporcie i pomiaru `pdftohtml -xml -i -zoom 3`.
+
+| Rysunek | Strona pliku PDF | Najmniejsza etykieta przed → po (pt) |
+| --- | ---: | ---: |
+| 5 – P2 AS-IS, UML | 9 | 11 → 11,33 |
+| 6 – P2 TO-BE, UML | 10 | 8,33 → 10 |
+| 7 – P2 AS-IS, BPMN | 11 | 9 → 9 |
+| 8 – P2 TO-BE, BPMN | 12 | 8,33 → 8,33 |
+| 22 – P1 AS-IS, BPMN | 36 | 9,67 → 10,67 |
+| 23 – P1 TO-BE, BPMN | 37 | 9,67 → 10,67 |

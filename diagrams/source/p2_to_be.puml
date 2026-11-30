@@ -1,9 +1,24 @@
 @startuml p2_to_be
 !include activity_style.iuml
+skinparam defaultFontSize 19
+skinparam TitleFontSize 20
+skinparam swimlaneTitleFontSize 19
+<style>
+activityDiagram {
+  activity {
+    Padding 6
+    FontSize 19
+  }
+  arrow {
+    FontSize 19
+    LineThickness 1.4
+  }
+}
+</style>
 title P2 / TO-BE
-|System| System wspierający
+|#F4F8FC|System| System wspierający
 |Planning| Planowanie i zakupy
-|Supplier| Dostawca
+|#F4F8FC|Supplier| Dostawca
 |System|
 start
 :Wczytaj dane P1 i informację P4;
@@ -12,11 +27,11 @@ start
 :Oblicz q z limitem ważności (U5);
 |Planning|
 :Zweryfikuj rekomendację;
-if () then ([q > 0 i zgoda])
-  :Wyślij zamówienie q;
-else ([q = 0 lub odrzucono])
+if () then ([q = 0 lub odrzucono])
   :Zakończ cykl\nbez zamówienia;
   stop
+else ([q > 0 i zgoda])
+  :Wyślij zamówienie q;
 endif
 |Supplier|
 :Rozpatrz zamówienie;

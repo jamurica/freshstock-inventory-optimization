@@ -1,17 +1,32 @@
 @startuml p2_as_is
 !include activity_style.iuml
+skinparam defaultFontSize 19
+skinparam TitleFontSize 20
+skinparam swimlaneTitleFontSize 19
+<style>
+activityDiagram {
+  activity {
+    Padding 6
+    FontSize 19
+  }
+  arrow {
+    FontSize 19
+    LineThickness 1.4
+  }
+}
+</style>
 title P2 / AS-IS
 |Planning| Planowanie i zakupy
-|Supplier| Dostawca
+|#F4F8FC|Supplier| Dostawca
 |Planning|
 start
 :Wczytaj dane P1;
 :Wyznacz IP, odczytaj s i Q (A);
-if () then ([IP < s])
-  :Wyślij zamówienie Q;
-else ([IP ≥ s])
+if () then ([IP ≥ s])
   :Zakończ cykl\nbez zamówienia;
   stop
+else ([IP < s])
+  :Wyślij zamówienie Q;
 endif
 |Supplier|
 :Rozpatrz zamówienie;

@@ -47,3 +47,21 @@ git diff --cached --name-only
 Po sprawdzeniu listy plików utwórz commit B. Zadanie A jest ukończone i zapisane w commicie `d9f7a79`, więc po commicie B można uruchomić **C** z `prompts/11_C_academic_revision.md`. Przekaż mu indeks, opis i protokół. C zastępuje historyczny opis zakresu notacji w raporcie informacją o komplecie 8 UML i 8 BPMN, składa aneks w tym samym PDF i kontroluje położenie oraz rozmiar grafik po osadzeniu. Pomiar 9,0–10,7 pt dotyczy naturalnej skali dostarczonych arkuszy.
 
 Commit i push nie zostały wykonane.
+
+## Końcowa korekta redakcyjna diagramów
+
+**STATUS: COMPLETED.** Baza `74719ad`, 2026-11-30.
+
+| Rysunki | Zmienione źródła w `diagrams/source/` | Eksporty PDF/SVG/PNG w `diagrams/exports/` | Poprawka |
+| --- | --- | --- | --- |
+| 5 i 6, UML P2 | `p2_as_is.puml`, `p2_to_be.puml` | `p2_as_is`, `p2_to_be` | Większy tekst, mocniejsze linie i wyróżnienie torów. Dodatnia ścieżka zamówienia jest bliżej toru dostawcy. |
+| 22 i 23, BPMN P1 | `p1_as_is.bpmn`, `p1_to_be.bpmn` | `p1_as_is_bpmn`, `p1_to_be_bpmn` | Zwężono pule, wyrównano połączenia obiektów danych i zwiększono odstępy na głównej ścieżce i w pętli korekty. |
+| 7 i 8, BPMN P2 | `p2_as_is.bpmn`, `p2_to_be.bpmn` | `p2_as_is_bpmn`, `p2_to_be_bpmn` | Rozsunięto etykiety warunku, potwierdzenia i upływu terminu od elementów oraz strzałek w ich sąsiedztwie. |
+
+Uaktualniono wymiary i pomiary w [protokole walidacji](../../diagrams/validation.md). Status znajduje się w tym pliku. Zestaw nadal obejmuje 8 UML i 8 logicznych modeli BPMN we wszystkich stanach P1–P4.
+
+PlantUML `-checkonly` zwrócił kod 0. `validate_bpmn.ps1` zaliczył 10/10 plików XSD/DI, a `render_bpmn.ps1` zaimportował je bez ostrzeżeń. Porównanie z bazą wykazało zgodność czynności, ról i przejść UML oraz identyczną treść modeli BPMN poza DI. `render_pdf.ps1` odtworzył sześć wektorowych arkuszy. Tectonic `--only-cached --keep-logs --outdir <TEMP> main.tex` skompilował 43 strony. Obejrzano strony 9–12 oraz 36–37 po renderze Popplerem. Ich podpisy zachowały numery. Tekst pozostałych 37 stron jest identyczny. Osadzone etykiety Rys. 6 wzrosły z około 8,33 do 10 pt, a Rys. 22 i 23 z 9,67 do 10,67 pt. W BPMN P2 poprawiono odstępy przy zachowanej skali. `git diff --check` przeszedł.
+
+Dostępny lokalnie plik recenzji Claude odnosi się do wersji sprzed etapu 8. Zakres korekty oparto na liście użytkownika, aktualnym raporcie i końcowej recenzji D. Próbna kompilacja pozostała w katalogu tymczasowym.
+
+Pakiet jest gotowy do commita `fix: improve readability of P1 and P2 diagrams`. Dodaj wyłącznie `diagrams/` i `specification/status/B.md` oraz sprawdź `git diff --cached --name-only`. C może przejść do końcowej redakcji raportu i prezentacji, korzystając z tych samych nazw plików PDF. Do tej rundy użyj `prompts/08_fixes.md` jako szablonu z zakresem ograniczonym do redakcji. C nie musi czekać na prace A. Commit i push pozostają po stronie użytkownika.

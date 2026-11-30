@@ -1,6 +1,22 @@
 # Agent A
 
-Status na 2026-11-30. Bootstrap ukończony. Oczekuje na zatwierdzenie kolejnego etapu i commit użytkownika. Commit bazowy `c965d52`.
+## Implementacja i quick
+
+STATUS: COMPLETED. Commit bazowy `5572e64`. Wdrożono model partii, generator CRN, prognozowanie, polityki A/B/C, alert P4, pętlę dzienną, KPI i eksporty kontraktu v1.
+
+- Zmienione pliki A to `run.py`, `src/inventory.py`, `src/data_generator.py`, `src/forecasting.py`, `src/policies.py`, `src/simulation.py`, `src/metrics.py`, `src/experiments.py`, `tests/test_inventory.py`, `tests/test_model.py`, `tests/test_experiments.py` i ten status. Wyniki quick są lokalne, w ignorowanym `results/runs/quick/`.
+- `git status --short` przed pracą wskazał czyste drzewo. Pod koniec pojawiły się także równoległe pliki w `diagrams/`, poza zmianami A. `git diff --check` zakończyło się poprawnie.
+- `.\.venv\Scripts\python.exe -m pytest -v` zakończyło się wynikiem 11/11. Testy eksperymentów obejmują krótki przebieg A4/A5 i eksport samych wejść na pomniejszonej konfiguracji testowej.
+- `.\.venv\Scripts\python.exe run.py --mode quick` zapisało pięć scenariuszy, seedy 0 i 1, 84 dni historii, 28 rozgrzewki i 30 pomiaru. Manifest ma `completed=true` i zgodny skrót konfiguracji. Zapisano 3408 rekordów popytu, 1392 losowania ważności, 5518 zamówień, 5484 partie, 6960 zapisów dziennych i 130 wierszy KPI.
+- Funkcja `verify_simulation` z `tests/test_experiments.py` sprawdziła bezpośrednio pliki quick. Potwierdziła schematy, klucze, liczniki manifestu, wspólny popyt i wspólne losowania ważności dla zrealizowanych zamówień, bilanse zapasu i popytu, ciągłość stanów, terminy dostaw i zamówienia w drodze.
+- Dla polityki A wyeksportowana prognoza jednodniowa to stała średnia z dostępnej historii. Runner wymaga nowego katalogu docelowego i publikuje kompletny zestaw z manifestem po zakończeniu zapisu. Do powtórzenia quick użyj `--output-dir results/runs/quick/review` lub innego nowego katalogu quick przeznaczonego na odtworzenie.
+- Pełne przebiegi pozostają na kolejny etap. `plots` oczekuje na interfejs C. Rozbieżność dotycząca daty w manifeście pozostaje otwarta. Zapis obejmuje pola zamrożonego kontraktu v1.
+
+Można wykonać commit zmian A. Proponowana nazwa to `feat: implement FreshStock inventory simulation`. B może nadal pracować równolegle. Po zakończeniu B i commicie obejmującym oba zakresy uruchom D z `prompts/04_D_technical_review.md` na stabilnym commicie. Z pełnym eksperymentem należy poczekać na recenzję techniczną i rozwiązanie wskazanych blokerów.
+
+## Bootstrap
+
+Bootstrap ukończono 2026-11-30 na bazie commita `c965d52`.
 
 ## Zmiany
 

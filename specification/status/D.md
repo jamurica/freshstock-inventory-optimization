@@ -1,5 +1,19 @@
 # Agent D
 
+## Recenzja końcowa
+
+**STATUS: NEEDS_FIXES. Werdykt NO-GO do oddania.**
+
+Recenzja 2026-11-30 na commicie `65681d1f3464c4fe1bddb9baf789ea72318037d3`. Zmieniono `reviews/final_review.md` i ten status.
+
+- Pytest zaliczył 11 z 11 testów. Nowy quick w TEMP przeszedł walidację kontraktu i został odrzucony przez analizę jako wejście full oraz sensitivity.
+- Potwierdzono manifesty 150 przebiegów full i 300 sensitivity. Odtworzono cztery tabele i osiem wykresów z identycznymi skrótami SHA-256. Niezależnie przeliczono 5330 wierszy agregatów i CI t oraz sprawdzono 17 wierszy tabel LaTeX. Wyniki liczbowe mogą przejść do składu.
+- HIGH dotyczy braku skompilowanego i zweryfikowanego PDF. Kompilatory LaTeX były niedostępne. MEDIUM dotyczy `--mode plots`, którego udokumentowane wywołanie kończy się kodem 1, przy działającej reprodukcji przez `analysis.visualizations`. LOW dotyczy rozróżnienia agregatów i obserwacji per seed w tekście raportu.
+
+Można commitować oba pliki D jako `docs: add FreshStock final review`. Użytkownik dodaje je przez `git add -- reviews/final_review.md specification/status/D.md` i sprawdza zakres przez `git diff --cached --name-only`. Następnie uzupełnia tytuł oraz ustala notację i wymóg prezentacji z prowadzącym. C kompiluje raport według `report/README.md` i wykonuje poprawki według `prompts/08_fixes.md`. A może równolegle obsłużyć `plots` według tego samego prompta. D czeka na wynikowy PDF i stabilny commit, po czym wraca do `prompts/07_D_final_review.md`.
+
+## Recenzja techniczna
+
 **STATUS: COMPLETED. Werdykt GO przed full.**
 
 Recenzja 2026-11-30 na commicie `76013ad84b32b7a2920a7ea3db79441c3830d567`. Zmienione pliki to `reviews/technical_review.md` i ten status.

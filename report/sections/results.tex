@@ -1,0 +1,44 @@
+\section{Wyniki bazowe portfela}
+\begin{table}[ht!]\centering
+\begin{tabular}{lrrrrr}\toprule
+Wariant & Koszt [PLN] & FR [\%] & Wycofania [szt.] & Zapas [szt.] & WAPE [\%]\\\midrule
+S0 & 29\,189,25 & 99,822 & 51,0 & 1\,742,6 & 23,507\\
+S1 & 49\,460,85 & 99,035 & 0,0 & 574,2 & 19,505\\
+S2 & 29\,175,88 & 99,823 & 47,8 & 1\,742,5 & 23,507\\
+S3 & 49\,460,85 & 99,035 & 0,0 & 574,2 & 19,505\\
+S4 & 49\,458,83 & 99,035 & 0,0 & 573,6 & 19,505\\\bottomrule
+\end{tabular}
+\caption{Średnie z 30 przebiegów na wariant, po 365 dni pomiaru.}
+\end{table}
+Każdy wariant osiągnął portfelowe 95\% FR w 30 z 30 przebiegów. S2 miał najniższy średni koszt i najwyższy średni FR. Przewaga kosztowa względem S0 była niewielka i jej przedział obejmował zero. S4 utrzymywał o 67\% mniej zapasu niż S0 i wyeliminował około 51 wycofanych sztuk rocznie. Średni niezaspokojony popyt wzrósł z 726 do 3\,941 sztuk.
+
+Średnia końcowa wyniosła odpowiednio 1\,847 i 560 sztuk na stanie oraz 1\,667 i 1\,851 sztuk w drodze w S0 i S4. Lepsza prognoza jednodniowa w S4 (spadek WAPE z 23,507 do 19,505\%) współwystępowała z niższym średnim FR. Prognoza stanowi tylko jedno wejście do decyzji zakupowej.
+\diagram{cost_fill_rate}{Koszt i dostępność po uśrednieniu 30 niezależnych przebiegów. S0 i S2 oraz S1, S3 i S4 leżą blisko siebie.}{.39}
+\clearpage
+\subsection{Źródła kosztu i różnice sparowane}
+\begin{table}[ht!]\centering
+\begin{tabular}{lrrr}\toprule
+Porównanie & Oszczędność [PLN] & 95\% CI [PLN] & Zmiana FR [p.p.]\\\midrule
+S0 $\to$ S1 & $-20\,271{,}60$ & $[-20\,541{,}77;\;-20\,001{,}42]$ & $-0{,}7874$\\
+S0 $\to$ S2 & $13{,}38$ & $[-0{,}35;\;27{,}10]$ & $+0{,}0006$\\
+S1 $\to$ S3 & $0{,}00$ & $[0{,}00;\;0{,}00]$ & $0{,}0000$\\
+S2 $\to$ S3 & $-20\,284{,}97$ & $[-20\,559{,}99;\;-20\,009{,}95]$ & $-0{,}7880$\\
+S3 $\to$ S4 & $2{,}02$ & $[1{,}68;\;2{,}37]$ & $-0{,}0001$\\
+S0 $\to$ S4 & $-20\,269{,}57$ & $[-20\,539{,}66;\;-19\,999{,}49]$ & $-0{,}7875$\\\bottomrule
+\end{tabular}
+\caption{Średnie różnice sparowane dla 30 seedów. Dodatnia oszczędność oznacza redukcję kosztu.}
+\end{table}
+W S4 koszt zamawiania wzrósł z 22\,067 do 43\,784 PLN względem S0, a koszt braków z 612 do 3\,582 PLN. Oszczędności w utrzymaniu (6\,360 do 2\,093 PLN) i wycofaniach (150 do 0 PLN) nie pokryły tej zmiany. Sparowany FR obniżył się średnio o 0,7875 p.p. z 95\% CI od $-0{,}8477$ do $-0{,}7272$ p.p. WR spadł o 0,0125 p.p. z 95\% CI od 0,0078 do 0,0172 p.p.
+
+Porównania S0 z S1 oraz S2 z S3 pokazują podobny wzrost kosztu po zmianie A na B przy ustalonej regule wydawania. Przy polityce B przejście FIFO na FEFO dało identyczne wyniki portfelowe S1 i S3. Względem S3 pakiet S4 zmienił koszt o około 2 PLN i dostępność o około jedną dziesięciotysięczną punktu procentowego. Alerty S4 w bazowych dniach pomiaru wskazały zero zagrożonych partii.
+\diagram{cost_components}{Średnie składowe kosztu portfela.}{.35}
+\clearpage
+\subsection{Zapas i zróżnicowanie SKU}
+Redukcja zapasu w S1, S3 i S4 utrzymywała się w przebiegu roku. Wykres przedstawia średnią po seedach i wygładzenie z ostatnich maksymalnie siedmiu dni, aby ograniczyć wpływ tygodniowego cyklu na czytelność przebiegu.
+\diagram{inventory}{Dzienny stan portfela na koniec dnia.}{.28}
+
+Średni FR poszczególnych SKU w S4 wynosił od 98,90\% dla P06 do 99,15\% dla P01. W S0 zakres wynosił od 99,63\% dla P11 do 99,93\% dla P08. Tabele długiego formatu dostarczają rozkłady replikacji, FR, WR, koszty, błędy prognoz, zapasy, straty i stany końcowe dla każdego SKU i portfela.
+\diagram{sku_fill_rate}{Średni FR według SKU i scenariusza.}{.39}
+\clearpage
+\input{sections/sensitivity_results.tex}
+

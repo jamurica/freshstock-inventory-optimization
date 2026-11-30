@@ -1,156 +1,129 @@
-<svg width="1133" height="1091" viewBox="0 0 1133 1091" xmlns="http://www.w3.org/2000/svg">
+<svg width="714" height="1086" viewBox="0 0 714 1086" xmlns="http://www.w3.org/2000/svg">
   <rect width="100%" height="100%" fill="white" />
-  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="ACTIVITY" height="442px" preserveAspectRatio="none" style="width:682px;height:442px;background:#FFFFFF;" version="1.1" viewBox="0 0 682 442" width="682px" zoomAndPan="magnify" x="226" y="0">
-    <title>P3 / AS-IS / przyjęcie dostawy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="ACTIVITY" height="461px" preserveAspectRatio="none" style="width:668px;height:461px;background:#FFFFFF;" version="1.1" viewBox="0 0 668 461" width="668px" zoomAndPan="magnify" x="24" y="0">
+    <title>P3 / AS-IS / a. Przyjęcie dostawy</title>
     <defs />
     <g>
-      <g class="title" data-source-line="3">
-        <text fill="#000000" font-family="Arial" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="197.627" x="240.723" y="33.1318">P3 / AS-IS / przyjęcie dostawy</text>
+      <g class="title" data-source-line="2">
+        <text fill="#000000" font-family="Arial" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="275.1152" x="195.3799" y="36.8838">P3 / AS-IS / a. Przyjęcie dostawy</text>
       </g>
-      <rect fill="none" height="20.6982" style="stroke:none;stroke-width:1;" width="649.073" x="15" y="49.4131" />
-      <ellipse cx="272.4565" cy="85.1113" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1;" />
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="113.3691" x="215.772" y="115.1113" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="93.3691" x="225.772" y="136.3672">Przyjazd dostawy</text>
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="137.375" x="203.769" y="168.9102" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="117.375" x="213.769" y="190.166">Sprawdź ilość i jakość</text>
-      <polygon fill="#F1F1F1" points="218.3401,222.709,326.573,222.709,338.573,234.709,326.573,246.709,218.3401,246.709,206.3401,234.709,218.3401,222.709" style="stroke:#181818;stroke-width:0.5;" />
-      <text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="108.2329" x="218.3401" y="238.7024">Czy dostawa zgodna?</text>
-      <text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="42.2007" x="164.1394" y="232.3779">[zgodna]</text>
-      <text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="56.8799" x="338.573" y="232.3779">[niezgodna]</text>
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="228.7578" x="29.6836" y="266.709" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="208.7578" x="39.6836" y="287.9648">Zarejestruj partię i datę utraty ważności</text>
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="246.125" x="21" y="320.5078" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="226.125" x="31" y="341.7637">Zwiększ stan i udostępnij dane P1 oraz P4</text>
-      <polygon fill="#F1F1F1" points="272.4565,364.3066,284.4565,376.3066,272.4565,388.3066,260.4565,376.3066,272.4565,364.3066" style="stroke:#181818;stroke-width:0.5;" />
-      <line style="stroke:#000000;stroke-width:1.5;" x1="15" x2="15" y1="49.4131" y2="430.3066" />
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="227.4512" x="431.1213" y="266.709" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="207.4512" x="441.1213" y="287.9648">Obsłuż niezgodność «poza symulacją»</text>
-      <ellipse cx="416.4529" cy="419.3066" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;" />
-      <ellipse cx="416.4529" cy="419.3066" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;" />
-      <line style="stroke:#000000;stroke-width:1.5;" x1="400.4529" x2="400.4529" y1="49.4131" y2="430.3066" />
-      <line style="stroke:#000000;stroke-width:1.5;" x1="662.5725" x2="662.5725" y1="49.4131" y2="430.3066" />
-      <line style="stroke:#181818;stroke-width:1;" x1="272.4565" x2="272.4565" y1="95.1113" y2="115.1113" />
-      <polygon fill="#181818" points="268.4565,105.1113,272.4565,115.1113,276.4565,105.1113,272.4565,109.1113" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="272.4565" x2="272.4565" y1="148.9102" y2="168.9102" />
-      <polygon fill="#181818" points="268.4565,158.9102,272.4565,168.9102,276.4565,158.9102,272.4565,162.9102" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="144.0625" x2="144.0625" y1="300.5078" y2="320.5078" />
-      <polygon fill="#181818" points="140.0625,310.5078,144.0625,320.5078,148.0625,310.5078,144.0625,314.5078" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="206.3401" x2="144.0625" y1="234.709" y2="234.709" />
-      <line style="stroke:#181818;stroke-width:1;" x1="144.0625" x2="144.0625" y1="234.709" y2="266.709" />
-      <polygon fill="#181818" points="140.0625,256.709,144.0625,266.709,148.0625,256.709,144.0625,260.709" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="144.0625" x2="144.0625" y1="354.3066" y2="376.3066" />
-      <line style="stroke:#181818;stroke-width:1;" x1="144.0625" x2="260.4565" y1="376.3066" y2="376.3066" />
-      <polygon fill="#181818" points="250.4565,372.3066,260.4565,376.3066,250.4565,380.3066,254.4565,376.3066" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="272.4565" x2="272.4565" y1="202.709" y2="222.709" />
-      <polygon fill="#181818" points="268.4565,212.709,272.4565,222.709,276.4565,212.709,272.4565,216.709" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="338.573" x2="544.8469" y1="234.709" y2="234.709" />
-      <line style="stroke:#181818;stroke-width:1;" x1="544.8469" x2="544.8469" y1="234.709" y2="266.709" />
-      <polygon fill="#181818" points="540.8469,256.709,544.8469,266.709,548.8469,256.709,544.8469,260.709" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="544.8469" x2="544.8469" y1="300.5078" y2="376.3066" />
-      <line style="stroke:#181818;stroke-width:1;" x1="544.8469" x2="284.4565" y1="376.3066" y2="376.3066" />
-      <polygon fill="#181818" points="294.4565,372.3066,284.4565,376.3066,294.4565,380.3066,290.4565,376.3066" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="272.4565" x2="272.4565" y1="388.3066" y2="393.3066" />
-      <line style="stroke:#181818;stroke-width:1;" x1="272.4565" x2="416.4529" y1="393.3066" y2="393.3066" />
-      <line style="stroke:#181818;stroke-width:1;" x1="416.4529" x2="416.4529" y1="393.3066" y2="408.3066" />
-      <polygon fill="#181818" points="412.4529,398.3066,416.4529,408.3066,420.4529,398.3066,416.4529,402.3066" style="stroke:#181818;stroke-width:1;" />
-      <text fill="#000000" font-family="Arial" font-size="18" lengthAdjust="spacing" textLength="157.0693" x="129.1918" y="66.2969">Magazyn i logistyka</text>
-      <text fill="#000000" font-family="Arial" font-size="18" lengthAdjust="spacing" textLength="127.0635" x="467.981" y="66.2969">Kontrola jakości</text>
-      <!--SRC=[JL3DIiGm4BxdAURe7aH4JzjbPH444NLXRug7iKcxqsQJagIKXfu4yHaMtqJssBwNq_qHJvCmtyzydo_9LEXm0twDqZPaSiXGUoNytqQg36iTxgm9JxXHi724MWGAMi7o2YvWiJg_N_6iN6oBVfkI0cbzmAOLtIFc65i31Dhcv4DROYTuvuAOBaSyHdb29sAwgXmsSlW1qdRuxh-OLs2vVoQ2CZYxZUqHZX1pAmtUJ22ibO6pryF_RI80fY_eLA5yS7K172DGlsKjYO5d7Ho65XeSTeQbKqhsZ8OnfO_0ukEzzMZJRoj31VCCPxq4wp32yZeHYYjYHqFgdsdtm1Kvg_5uSqhTAFpyxeUFUjZ12Nr8DfjLDYBuTbDhJ8l-SpvdNICfutvi9Nu1]-->
+      <rect fill="none" height="18.3984" style="stroke:none;stroke-width:1;" width="635.875" x="15" y="53.5889" />
+      <ellipse cx="239.7617" cy="86.9873" fill="#25465D" rx="10" ry="10" style="stroke:#222222;stroke-width:1;" />
+      <polygon fill="#EDF4FA" points="101.043,116.9873,368.4805,116.9873,368.4805,155.3857,101.043,155.3857,111.043,136.1865" style="stroke:#344E66;stroke-width:0.5;" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="237.4375" x="121.043" y="141.9951">Odbierz awizo przyjazdu dostawy</text>
+      <rect fill="#EDF4FA" height="38.3984" rx="12.5" ry="12.5" style="stroke:#344E66;stroke-width:0.5;" width="229.8438" x="124.8398" y="175.3857" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="209.8438" x="134.8398" y="200.3936">Sprawdź ilość, jakość i termin</text>
+      <polygon fill="#FFFFFF" points="239.7617,233.7842,239.7617,233.7842,251.7617,245.7842,239.7617,257.7842,239.7617,257.7842,227.7617,245.7842,239.7617,233.7842" style="stroke:#344E66;stroke-width:0.5;" />
+      <text fill="#000000" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="146.7344" x="81.0273" y="242.3936">[zgodna i w terminie]</text>
+      <text fill="#000000" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="186.8203" x="251.7617" y="242.3936">[niezgodna lub opóźniona]</text>
+      <rect fill="#EDF4FA" height="38.3984" rx="12.5" ry="12.5" style="stroke:#344E66;stroke-width:0.5;" width="183.6328" x="35.6797" y="277.7842" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="163.6328" x="45.6797" y="302.792">Zarejestruj partię i datę</text>
+      <rect fill="#EDF4FA" height="38.3984" rx="12.5" ry="12.5" style="stroke:#344E66;stroke-width:0.5;" width="212.9922" x="21" y="351.1826" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="192.9922" x="31" y="376.1904">Zaktualizuj stan dla P1 i P4</text>
+      <ellipse cx="127.4961" cy="422.5811" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;" />
+      <ellipse cx="127.4961" cy="422.5811" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;" />
+      <line style="stroke:#7C8B9C;stroke-width:1.5;" x1="15" x2="15" y1="53.5889" y2="449.5811" />
+      <rect fill="#EDF4FA" height="56.7969" rx="12.5" ry="12.5" style="stroke:#344E66;stroke-width:0.5;" width="196.0703" x="449.582" y="277.7842" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="135.1797" x="459.582" y="302.792">Obsłuż odstępstwo</text>
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="176.0703" x="459.582" y="321.1904">(poza zakresem modelu)</text>
+      <ellipse cx="547.6172" cy="380.5811" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;" />
+      <ellipse cx="547.6172" cy="380.5811" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;" />
+      <line style="stroke:#7C8B9C;stroke-width:1.5;" x1="443.582" x2="443.582" y1="53.5889" y2="449.5811" />
+      <line style="stroke:#7C8B9C;stroke-width:1.5;" x1="649.6523" x2="649.6523" y1="53.5889" y2="449.5811" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="239.7617" x2="239.7617" y1="96.9873" y2="116.9873" />
+      <polygon fill="#273B53" points="235.7617,106.9873,239.7617,116.9873,243.7617,106.9873,239.7617,110.9873" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="239.7617" x2="239.7617" y1="155.3857" y2="175.3857" />
+      <polygon fill="#273B53" points="235.7617,165.3857,239.7617,175.3857,243.7617,165.3857,239.7617,169.3857" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="127.4961" x2="127.4961" y1="316.1826" y2="351.1826" />
+      <polygon fill="#273B53" points="123.4961,341.1826,127.4961,351.1826,131.4961,341.1826,127.4961,345.1826" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="127.4961" x2="127.4961" y1="389.5811" y2="411.5811" />
+      <polygon fill="#273B53" points="123.4961,401.5811,127.4961,411.5811,131.4961,401.5811,127.4961,405.5811" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="227.7617" x2="127.4961" y1="245.7842" y2="245.7842" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="127.4961" x2="127.4961" y1="245.7842" y2="277.7842" />
+      <polygon fill="#273B53" points="123.4961,267.7842,127.4961,277.7842,131.4961,267.7842,127.4961,271.7842" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="239.7617" x2="239.7617" y1="213.7842" y2="233.7842" />
+      <polygon fill="#273B53" points="235.7617,223.7842,239.7617,233.7842,243.7617,223.7842,239.7617,227.7842" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="547.6172" x2="547.6172" y1="334.5811" y2="369.5811" />
+      <polygon fill="#273B53" points="543.6172,359.5811,547.6172,369.5811,551.6172,359.5811,547.6172,363.5811" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="251.7617" x2="547.6172" y1="245.7842" y2="245.7842" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="547.6172" x2="547.6172" y1="245.7842" y2="277.7842" />
+      <polygon fill="#273B53" points="543.6172,267.7842,547.6172,277.7842,551.6172,267.7842,547.6172,271.7842" style="stroke:#273B53;stroke-width:1;" />
+      <text fill="#162A40" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="139.6172" x="161.7051" y="68.5967">Magazyn i logistyka</text>
+      <text fill="#162A40" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="112.9453" x="492.3672" y="68.5967">Kontrola jakości</text>
+      <!--SRC=[JP2_JXj148VxVOgXiwLWXA2o4LAA50WX6xc8b3z2uzl1ZBtUFUtEShgLgpGyWvN7I8Vek7klZ1CJKctnc_s-tymH-yfbIu2Ly2DBUvUaTJJYl756M1p1x0nEuEFy-6gkBuvW5akxwdOL4zYG19lMR3zZf8UG4stX1fTOMWyCBYnPQMiqszkCJk5Rk0vUOd08Aro7_cV5__yrIejYnbExO8e5iE4IeDxxiDZyffl0nGLM5TNowP6yN5wQyRoEsDZ-6TWfjNlwSE1tJzf3A6xOJmpVms08ya0U1b_BCbYFcZQ7dEdxq02ClsYT5IM9UGMrrk5kfrCMfTjD_kPhsMzJDDSw7gnkCplLcTdvVY19g0svH2fHwC7ZyW92_VghV_OSFFvH_RlA7ZjTfFv7xbyWsAIgEaaJllb17Gf2mNMaH1lO14ik3zyrtlBzRm00]-->
     </g>
   </svg>
-  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="ACTIVITY" height="627px" preserveAspectRatio="none" style="width:1134px;height:627px;background:#FFFFFF;" version="1.1" viewBox="0 0 1134 627" width="1134px" zoomAndPan="magnify" x="0" y="465">
-    <title>P3 AS-IS / wydanie na zamówienie klienta</title>
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="ACTIVITY" height="603px" preserveAspectRatio="none" style="width:715px;height:603px;background:#FFFFFF;" version="1.1" viewBox="0 0 715 603" width="715px" zoomAndPan="magnify" x="0" y="484">
+    <title>P3 / AS-IS / b. Wydanie na zamówienie sklepu</title>
     <defs />
     <g>
       <g class="title" data-source-line="22">
-        <text fill="#000000" font-family="Arial" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="276.1992" x="427.7048" y="33.1318">P3 AS-IS / wydanie na zamówienie klienta</text>
+        <text fill="#000000" font-family="Arial" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="389.1006" x="161.522" y="36.8838">P3 / AS-IS / b. Wydanie na zamówienie sklepu</text>
       </g>
-      <rect fill="none" height="20.6982" style="stroke:none;stroke-width:1;" width="1101.6089" x="15" y="49.4131" />
-      <ellipse cx="234.9531" cy="85.1113" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1;" />
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="274.7949" x="97.5557" y="115.1113" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="254.7949" x="107.5557" y="136.3672">Odbierz zamówienie sklepu i zapisz pełny popyt</text>
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="251.4688" x="21" y="418.3066" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="231.4688" x="31" y="439.5625">Odnotuj pozostałą ilość jako utracony popyt</text>
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="261.4707" x="302.4688" y="266.709" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="241.4707" x="312.4688" y="287.9648">Odnotuj całe zamówienie jako utracony popyt</text>
-      <ellipse cx="234.9531" cy="604.9043" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;" />
-      <ellipse cx="234.9531" cy="604.9043" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;" />
-      <line style="stroke:#000000;stroke-width:1.5;" x1="15" x2="15" y1="49.4131" y2="615.9043" />
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="256.0918" x="840.4204" y="168.9102" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="236.0918" x="850.4204" y="190.166">Sprawdź ważne partie (rejestr magazynowy)</text>
-      <polygon fill="#F1F1F1" points="908.8525,222.709,1028.0801,222.709,1040.0801,234.709,1028.0801,246.709,908.8525,246.709,896.8525,234.709,908.8525,222.709" style="stroke:#181818;stroke-width:0.5;" />
-      <text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="119.2275" x="908.8525" y="238.7024">Czy dostępne są sztuki?</text>
-      <text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="70.0283" x="826.8242" y="232.3779">[dostępne &gt; 0]</text>
-      <text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="70.0283" x="1040.0801" y="232.3779">[dostępne = 0]</text>
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="267.1191" x="636.6558" y="266.709" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="247.1191" x="646.6558" y="287.9648">Kompletuj partie o expiry_day &gt; t według FIFO</text>
-      <polygon fill="#F1F1F1" points="682.1831,320.5078,858.2476,320.5078,870.2476,332.5078,858.2476,344.5078,682.1831,344.5078,670.1831,332.5078,682.1831,320.5078" style="stroke:#181818;stroke-width:0.5;" />
-      <text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="176.0645" x="682.1831" y="336.5012">Czy wystarczy na całe zamówienie?</text>
-      <text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="97.2437" x="572.9395" y="330.1768">[dostępne &gt;= popyt]</text>
-      <text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="90.8198" x="870.2476" y="330.1768">[dostępne &lt; popyt]</text>
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="113.375" x="603.4956" y="364.5078" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="93.375" x="613.4956" y="385.7637">Wydaj pełną ilość</text>
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="133.3906" x="813.5522" y="364.5078" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="113.3906" x="823.5522" y="385.7637">Wydaj dostępną ilość</text>
-      <polygon fill="#F1F1F1" points="770.2153,462.1055,782.2153,474.1055,770.2153,486.1055,758.2153,474.1055,770.2153,462.1055" style="stroke:#181818;stroke-width:0.5;" />
-      <rect fill="#F1F1F1" height="33.7988" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="250.7949" x="644.8179" y="506.1055" />
-      <text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="230.7949" x="654.8179" y="527.3613">Zmniejsz stan i udostępnij dane P1 oraz P4</text>
-      <polygon fill="#F1F1F1" points="968.4663,549.9043,980.4663,561.9043,968.4663,573.9043,956.4663,561.9043,968.4663,549.9043" style="stroke:#181818;stroke-width:0.5;" />
-      <line style="stroke:#000000;stroke-width:1.5;" x1="567.9395" x2="567.9395" y1="49.4131" y2="615.9043" />
-      <line style="stroke:#000000;stroke-width:1.5;" x1="1115.1084" x2="1115.1084" y1="49.4131" y2="615.9043" />
-      <line style="stroke:#181818;stroke-width:1;" x1="234.9531" x2="234.9531" y1="95.1113" y2="115.1113" />
-      <polygon fill="#181818" points="230.9531,105.1113,234.9531,115.1113,238.9531,105.1113,234.9531,109.1113" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="670.1831" x2="660.1831" y1="332.5078" y2="332.5078" />
-      <line style="stroke:#181818;stroke-width:1;" x1="660.1831" x2="660.1831" y1="332.5078" y2="364.5078" />
-      <polygon fill="#181818" points="656.1831,354.5078,660.1831,364.5078,664.1831,354.5078,660.1831,358.5078" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="870.2476" x2="880.2476" y1="332.5078" y2="332.5078" />
-      <line style="stroke:#181818;stroke-width:1;" x1="880.2476" x2="880.2476" y1="332.5078" y2="364.5078" />
-      <polygon fill="#181818" points="876.2476,354.5078,880.2476,364.5078,884.2476,354.5078,880.2476,358.5078" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="660.1831" x2="660.1831" y1="398.3066" y2="474.1055" />
-      <line style="stroke:#181818;stroke-width:1;" x1="660.1831" x2="758.2153" y1="474.1055" y2="474.1055" />
-      <polygon fill="#181818" points="748.2153,470.1055,758.2153,474.1055,748.2153,478.1055,752.2153,474.1055" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="770.2153" x2="770.2153" y1="300.5078" y2="320.5078" />
-      <polygon fill="#181818" points="766.2153,310.5078,770.2153,320.5078,774.2153,310.5078,770.2153,314.5078" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="770.2153" x2="770.2153" y1="486.1055" y2="506.1055" />
-      <polygon fill="#181818" points="766.2153,496.1055,770.2153,506.1055,774.2153,496.1055,770.2153,500.1055" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="896.8525" x2="770.2153" y1="234.709" y2="234.709" />
-      <line style="stroke:#181818;stroke-width:1;" x1="770.2153" x2="770.2153" y1="234.709" y2="266.709" />
-      <polygon fill="#181818" points="766.2153,256.709,770.2153,266.709,774.2153,256.709,770.2153,260.709" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="770.2153" x2="770.2153" y1="539.9043" y2="561.9043" />
-      <line style="stroke:#181818;stroke-width:1;" x1="770.2153" x2="956.4663" y1="561.9043" y2="561.9043" />
-      <polygon fill="#181818" points="946.4663,557.9043,956.4663,561.9043,946.4663,565.9043,950.4663,561.9043" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="968.4663" x2="968.4663" y1="202.709" y2="222.709" />
-      <polygon fill="#181818" points="964.4663,212.709,968.4663,222.709,972.4663,212.709,968.4663,216.709" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="234.9531" x2="234.9531" y1="148.9102" y2="153.9102" />
-      <line style="stroke:#181818;stroke-width:1;" x1="234.9531" x2="968.4663" y1="153.9102" y2="153.9102" />
-      <line style="stroke:#181818;stroke-width:1;" x1="968.4663" x2="968.4663" y1="153.9102" y2="168.9102" />
-      <polygon fill="#181818" points="964.4663,158.9102,968.4663,168.9102,972.4663,158.9102,968.4663,162.9102" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="880.2476" x2="880.2476" y1="398.3066" y2="403.3066" />
-      <line style="stroke:#181818;stroke-width:1;" x1="880.2476" x2="146.7344" y1="403.3066" y2="403.3066" />
-      <line style="stroke:#181818;stroke-width:1;" x1="146.7344" x2="146.7344" y1="403.3066" y2="418.3066" />
-      <polygon fill="#181818" points="142.7344,408.3066,146.7344,418.3066,150.7344,408.3066,146.7344,412.3066" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="146.7344" x2="146.7344" y1="452.1055" y2="456.1055" />
-      <line style="stroke:#181818;stroke-width:1;" x1="146.7344" x2="800.2153" y1="456.1055" y2="456.1055" />
-      <line style="stroke:#181818;stroke-width:1;" x1="800.2153" x2="800.2153" y1="456.1055" y2="474.1055" />
-      <line style="stroke:#181818;stroke-width:1;" x1="800.2153" x2="782.2153" y1="474.1055" y2="474.1055" />
-      <polygon fill="#181818" points="792.2153,470.1055,782.2153,474.1055,792.2153,478.1055,788.2153,474.1055" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="1040.0801" x2="1052.0801" y1="234.709" y2="234.709" />
-      <line style="stroke:#181818;stroke-width:1;" x1="1052.0801" x2="1052.0801" y1="234.709" y2="252.709" />
-      <line style="stroke:#181818;stroke-width:1;" x1="1052.0801" x2="433.2041" y1="252.709" y2="252.709" />
-      <line style="stroke:#181818;stroke-width:1;" x1="433.2041" x2="433.2041" y1="252.709" y2="266.709" />
-      <polygon fill="#181818" points="429.2041,256.709,433.2041,266.709,437.2041,256.709,433.2041,260.709" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="433.2041" x2="433.2041" y1="300.5078" y2="543.9043" />
-      <line style="stroke:#181818;stroke-width:1;" x1="433.2041" x2="998.4663" y1="543.9043" y2="543.9043" />
-      <line style="stroke:#181818;stroke-width:1;" x1="998.4663" x2="998.4663" y1="543.9043" y2="561.9043" />
-      <line style="stroke:#181818;stroke-width:1;" x1="998.4663" x2="980.4663" y1="561.9043" y2="561.9043" />
-      <polygon fill="#181818" points="990.4663,557.9043,980.4663,561.9043,990.4663,565.9043,986.4663,561.9043" style="stroke:#181818;stroke-width:1;" />
-      <line style="stroke:#181818;stroke-width:1;" x1="968.4663" x2="968.4663" y1="573.9043" y2="578.9043" />
-      <line style="stroke:#181818;stroke-width:1;" x1="968.4663" x2="234.9531" y1="578.9043" y2="578.9043" />
-      <line style="stroke:#181818;stroke-width:1;" x1="234.9531" x2="234.9531" y1="578.9043" y2="593.9043" />
-      <polygon fill="#181818" points="230.9531,583.9043,234.9531,593.9043,238.9531,583.9043,234.9531,587.9043" style="stroke:#181818;stroke-width:1;" />
-      <text fill="#000000" font-family="Arial" font-size="18" lengthAdjust="spacing" textLength="210.1289" x="186.4053" y="66.2969">Sprzedaż i obsługa klienta</text>
-      <text fill="#000000" font-family="Arial" font-size="18" lengthAdjust="spacing" textLength="157.0693" x="762.9893" y="66.2969">Magazyn i logistyka</text>
-      <!--SRC=[XL7DQXin4BxhAUPe7qfRsfFTj8I08PJM1XyABILChB6ZNQqa92rR2PyCfSzG-XYzXTpYVQ_Esjqu9eQS9F5flf_vGgcCGuyLX1kKjb5c1KlKWKHuG2GjiTPnOatyZ1N1kLUeHLHH4ypUmFdynUKSNaAJ91f5O10oLlT_6qNTizHyHXHYFNS-ayJs3XJOwz1kwXNsy5g4Y3wAqLHUA_BvY2AKcbpDKncT2XaSjHkJm5cNubYiF-4ASpACQxjI8QQIwKQiXeriRw5XHKF0MI9p3JmL5AA7QZzbcpGS2xM4mKLE86s8sz-EluVjJmWvrgNwC8HuGmO6tmxeUtZrVIW0HXzjvJJ5kkZvBT0FftowafZuMuI6P9SK9fUJwPX7UgacTOaNVEE5BR3TqEFC9qNFzf5togpzXHTUx9V1PfMsxP_jhqw2kB-ZoNUd1dluU1RWcPvs35Dfx2wqpSp2vWyaK61feOuU5_PG4fioKYtvF5qNStwjE7V1zJ9XXzQzGSLUaLFCNeFrc67sTYoUH3pxtyYpxX-yFzdvQUTxto5Qzmy0]-->
+      <rect fill="none" height="18.3984" style="stroke:none;stroke-width:1;" width="682.1445" x="15" y="53.5889" />
+      <ellipse cx="147.8242" cy="86.9873" fill="#25465D" rx="10" ry="10" style="stroke:#222222;stroke-width:1;" />
+      <polygon fill="#EDF4FA" points="30,116.9873,255.6484,116.9873,255.6484,155.3857,30,155.3857,40,136.1865" style="stroke:#344E66;stroke-width:0.5;" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="195.6484" x="50" y="141.9951">Odbierz zamówienie sklepu</text>
+      <rect fill="#EDF4FA" height="38.3984" rx="12.5" ry="12.5" style="stroke:#344E66;stroke-width:0.5;" width="155.1641" x="70.2422" y="175.3857" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="135.1641" x="80.2422" y="200.3936">Zarejestruj popyt D</text>
+      <rect fill="#EDF4FA" height="38.3984" rx="12.5" ry="12.5" style="stroke:#344E66;stroke-width:0.5;" width="221.4297" x="37.1094" y="484.1787" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="201.4297" x="47.1094" y="509.1865">Zapisz utracony popyt D − Y</text>
+      <ellipse cx="147.8242" cy="553.5771" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;" />
+      <ellipse cx="147.8242" cy="553.5771" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;" />
+      <line style="stroke:#7C8B9C;stroke-width:1.5;" x1="15" x2="15" y1="53.5889" y2="591.7764" />
+      <rect fill="#EDF4FA" height="38.3984" rx="12.5" ry="12.5" style="stroke:#344E66;stroke-width:0.5;" width="194.3047" x="405.0254" y="233.7842" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="174.3047" x="415.0254" y="258.792">Sprawdź ważny zapas A</text>
+      <polygon fill="#FFFFFF" points="502.1777,292.1826,502.1777,292.1826,514.1777,304.1826,502.1777,316.1826,502.1777,316.1826,490.1777,304.1826,502.1777,292.1826" style="stroke:#344E66;stroke-width:0.5;" />
+      <text fill="#000000" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="46.6953" x="443.4824" y="300.792">[A &gt; 0]</text>
+      <text fill="#000000" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="46.6953" x="514.1777" y="300.792">[A = 0]</text>
+      <rect fill="#EDF4FA" height="56.7969" rx="12.5" ry="12.5" style="stroke:#344E66;stroke-width:0.5;" width="233.4219" x="276.6484" y="326.1826" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="145.3594" x="286.6484" y="351.1904">Wydaj Y = min(D, A)</text>
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="213.4219" x="286.6484" y="369.5889">według FIFO i zaktualizuj stan</text>
+      <rect fill="#EDF4FA" height="38.3984" rx="12.5" ry="12.5" style="stroke:#344E66;stroke-width:0.5;" width="161.8516" x="530.0703" y="326.1826" />
+      <text fill="#13273D" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="141.8516" x="540.0703" y="351.1904">Ustal wydanie Y = 0</text>
+      <polygon fill="#FFFFFF" points="502.1777,388.9795,514.1777,400.9795,502.1777,412.9795,490.1777,400.9795,502.1777,388.9795" style="stroke:#344E66;stroke-width:0.5;" />
+      <polygon fill="#FFFFFF" points="502.1777,432.9795,502.1777,432.9795,514.1777,444.9795,502.1777,456.9795,502.1777,456.9795,490.1777,444.9795,502.1777,432.9795" style="stroke:#344E66;stroke-width:0.5;" />
+      <text fill="#000000" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="49.3516" x="506.1777" y="471.9873">[Y &lt; D]</text>
+      <text fill="#000000" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="49.3516" x="514.1777" y="441.5889">[Y = D]</text>
+      <ellipse cx="585.5293" cy="444.9795" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;" />
+      <ellipse cx="585.5293" cy="444.9795" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;" />
+      <line style="stroke:#7C8B9C;stroke-width:1.5;" x1="270.6484" x2="270.6484" y1="53.5889" y2="591.7764" />
+      <line style="stroke:#7C8B9C;stroke-width:1.5;" x1="695.9219" x2="695.9219" y1="53.5889" y2="591.7764" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="147.8242" x2="147.8242" y1="96.9873" y2="116.9873" />
+      <polygon fill="#273B53" points="143.8242,106.9873,147.8242,116.9873,151.8242,106.9873,147.8242,110.9873" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="147.8242" x2="147.8242" y1="155.3857" y2="175.3857" />
+      <polygon fill="#273B53" points="143.8242,165.3857,147.8242,175.3857,151.8242,165.3857,147.8242,169.3857" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="147.8242" x2="147.8242" y1="522.5771" y2="542.5771" />
+      <polygon fill="#273B53" points="143.8242,532.5771,147.8242,542.5771,151.8242,532.5771,147.8242,536.5771" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="490.1777" x2="393.3594" y1="304.1826" y2="304.1826" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="393.3594" x2="393.3594" y1="304.1826" y2="326.1826" />
+      <polygon fill="#273B53" points="389.3594,316.1826,393.3594,326.1826,397.3594,316.1826,393.3594,320.1826" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="514.1777" x2="610.9961" y1="304.1826" y2="304.1826" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="610.9961" x2="610.9961" y1="304.1826" y2="326.1826" />
+      <polygon fill="#273B53" points="606.9961,316.1826,610.9961,326.1826,614.9961,316.1826,610.9961,320.1826" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="393.3594" x2="393.3594" y1="382.9795" y2="400.9795" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="393.3594" x2="490.1777" y1="400.9795" y2="400.9795" />
+      <polygon fill="#273B53" points="480.1777,396.9795,490.1777,400.9795,480.1777,404.9795,484.1777,400.9795" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="610.9961" x2="610.9961" y1="364.5811" y2="400.9795" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="610.9961" x2="514.1777" y1="400.9795" y2="400.9795" />
+      <polygon fill="#273B53" points="524.1777,396.9795,514.1777,400.9795,524.1777,404.9795,520.1777,400.9795" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="502.1777" x2="502.1777" y1="272.1826" y2="292.1826" />
+      <polygon fill="#273B53" points="498.1777,282.1826,502.1777,292.1826,506.1777,282.1826,502.1777,286.1826" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="514.1777" x2="574.5293" y1="444.9795" y2="444.9795" />
+      <polygon fill="#273B53" points="564.5293,440.9795,574.5293,444.9795,564.5293,448.9795,568.5293,444.9795" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="502.1777" x2="502.1777" y1="412.9795" y2="432.9795" />
+      <polygon fill="#273B53" points="498.1777,422.9795,502.1777,432.9795,506.1777,422.9795,502.1777,426.9795" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="147.8242" x2="147.8242" y1="213.7842" y2="218.7842" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="147.8242" x2="502.1777" y1="218.7842" y2="218.7842" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="502.1777" x2="502.1777" y1="218.7842" y2="233.7842" />
+      <polygon fill="#273B53" points="498.1777,223.7842,502.1777,233.7842,506.1777,223.7842,502.1777,227.7842" style="stroke:#273B53;stroke-width:1;" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="502.1777" x2="502.1777" y1="456.9795" y2="470.5791" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="502.1777" x2="147.8242" y1="470.5791" y2="470.5791" />
+      <line style="stroke:#273B53;stroke-width:1;" x1="147.8242" x2="147.8242" y1="470.5791" y2="484.1787" />
+      <polygon fill="#273B53" points="143.8242,474.1787,147.8242,484.1787,151.8242,474.1787,147.8242,478.1787" style="stroke:#273B53;stroke-width:1;" />
+      <text fill="#162A40" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="186.7813" x="51.6563" y="68.5967">Sprzedaż i obsługa klienta</text>
+      <text fill="#162A40" font-family="Arial" font-size="16" lengthAdjust="spacing" textLength="139.6172" x="415.6992" y="68.5967">Magazyn i logistyka</text>
+      <!--SRC=[RP31Qi9054NtynMtEuNM2jqbAWIiuA9Oa2BQbl9CdZfcd8JCn93Wggkk-olTbUwAFz8lwKIqjD3LCFFkd7llEvCwL7d4eD3AhRJbax6bufRCDqfOQHNZzWgN2CONmx4xvorCoeYqP6X2HPlFjq9oVJMnuZGNkp4fDZkCqwpYYFOVa4ZcPl-SBmcnSbfBOZUXZ5T9RdY76rfILMedKybIElUOJX1XB6LMUADeBZch_h7pqUbG679ghxUEtEi9R-RGQpOsozT8axIqwFk_3ONdeb4HxTzHk7YwTDYK309Vo0KQJTWLQpJk0_JGVcmAmAiRhp555nkf6_rp1Cq7NN1Kby9WE1Yvy1N5DYSbAsVhOcjVi39yu7HFd3itK2YE-wjvRIVJaLpyjQud_SCNOvFq19gYStmzhSSXPvHAKo6t6OM9wt9iZA-NLqpz7qBjyGq0]-->
     </g>
   </svg>
 </svg>

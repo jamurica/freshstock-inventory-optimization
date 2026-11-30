@@ -1,24 +1,32 @@
 @startuml p2_to_be
-skinparam shadowing false
-skinparam defaultFontName Arial
+!include activity_style.iuml
 title P2 / TO-BE
-|System wspierający|
+|System| System wspierający
+|Planning| Planowanie i zakupy
+|Supplier| Dostawca
+|System|
 start
-:Wieczorem wczytaj dane SKU z P1 i informację o ryzyku z P4;
-:Prognozuj popyt z 8 ostatnich obserwacji\ntego samego dnia tygodnia (U3);
-:Oblicz SS z 28 ostatnich błędów prognozy (U4);
-:Projektuj FEFO do rana t + L przed popytem,\nz potwierdzonymi dostawami i bez nowego zamówienia;
-:Wyznacz q_star i ogranicz do Qmax\nna podstawie minimalnej ważności (U5, polityka C);
-|Planowanie i zakupy|
-:Zweryfikuj rekomendację i informację P4;
-if (Czy potwierdzono dodatnią ilość?) then ([q > 0 i zaakceptowano])
-  :Złóż zamówienie;
-  |Dostawca|
-  :Potwierdź pełną dostawę na rano t + L;
-  |Planowanie i zakupy|
-  :Zarejestruj potwierdzone zamówienie dla P3;
+:Wczytaj dane P1 i informację P4;
+:Oblicz prognozę i SS (U3–U4);
+:Projektuj FEFO do rana t + L;
+:Oblicz q z limitem ważności (U5);
+|Planning|
+:Zweryfikuj rekomendację;
+if () then ([q > 0 i zgoda])
+  :Wyślij zamówienie q;
 else ([q = 0 lub odrzucono])
-  :Zakończ dzień dla SKU bez zamówienia;
+  :Zakończ cykl\nbez zamówienia;
+  stop
 endif
-stop
+|Supplier|
+:Rozpatrz zamówienie;
+|Planning|
+:Oczekuj na odpowiedź do terminu;
+if () then ([potwierdzono])
+  :Zarejestruj dostawę na t + L\ndla P3;
+  stop
+else ([odmowa lub brak odpowiedzi])
+  :Wyjaśnij wyjątek\n(poza zakresem modelu);
+  stop
+endif
 @enduml

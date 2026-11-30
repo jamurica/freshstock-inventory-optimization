@@ -1,20 +1,27 @@
 @startuml p2_as_is
-skinparam shadowing false
-skinparam defaultFontName Arial
+!include activity_style.iuml
 title P2 / AS-IS
-|Planowanie i zakupy|
+|Planning| Planowanie i zakupy
+|Supplier| Dostawca
+|Planning|
 start
-:Wieczorem odczytaj dane P1 dla SKU;
-:Wyznacz IP = stan końcowy + wszystkie zamówienia w drodze;
-:Odczytaj stały próg s i stałą wielkość Q (polityka A);
-if (Czy IP jest poniżej s?) then ([IP < s])
-  :Złóż zamówienie q = Q;
-  |Dostawca|
-  :Potwierdź pełną dostawę na rano t + L;
-  |Planowanie i zakupy|
-  :Zarejestruj potwierdzone zamówienie dla P3;
-else ([IP >= s])
-  :Zakończ dzień dla SKU bez zamówienia;
+:Wczytaj dane P1;
+:Wyznacz IP, odczytaj s i Q (A);
+if () then ([IP < s])
+  :Wyślij zamówienie Q;
+else ([IP ≥ s])
+  :Zakończ cykl\nbez zamówienia;
+  stop
 endif
-stop
+|Supplier|
+:Rozpatrz zamówienie;
+|Planning|
+:Oczekuj na odpowiedź do terminu;
+if () then ([potwierdzono])
+  :Zarejestruj dostawę na t + L\ndla P3;
+  stop
+else ([odmowa lub brak odpowiedzi])
+  :Wyjaśnij wyjątek\n(poza zakresem modelu);
+  stop
+endif
 @enduml

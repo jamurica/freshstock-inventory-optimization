@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  id="Definitions" targetNamespace="urn:freshstock:p3-as-is-issue">
+  <bpmn:message id="StoreOrder" name="Zamówienie" />
+  <bpmn:collaboration id="Collaboration" name="P3 / AS-IS / b. Wydanie na zamówienie sklepu">
+    <bpmn:participant id="FreshStock" name="FreshStock" processRef="Process" />
+    <bpmn:participant id="Partner" name="Sklep B2B" />
+    <bpmn:messageFlow id="MessageFlow_StoreOrder" sourceRef="Partner" targetRef="Request" messageRef="StoreOrder" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process" name="P3 / AS-IS / b. Wydanie na zamówienie sklepu" isExecutable="false">
+    <bpmn:documentation>Niezależny wyzwalacz: sklep przekazuje zamówienie o dodatnim popycie D. A obejmuje wyłącznie partie z expiry_day &gt; t. Ilość Y = min(D,A) to wydanie. Nadwyżka popytu D − Y stanowi utracony popyt bez realizacji w późniejszych dniach.</bpmn:documentation>
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Sales" name="Sprzedaż i obsługa klienta">
+        <bpmn:flowNodeRef>Request</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Lost</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PartialOrNone</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Warehouse" name="Magazyn i logistyka">
+        <bpmn:flowNodeRef>Available</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>StockCheck</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Issue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Zero</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fulfilled</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Full</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Request" name="Zamówienie sklepu">
+      <bpmn:outgoing>Flow_Request_Record</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Request_message" messageRef="StoreOrder" />
+    </bpmn:startEvent>
+    <bpmn:task id="Record" name="Zarejestruj popyt D">
+      <bpmn:incoming>Flow_Request_Record</bpmn:incoming>
+      <bpmn:outgoing>Flow_Record_Available</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataOutput id="DemandRecord_output" name="Zapis popytu D" />
+        <bpmn:inputSet />
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>DemandRecord_output</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataOutputAssociation id="DataFlow_DemandRecord">
+        <bpmn:sourceRef>DemandRecord_output</bpmn:sourceRef>
+        <bpmn:targetRef>DemandRecord</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="Available" name="Sprawdź ważny zapas A">
+      <bpmn:documentation>Odczyt z rejestru magazynowego.</bpmn:documentation>
+      <bpmn:incoming>Flow_Record_Available</bpmn:incoming>
+      <bpmn:outgoing>Flow_Available_StockCheck</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="StockCheck" name="Czy A &gt; 0?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_Available_StockCheck</bpmn:incoming>
+      <bpmn:outgoing>Flow_StockCheck_Issue</bpmn:outgoing>
+      <bpmn:outgoing>Flow_StockCheck_Zero</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Issue" name="Wydaj Y = min(D, A) według FIFO i zaktualizuj stan">
+      <bpmn:documentation>Reguła FIFO: rosnąco po arrival_day i batch_id.</bpmn:documentation>
+      <bpmn:incoming>Flow_StockCheck_Issue</bpmn:incoming>
+      <bpmn:outgoing>Flow_Issue_Join</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Zero" name="Ustal wydanie Y = 0">
+      <bpmn:documentation>Brak ważnych sztuk oznacza brak kompletacji i brak zmiany zapasu.</bpmn:documentation>
+      <bpmn:incoming>Flow_StockCheck_Zero</bpmn:incoming>
+      <bpmn:outgoing>Flow_Zero_Join</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Join" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_Issue_Join</bpmn:incoming>
+      <bpmn:incoming>Flow_Zero_Join</bpmn:incoming>
+      <bpmn:outgoing>Flow_Join_Fulfilled</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Fulfilled" name="Czy Y = D?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_Join_Fulfilled</bpmn:incoming>
+      <bpmn:outgoing>Flow_Fulfilled_Full</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Fulfilled_Lost</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Lost" name="Zapisz utracony popyt D − Y">
+      <bpmn:documentation>Wydanie częściowe: 0 &lt; Y &lt; D. Brak realizacji: Y = 0.</bpmn:documentation>
+      <bpmn:incoming>Flow_Fulfilled_Lost</bpmn:incoming>
+      <bpmn:outgoing>Flow_Lost_PartialOrNone</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Full" name="Wydanie pełne">
+      <bpmn:incoming>Flow_Fulfilled_Full</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="PartialOrNone" name="Częściowo lub brak">
+      <bpmn:incoming>Flow_Lost_PartialOrNone</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataObject id="DemandRecord_object" name="Zapis popytu D" />
+    <bpmn:dataObjectReference id="DemandRecord" dataObjectRef="DemandRecord_object" name="Zapis popytu D" />
+    <bpmn:sequenceFlow id="Flow_Request_Record" sourceRef="Request" targetRef="Record" />
+    <bpmn:sequenceFlow id="Flow_Record_Available" sourceRef="Record" targetRef="Available" />
+    <bpmn:sequenceFlow id="Flow_Available_StockCheck" sourceRef="Available" targetRef="StockCheck" />
+    <bpmn:sequenceFlow id="Flow_StockCheck_Issue" sourceRef="StockCheck" targetRef="Issue" name="A &gt; 0">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">available &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_StockCheck_Zero" sourceRef="StockCheck" targetRef="Zero" name="A = 0">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">available = 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Issue_Join" sourceRef="Issue" targetRef="Join" />
+    <bpmn:sequenceFlow id="Flow_Zero_Join" sourceRef="Zero" targetRef="Join" />
+    <bpmn:sequenceFlow id="Flow_Join_Fulfilled" sourceRef="Join" targetRef="Fulfilled" />
+    <bpmn:sequenceFlow id="Flow_Fulfilled_Full" sourceRef="Fulfilled" targetRef="Full" name="Y = D">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">issued = demand</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Fulfilled_Lost" sourceRef="Fulfilled" targetRef="Lost" name="Y &lt; D">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">issued &lt; demand</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Lost_PartialOrNone" sourceRef="Lost" targetRef="PartialOrNone" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram" name="P3 / AS-IS / b. Wydanie na zamówienie sklepu">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="FreshStock_di" bpmnElement="FreshStock" isHorizontal="false">
+        <dc:Bounds x="170" y="20" width="625" height="585" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Partner_di" bpmnElement="Partner" isHorizontal="true">
+        <dc:Bounds x="14" y="81" width="107" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sales_di" bpmnElement="Sales" isHorizontal="false">
+        <dc:Bounds x="170" y="50" width="240" height="555" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Warehouse_di" bpmnElement="Warehouse" isHorizontal="false">
+        <dc:Bounds x="410" y="50" width="385" height="555" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Request_di" bpmnElement="Request">
+        <dc:Bounds x="255" y="100" width="34" height="34" />
+        <bpmndi:BPMNLabel><dc:Bounds x="295" y="105" width="103" height="26" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Record_di" bpmnElement="Record">
+        <dc:Bounds x="206" y="160" width="132" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DemandRecord_di" bpmnElement="DemandRecord">
+        <dc:Bounds x="260" y="245" width="24" height="32" />
+        <bpmndi:BPMNLabel><dc:Bounds x="210" y="282" width="125" height="24" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Available_di" bpmnElement="Available">
+        <dc:Bounds x="524" y="160" width="132" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StockCheck_di" bpmnElement="StockCheck" isMarkerVisible="true">
+        <dc:Bounds x="569" y="232" width="42" height="42" />
+        <bpmndi:BPMNLabel><dc:Bounds x="618" y="225" width="94" height="25" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Issue_di" bpmnElement="Issue">
+        <dc:Bounds x="449" y="313" width="142" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Zero_di" bpmnElement="Zero">
+        <dc:Bounds x="650" y="316" width="109" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Join_di" bpmnElement="Join" isMarkerVisible="true">
+        <dc:Bounds x="569" y="388" width="42" height="42" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fulfilled_di" bpmnElement="Fulfilled" isMarkerVisible="true">
+        <dc:Bounds x="569" y="454" width="42" height="42" />
+        <bpmndi:BPMNLabel><dc:Bounds x="614" y="452" width="82" height="22" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lost_di" bpmnElement="Lost">
+        <dc:Bounds x="206" y="449" width="132" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Full_di" bpmnElement="Full">
+        <dc:Bounds x="573" y="533" width="34" height="34" />
+        <bpmndi:BPMNLabel><dc:Bounds x="514" y="572" width="152" height="30" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PartialOrNone_di" bpmnElement="PartialOrNone">
+        <dc:Bounds x="255" y="533" width="34" height="34" />
+        <bpmndi:BPMNLabel><dc:Bounds x="201" y="572" width="142" height="22" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Request_Record_di" bpmnElement="Flow_Request_Record">
+        <di:waypoint x="272" y="134" />
+        <di:waypoint x="272" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Record_Available_di" bpmnElement="Flow_Record_Available">
+        <di:waypoint x="338" y="184" />
+        <di:waypoint x="524" y="184" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Available_StockCheck_di" bpmnElement="Flow_Available_StockCheck">
+        <di:waypoint x="590" y="208" />
+        <di:waypoint x="590" y="232" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_StockCheck_Issue_di" bpmnElement="Flow_StockCheck_Issue">
+        <di:waypoint x="569" y="253" />
+        <di:waypoint x="520" y="253" />
+        <di:waypoint x="520" y="313" />
+        <bpmndi:BPMNLabel><dc:Bounds x="524" y="268" width="44" height="20" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_StockCheck_Zero_di" bpmnElement="Flow_StockCheck_Zero">
+        <di:waypoint x="611" y="253" />
+        <di:waypoint x="704.5" y="253" />
+        <di:waypoint x="704.5" y="316" />
+        <bpmndi:BPMNLabel><dc:Bounds x="640" y="268" width="42" height="20" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Issue_Join_di" bpmnElement="Flow_Issue_Join">
+        <di:waypoint x="520" y="371" />
+        <di:waypoint x="520" y="409" />
+        <di:waypoint x="569" y="409" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Zero_Join_di" bpmnElement="Flow_Zero_Join">
+        <di:waypoint x="704.5" y="368" />
+        <di:waypoint x="704.5" y="409" />
+        <di:waypoint x="611" y="409" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Join_Fulfilled_di" bpmnElement="Flow_Join_Fulfilled">
+        <di:waypoint x="590" y="430" />
+        <di:waypoint x="590" y="454" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Fulfilled_Full_di" bpmnElement="Flow_Fulfilled_Full">
+        <di:waypoint x="590" y="496" />
+        <di:waypoint x="590" y="533" />
+        <bpmndi:BPMNLabel><dc:Bounds x="599" y="505" width="46" height="23" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Fulfilled_Lost_di" bpmnElement="Flow_Fulfilled_Lost">
+        <di:waypoint x="569" y="475" />
+        <di:waypoint x="338" y="475" />
+        <bpmndi:BPMNLabel><dc:Bounds x="443" y="449" width="40" height="21" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Lost_PartialOrNone_di" bpmnElement="Flow_Lost_PartialOrNone">
+        <di:waypoint x="272" y="501" />
+        <di:waypoint x="272" y="533" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataFlow_DemandRecord_di" bpmnElement="DataFlow_DemandRecord">
+        <di:waypoint x="272" y="208" />
+        <di:waypoint x="272" y="245" />
+        <bpmndi:BPMNLabel><dc:Bounds x="210" y="282" width="125" height="24" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_StoreOrder_di" bpmnElement="MessageFlow_StoreOrder">
+        <di:waypoint x="121" y="117" />
+        <di:waypoint x="255" y="117" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

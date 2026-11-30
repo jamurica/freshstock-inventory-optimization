@@ -20,17 +20,24 @@ foreach ($format in 'svg', 'png') {
     if ($LASTEXITCODE -ne 0) { throw "PlantUML $format export failed." }
 }
 
+$panelSets = @{
+    p3_as_is = @('receipt', 'issue')
+    p3_to_be = @('receipt', 'issue')
+    p4_to_be = @('withdrawal', 'risk')
+}
 foreach ($file in Get-ChildItem $scratch -File) {
-    if ($file.BaseName -notlike 'p3_*') {
-        Copy-Item -LiteralPath $file.FullName -Destination $exports
+    $name = $file.Name
+    if ($panelSets.ContainsKey($file.BaseName)) {
+        $name = $file.BaseName + '_' + $panelSets[$file.BaseName][0] + $file.Extension
     }
+    Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $exports $name)
 }
 
-# Stack two independent P3 activities without adding any control flow.
+# Keep combined previews for existing links. Report-ready panels also stand alone.
 $svgNs = 'http://www.w3.org/2000/svg'
 $gap = 24
-foreach ($variant in 'p3_as_is', 'p3_to_be') {
-    $panels = @($variant, "${variant}_issue")
+foreach ($variant in $panelSets.Keys) {
+    $panels = @($variant, ($variant + '_' + $panelSets[$variant][1]))
     $pngs = @($panels | ForEach-Object {
         [Drawing.Image]::FromFile((Join-Path $scratch "$_.png"))
     })

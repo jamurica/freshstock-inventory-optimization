@@ -1,0 +1,23 @@
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam TitleFontSize 18
+skinparam conditionStyle inside
+skinparam ArrowColor #273B53
+skinparam swimlaneBorderColor #7C8B9C
+skinparam swimlaneTitleFontColor #162A40
+skinparam swimlaneTitleFontSize 16
+
+skinparam activity {
+  BackgroundColor #EDF4FA
+  BorderColor #344E66
+  FontColor #13273D
+  FontSize 16
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #344E66
+  DiamondFontColor #13273D
+  DiamondFontSize 16
+  StartColor #25465D
+  EndColor #25465D
+}

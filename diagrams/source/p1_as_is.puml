@@ -1,17 +1,19 @@
 @startuml p1_as_is
-skinparam shadowing false
-skinparam defaultFontName Arial
+!include activity_style.iuml
 title P1 / AS-IS
-partition "Planowanie i zakupy" {
+|Planning| Planowanie i zakupy
+|Source| Właściciele danych
+|Planning|
 start
-:Pobierz raporty popytu, partii i dostaw w drodze;
-:Scal raporty ręcznie w Excelu;
-:Zweryfikuj kompletność i zgodność danych;
-while (Wykryto błąd?) is ([tak])
-  :Wyjaśnij i skoryguj dane ze źródłem;
-  :Ponownie zweryfikuj dane;
-endwhile ([nie])
-:Sporządź zestawienie i przekaż do P2;
+:Pobierz raporty źródłowe;
+:Scal raporty w Excelu;
+repeat
+  :Sprawdź kompletność\ni spójność danych;
+  |Source|
+  backward:Skoryguj dane u źródła\n(poza zakresem modelu);
+  |Planning|
+repeat while () is ([dane niespójne]) not ([dane spójne])
+
+:Udostępnij zestawienie P2;
 stop
-}
 @enduml

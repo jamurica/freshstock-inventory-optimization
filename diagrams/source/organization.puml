@@ -1,5 +1,7 @@
 @startwbs organization
 skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam TitleFontSize 18
 skinparam shadowing false
 title Struktura organizacyjna FreshStock
 * Zarząd

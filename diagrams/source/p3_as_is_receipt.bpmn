@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  id="Definitions" targetNamespace="urn:freshstock:p3-as-is-receipt">
+  <bpmn:message id="ArrivalNotice" name="Awizo przyjazdu" />
+  <bpmn:collaboration id="Collaboration" name="P3 / AS-IS / a. Przyjęcie dostawy">
+    <bpmn:participant id="FreshStock" name="FreshStock" processRef="Process" />
+    <bpmn:participant id="Partner" name="Dostawca" />
+    <bpmn:messageFlow id="MessageFlow_ArrivalNotice" sourceRef="Partner" targetRef="Arrival" messageRef="ArrivalNotice" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process" name="P3 / AS-IS / a. Przyjęcie dostawy" isExecutable="false">
+    <bpmn:documentation>Niezależny wyzwalacz: przyjazd dostawy zgłoszony przez dostawcę. Awizo jest informacją, a przyjęcie dotyczy fizycznych partii. Niezgodność ilości/jakości i opóźnienie trafiają do obsługi poza zakresem modelu ilościowego.</bpmn:documentation>
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Warehouse" name="Magazyn i logistyka">
+        <bpmn:flowNodeRef>Arrival</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Inspect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Update</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Stocked</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Quality" name="Kontrola jakości">
+        <bpmn:flowNodeRef>Deviation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>HandedOver</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Arrival" name="Dostawa przyjechała">
+      <bpmn:outgoing>Flow_Arrival_Inspect</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Arrival_message" messageRef="ArrivalNotice" />
+    </bpmn:startEvent>
+    <bpmn:task id="Inspect" name="Sprawdź ilość, jakość i termin">
+      <bpmn:documentation>Porównaj dostawę z potwierdzonym zamówieniem, sprawdź ilość, jakość i termin dostawy względem terminu umówionego.</bpmn:documentation>
+      <bpmn:incoming>Flow_Arrival_Inspect</bpmn:incoming>
+      <bpmn:outgoing>Flow_Inspect_Check</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Check" gatewayDirection="Diverging">
+      <bpmn:documentation>Zwykłe przyjęcie obejmuje tylko dostawę zgodną i terminową. Rozpatrzenie odstępstwa i ewentualne przyjęcie po decyzji pozostają poza modelem ilościowym.</bpmn:documentation>
+      <bpmn:incoming>Flow_Inspect_Check</bpmn:incoming>
+      <bpmn:outgoing>Flow_Check_Record</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Check_Deviation</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Record" name="Zarejestruj partię i datę">
+      <bpmn:documentation>Zapisz datę utraty ważności oraz identyfikator i ilość partii.</bpmn:documentation>
+      <bpmn:incoming>Flow_Check_Record</bpmn:incoming>
+      <bpmn:outgoing>Flow_Record_Update</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataOutput id="LotRecord_output" name="Zapis partii" />
+        <bpmn:inputSet />
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>LotRecord_output</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataOutputAssociation id="DataFlow_LotRecord">
+        <bpmn:sourceRef>LotRecord_output</bpmn:sourceRef>
+        <bpmn:targetRef>LotRecord</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="Update" name="Zaktualizuj stan dla P1 i P4">
+      <bpmn:incoming>Flow_Record_Update</bpmn:incoming>
+      <bpmn:outgoing>Flow_Update_Stocked</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Stocked" name="Partia przyjęta">
+      <bpmn:incoming>Flow_Update_Stocked</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Deviation" name="Obsłuż odstępstwo (poza zakresem modelu)">
+      <bpmn:documentation>Potwierdź uzgodnienie z dostawcą i decyzję kontroli jakości. Model ilościowy nie symuluje dalszej ścieżki wyjątku.</bpmn:documentation>
+      <bpmn:incoming>Flow_Check_Deviation</bpmn:incoming>
+      <bpmn:outgoing>Flow_Deviation_HandedOver</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="HandedOver" name="Przekazano wyjątek">
+      <bpmn:incoming>Flow_Deviation_HandedOver</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataObject id="LotRecord_object" name="Zapis partii" />
+    <bpmn:dataObjectReference id="LotRecord" dataObjectRef="LotRecord_object" name="Zapis partii" />
+    <bpmn:sequenceFlow id="Flow_Arrival_Inspect" sourceRef="Arrival" targetRef="Inspect" />
+    <bpmn:sequenceFlow id="Flow_Inspect_Check" sourceRef="Inspect" targetRef="Check" />
+    <bpmn:sequenceFlow id="Flow_Check_Record" sourceRef="Check" targetRef="Record" name="zgodna i w terminie">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">conforming and on_time</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Check_Deviation" sourceRef="Check" targetRef="Deviation" name="niezgodna lub opóźniona">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">not conforming or not on_time</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Record_Update" sourceRef="Record" targetRef="Update" />
+    <bpmn:sequenceFlow id="Flow_Update_Stocked" sourceRef="Update" targetRef="Stocked" />
+    <bpmn:sequenceFlow id="Flow_Deviation_HandedOver" sourceRef="Deviation" targetRef="HandedOver" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram" name="P3 / AS-IS / a. Przyjęcie dostawy">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="FreshStock_di" bpmnElement="FreshStock" isHorizontal="false">
+        <dc:Bounds x="171" y="20" width="509" height="544" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Partner_di" bpmnElement="Partner" isHorizontal="true">
+        <dc:Bounds x="14" y="87" width="108" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Warehouse_di" bpmnElement="Warehouse" isHorizontal="false">
+        <dc:Bounds x="171" y="50" width="278" height="514" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Quality_di" bpmnElement="Quality" isHorizontal="false">
+        <dc:Bounds x="449" y="50" width="231" height="514" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Arrival_di" bpmnElement="Arrival">
+        <dc:Bounds x="290" y="107" width="34" height="34" />
+        <bpmndi:BPMNLabel><dc:Bounds x="332" y="112" width="102" height="26" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inspect_di" bpmnElement="Inspect">
+        <dc:Bounds x="236" y="173" width="142" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check" isMarkerVisible="true">
+        <dc:Bounds x="286" y="255" width="42" height="42" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Record_di" bpmnElement="Record">
+        <dc:Bounds x="236" y="348" width="142" height="53" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Update_di" bpmnElement="Update">
+        <dc:Bounds x="236" y="434" width="142" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stocked_di" bpmnElement="Stocked">
+        <dc:Bounds x="290" y="502" width="34" height="34" />
+        <bpmndi:BPMNLabel><dc:Bounds x="231" y="541" width="152" height="30" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Deviation_di" bpmnElement="Deviation" bioc:fill="#FFF3E4">
+        <dc:Bounds x="527" y="249" width="135" height="54" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="HandedOver_di" bpmnElement="HandedOver">
+        <dc:Bounds x="577.5" y="346" width="34" height="34" />
+        <bpmndi:BPMNLabel><dc:Bounds x="518.5" y="385" width="152" height="30" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LotRecord_di" bpmnElement="LotRecord">
+        <dc:Bounds x="402" y="358" width="23" height="32" />
+        <bpmndi:BPMNLabel><dc:Bounds x="378" y="397" width="70" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Arrival_Inspect_di" bpmnElement="Flow_Arrival_Inspect">
+        <di:waypoint x="307" y="141" />
+        <di:waypoint x="307" y="173" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Inspect_Check_di" bpmnElement="Flow_Inspect_Check">
+        <di:waypoint x="307" y="221" />
+        <di:waypoint x="307" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Check_Record_di" bpmnElement="Flow_Check_Record">
+        <di:waypoint x="307" y="297" />
+        <di:waypoint x="307" y="348" />
+        <bpmndi:BPMNLabel><dc:Bounds x="318" y="305" width="116" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Check_Deviation_di" bpmnElement="Flow_Check_Deviation">
+        <di:waypoint x="328" y="276" />
+        <di:waypoint x="527" y="276" />
+        <bpmndi:BPMNLabel><dc:Bounds x="338" y="241" width="101" height="26" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Record_Update_di" bpmnElement="Flow_Record_Update">
+        <di:waypoint x="307" y="401" />
+        <di:waypoint x="307" y="434" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Update_Stocked_di" bpmnElement="Flow_Update_Stocked">
+        <di:waypoint x="307" y="483" />
+        <di:waypoint x="307" y="502" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Deviation_HandedOver_di" bpmnElement="Flow_Deviation_HandedOver">
+        <di:waypoint x="594.5" y="303" />
+        <di:waypoint x="594.5" y="346" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataFlow_LotRecord_di" bpmnElement="DataFlow_LotRecord">
+        <di:waypoint x="378" y="374.5" />
+        <di:waypoint x="402" y="374" />
+        <bpmndi:BPMNLabel><dc:Bounds x="378" y="397" width="70" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_ArrivalNotice_di" bpmnElement="MessageFlow_ArrivalNotice">
+        <di:waypoint x="122" y="124" />
+        <di:waypoint x="290" y="124" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

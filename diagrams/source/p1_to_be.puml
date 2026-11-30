@@ -1,18 +1,18 @@
 @startuml p1_to_be
-skinparam shadowing false
-skinparam defaultFontName Arial
+!include activity_style.iuml
 title P1 / TO-BE
-|System wspierający|
+|System| System wspierający
+|Planning| Planowanie i zakupy
+|System|
 start
-:Pobierz i zintegruj popyt, partie oraz dostawy w drodze (U1);
-:Sprawdź kompletność i spójność;
-while (Wykryto błąd?) is ([tak])
-  |Planowanie i zakupy|
-  :Wyjaśnij i skoryguj wyjątek;
-  |System wspierający|
-  :Ponownie zweryfikuj dane;
-endwhile ([nie])
-:Zaktualizuj rejestr partii i udostępnij\naktualne informacje o alertach P4 (U2);
-:Udostępnij dane do P2;
+:Pobierz i scal dane (U1);
+repeat
+  :Sprawdź kompletność\ni spójność danych;
+  |Planning|
+  backward:Skoryguj dane u źródła\n(poza zakresem modelu);
+  |System|
+repeat while () is ([dane niespójne]) not ([dane spójne])
+:Zaktualizuj rejestr partii\ni dostęp do alertów (U2);
+:Udostępnij zestawienie P2;
 stop
 @enduml

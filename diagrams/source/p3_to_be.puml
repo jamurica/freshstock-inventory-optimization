@@ -1,46 +1,44 @@
 @startuml p3_to_be
-skinparam shadowing false
-skinparam defaultFontName Arial
-title P3 / TO-BE / przyjęcie dostawy
-|Magazyn i logistyka|
+!include activity_style.iuml
+title P3 / TO-BE / a. Przyjęcie dostawy
+|Warehouse| Magazyn i logistyka
+|Quality| Kontrola jakości
+|Warehouse|
 start
-:Przyjazd dostawy;
-:Sprawdź ilość i jakość;
-if (Czy dostawa zgodna?) then ([zgodna])
-:Zapisz partię i datę utraty ważności\nw centralnym rejestrze;
-  :Zwiększ stan i udostępnij dane P1 oraz P4;
-else ([niezgodna])
-  |Kontrola jakości|
-  :Obsłuż niezgodność <<poza symulacją>>;
+:Odbierz awizo przyjazdu dostawy; <<acceptEvent>>
+:Sprawdź ilość, jakość i termin;
+if () then ([zgodna i w terminie])
+  :Zarejestruj partię i datę\nw centralnym rejestrze;
+  :Zaktualizuj stan dla P1 i P4;
+  stop
+else ([niezgodna lub opóźniona])
+  |Quality|
+  :Obsłuż odstępstwo\n(poza zakresem modelu);
+  stop
 endif
-stop
-
 @enduml
 
 @startuml p3_to_be_issue
-skinparam shadowing false
-skinparam defaultFontName Arial
-title P3 TO-BE / wydanie na zamówienie klienta
-
-|Sprzedaż i obsługa klienta|
+!include activity_style.iuml
+title P3 / TO-BE / b. Wydanie na zamówienie sklepu
+|Sales| Sprzedaż i obsługa klienta
+|Warehouse| Magazyn i logistyka
+|Sales|
 start
-:Odbierz zamówienie sklepu i zapisz pełny popyt;
-|Magazyn i logistyka|
-:Sprawdź ważne partie (centralny rejestr);
-if (Czy dostępne są sztuki?) then ([dostępne > 0])
-  :Kompletuj partie o expiry_day > t według FEFO (U6);
-  if (Czy wystarczy na całe zamówienie?) then ([dostępne >= popyt])
-    :Wydaj pełną ilość;
-  else ([dostępne < popyt])
-    :Wydaj dostępną ilość;
-    |Sprzedaż i obsługa klienta|
-    :Odnotuj pozostałą ilość jako utracony popyt;
-  endif
-  |Magazyn i logistyka|
-  :Zmniejsz stan i udostępnij dane P1 oraz P4;
-else ([dostępne = 0])
-  |Sprzedaż i obsługa klienta|
-  :Odnotuj całe zamówienie jako utracony popyt;
+:Odbierz zamówienie sklepu; <<acceptEvent>>
+:Zarejestruj popyt D;
+|Warehouse|
+:Sprawdź ważny zapas A;
+if () then ([A > 0])
+  :Wydaj Y = min(D, A) według\nFEFO (U6) i zaktualizuj stan;
+else ([A = 0])
+  :Ustal wydanie Y = 0;
 endif
-stop
+if () then ([Y = D])
+  stop
+else ([Y < D])
+  |Sales|
+  :Zapisz utracony popyt D − Y;
+  stop
+endif
 @enduml

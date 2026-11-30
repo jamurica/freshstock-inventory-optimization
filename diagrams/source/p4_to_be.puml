@@ -1,26 +1,40 @@
 @startuml p4_to_be
-skinparam shadowing false
-skinparam defaultFontName Arial
-title P4 / TO-BE
-|Kontrola jakości|
+!include activity_style.iuml
+title P4 / TO-BE / a. Poranne wycofanie
+|Quality| Kontrola jakości
+|Warehouse| Magazyn i logistyka
+|Finance| Finanse
+|Quality|
 start
-:Rano przed przyjęciami i wydaniami sprawdź daty partii;
-if (Czy są partie nieważne?) then ([expiry_day <= t])
-  :Wycofaj wszystkie nieważne partie ze sprzedaży;
-  |Magazyn i logistyka|
-  :Zaktualizuj stan i przekaż partie do utylizacji;
-  |Finanse|
-  :Zaewidencjonuj rzeczywistą stratę;
-else ([brak nieważnych partii])
+:Sprawdź daty partii rano\nprzed przyjęciami i wydaniami;
+if () then ([brak nieważnych])
+  :Zakończ kontrolę\nbez wycofania;
+  stop
+else ([są nieważne])
+  :Wycofaj nieważne partie;
+  |Warehouse|
+  :Zaktualizuj stan\ni przekaż do utylizacji;
+  |Finance|
+  :Zaewidencjonuj\nrzeczywistą stratę;
+  stop
 endif
-|System wspierający|
-:Wieczorem po aktualizacji P1 projektuj FEFO\ndo utraty ważności aktualnych partii,\nz prognozą i potwierdzonymi dostawami (U7);
-if (Czy projekcja wskazuje ryzyko?) then ([zagrożone sztuki > 0])
-  |Kontrola jakości|
-  :Udostępnij P2 alert z liczbą partii, sztuk i wartością (U8);
-else ([zagrożone sztuki = 0])
-  |System wspierający|
-  :Zapisz zerowe ryzyko dla dnia;
+@enduml
+
+@startuml p4_to_be_risk
+!include activity_style.iuml
+title P4 / TO-BE / b. Wieczorna ocena ryzyka
+|System| System wspierający
+|Quality| Kontrola jakości
+|System|
+start
+:Wczytaj wieczorne dane P1;
+:Projektuj ryzyko metodą FEFO (U7);
+if () then ([ryzyko = 0])
+  :Zapisz zerowe ryzyko;
+  stop
+else ([ryzyko > 0])
+  |Quality|
+  :Udostępnij P2 alert (U8);
+  stop
 endif
-stop
 @enduml

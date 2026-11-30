@@ -1,27 +1,49 @@
-# Agent B
+# Agent B — etap 8
 
 **STATUS: COMPLETED**
 
 Data: 2026-11-30
 
-Commit bazowy: `5572e64`
+Commit bazowy: `0b495fd`
 
-## Zakres wykonany
+## Zakres i pliki
 
-- `diagrams/source/` zawiera osiem modeli UML P1–P4 × AS-IS/TO-BE, dwa dokumenty BPMN 2.0 XML z DI dla P2, mapę procesów i strukturę organizacyjną. P3 ma w każdym wariancie osobne panele dla przyjęcia i wydania, z niezależnymi początkami i końcami.
-- `diagrams/exports/` zawiera 12 par SVG i PNG. Pełna lista źródeł i grafik oraz sposób odtworzenia znajdują się w `diagrams/README.md`. `diagrams/render_uml.ps1` odtwarza eksporty PlantUML.
-- `report/inputs/business/business_context.md` zawiera opis firmy i ról, problemy, porównanie AS-IS/TO-BE, macierz P1–P4/U1–U8, ryzyka oraz rachunek P1 jako założenie. P2 odwzorowuje polityki A/C, P3 uwzględnia utracony popyt i wyjątki poza symulacją, a P4 oddziela codzienne wycofanie od wieczornego alertu.
+- `diagrams/source/` — poprawione 8 modeli UML aktywności, mapa i struktura w PlantUML, wspólny styl `activity_style.iuml` oraz 8 modeli BPMN 2.0. W BPMN dwa niezależne wyzwalacze P3 rozdzielono na panele a/b w każdym stanie, stąd 10 plików XML z DI.
+- `diagrams/exports/` — 23 zestawy PDF/SVG/PNG gotowe do składu, w tym 11 arkuszy aktywności UML, 10 arkuszy BPMN, mapa i struktura. Trzy dodatkowe pary SVG/PNG utrzymują dotychczasowe podglądy łączone P3 i P4 TO-BE.
+- `diagrams/render_uml.ps1`, `render_bpmn.ps1`, `render_pdf.ps1`, `validate_bpmn.ps1` — sprawdzenie i odtwarzanie eksportów lokalnie.
+- [`diagrams/README.md`](../../diagrams/README.md) — indeks dla C z sugerowanymi podpisami, źródłami, eksportami i orientacją A4. [`diagrams/validation.md`](../../diagrams/validation.md) — dowody formalne, prześledzone ścieżki i pomiary PDF.
+- [`report/inputs/business/business_context.md`](../../report/inputs/business/business_context.md) — interesariusze, przepływy informacji, materiału i decyzji, opis czterech procesów, cztery hipotetyczne ograniczenia AS-IS, macierz U1–U8 i sposób oceny, ryzyka, legenda oraz akapit walidacji do raportu. Osobny rachunek P1 obejmuje minuty na cykl i godziny na rok w dwóch założeniach.
 
-## Sprawdzenia
+## Pokrycie uwag akademickich
 
-- `git status --short --untracked-files=all` przed pracą pokazał czyste drzewo. Pod koniec pracy były widoczne równoległe zmiany A.
-- `java -jar plantuml.jar -charset UTF-8 -checkonly diagrams/source` zakończyło się kodem 0. Opcje `-tsvg` i `-tpng` w `diagrams/render_uml.ps1` wygenerowały grafiki.
-- Walidacja `System.Xml.XmlReader` według XSD OMG przeszła dla obu dokumentów. Sprawdzono unikalność identyfikatorów, odwołania węzłów, przynależność do torów, granice przepływów, kompletność DI i warunki wyjścia z bramki.
-- Oba modele BPMN zaimportowały się bez ostrzeżeń do lokalnego `bpmn-js` 18.3.1. `viewer.saveSVG()` i rasteryzacja w Chrome headless wygenerowały pary SVG i PNG. Narzędzia pobrano do katalogu tymczasowego. Render korzystał z plików lokalnych.
-- Sprawdzono wizualnie 12 grafik PNG, poprawność odczytu wszystkich 12 SVG i obecność obu paneli w każdym SVG P3. Reguły A/C porównano z metodyką i roboczym `src/policies.py`, a kolejność P4/P2 z roboczym `src/simulation.py`. Testów symulatora na etapie B nie uruchamiano.
+| Uwaga | Zmiana i dowód |
+| --- | --- |
+| H1 | Pełne pokrycie P1–P4 × AS-IS/TO-BE w UML i BPMN. Zatwierdzony zakres ujęto w opisie biznesowym i indeksie do raportu. |
+| H2 | 23 arkusze wektorowe SVG/PDF z towarzyszącymi PNG. Osobne arkusze P3 i P4 TO-BE, poziome etykiety i sugerowana orientacja A4. Wszystkie strony wyrenderowano i przejrzano. Poppler wskazał najmniejsze etykiety ok. 9,0–10,7 pt w skali naturalnej. |
+| M8 | Protokół zawiera wyniki PlantUML, XSD, sprawdzenia DI i ścieżek, importu bpmn-js i kontroli wizualnej. Akapit w opisie biznesowym nadaje się do włączenia do raportu. |
+| L1 | Ujednolicono tytuły P3 i podpisy a/b. Na ścieżkach odstępstw widnieje „poza zakresem modelu”. |
+| L2 | Uzgodniono nazwy czynności P2 w obu notacjach, w tym odczyt danych, obliczenie rekomendacji i rejestrację dostawy na t + L. Odmowę i upływ terminu pokazano w BPMN jako osobne ścieżki prowadzące do wyjaśnienia wyjątku. |
+| L3 | P1 AS-IS ma takie same tory ról jak pozostałe UML. Powrót po korekcie biegnie przez węzeł scalenia do ponownej walidacji. |
+| O3 | Nowe modele BPMN obejmują P1, oba niezależne wyzwalacze P3 i P4 w obu stanach. |
 
-## Przekazanie
+## Polecenia i wyniki
 
-Pakiet B można commitować jako `docs: add FreshStock business process models`. Z katalogu głównego dołącz wyłącznie pliki B za pomocą `git add -- diagrams/ report/inputs/business/ specification/status/B.md`. Sprawdź `git diff --cached --name-only`, a gdy indeks zawiera wyłącznie zamierzony zakres, wykonaj commit. Po integracji z ukończonym A uruchom D na stabilnym commicie według `prompts/04_D_technical_review.md`. D czeka na zakończenie i integrację A. Do prac raportowych C przekaż `report/inputs/business/business_context.md` i `diagrams/README.md`. C rozpoczyna etap `prompts/06_C_analysis_report.md` po zweryfikowanym pełnym eksperymencie A.
+- `git status --short --untracked-files=all`, `git rev-parse --short HEAD`, `git diff --check -- diagrams report/inputs/business specification/status/B.md`. Drzewo było czyste na wejściu etapu. W trakcie pojawiły się równoległe zmiany A, poza zakresem tego pakietu.
+- `java -jar plantuml.jar -charset UTF-8 -checkonly diagrams/source` zakończyło się kodem 0. `diagrams/render_uml.ps1` oraz ponowny eksport P2 TO-BE dały aktualne SVG i PNG.
+- `diagrams/validate_bpmn.ps1 -Xsd <katalog>/BPMN20.xsd` przeszło dla 10/10 XML. `diagrams/render_bpmn.ps1` potwierdził 10 importów i zero ostrzeżeń. Pełne wywołania skryptów z parametrami znajdują się w indeksie.
+- `diagrams/render_pdf.ps1` wygenerował 23 PDF-y. `pdfinfo` wykazał po jednej stronie i obrót 0°, `pdfimages -list` brak rastrów, `pdftohtml -xml -i -stdout -zoom 3` wielkości etykiet, a `pdftoppm -r 144 -png -singlefile` dał obrazy do przeglądu wszystkich stron. Przejrzano też trzy łączone podglądy PNG.
+- Odczytano technicznie 26 SVG i 26 PNG. Potwierdzono 23 zestawy trzech formatów i działanie 124 odnośników względnych w dokumentacji B.
+- Prześledzono logikę obu stanów w obu notacjach, wraz z warunkami granicznymi i wyjątkami. Walidacja dotyczyła modeli i eksportów.
 
-Otwarte ustalenie z prowadzącym dotyczy zakresu UML/BPMN. Eksporty dostarczono jako SVG i PNG, a PNG można włączyć do LaTeX. Kolejne etapy oczekują na decyzję użytkownika.
+## Przekazanie i commit
+
+Pakiet B jest gotowy do commita `feat: complete UML and BPMN models and improve diagram readability`. Z katalogu głównego uruchom:
+
+```powershell
+git add -- diagrams/ report/inputs/business/business_context.md specification/status/B.md
+git diff --cached --name-only
+```
+
+Po sprawdzeniu listy plików utwórz commit B. Zadanie A jest ukończone i zapisane w commicie `d9f7a79`, więc po commicie B można uruchomić **C** z `prompts/11_C_academic_revision.md`. Przekaż mu indeks, opis i protokół. C zastępuje historyczny opis zakresu notacji w raporcie informacją o komplecie 8 UML i 8 BPMN, składa aneks w tym samym PDF i kontroluje położenie oraz rozmiar grafik po osadzeniu. Pomiar 9,0–10,7 pt dotyczy naturalnej skali dostarczonych arkuszy.
+
+Commit i push nie zostały wykonane.

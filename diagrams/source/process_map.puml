@@ -2,6 +2,8 @@
 !pragma layout smetana
 skinparam shadowing false
 skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam TitleFontSize 18
 top to bottom direction
 title Mapa procesów FreshStock
 rectangle "Zarząd\nNadzór nad kosztami i dostępnością" as Management
@@ -19,7 +21,8 @@ P2 --> Suppliers : zamówienia
 Suppliers --> P3 : dostawy
 P2 --> P3 : potwierdzone dostawy
 P3 --> P4 : stany partii
-P4 --> P2 : straty / ryzyko w TO-BE
+P1 --> P4 : dane do oceny w TO-BE
+P4 --> P2 : straty, w TO-BE też ryzyko
 P4 --> Finance : dane o stratach
 Management ..> P2 : nadzór
 @enduml

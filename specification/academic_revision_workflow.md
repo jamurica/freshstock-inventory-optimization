@@ -1,0 +1,18 @@
+# Instrukcja użytkownika — etap 8
+Pakiet jest nakładką na istniejący katalog projektu. Skopiuj jego zawartość do głównego folderu repo (tam gdzie AGENTS.md, run.py i .git). Nie twórz drugiego katalogu projektu. Nie zastępuj żadnych dotychczasowych plików. Pliki 09–12 są nowymi promptami, nie uruchamiaj ponownie 01–07. `materials_local/academic_review/claude_review.md` to lokalna kopia recenzji, nie commitować. Oryginalne materiały dydaktyczne już powinny być w materials_local; jeśli ich brak, skopiuj własne oryginały. Upewnij się, że lokalnie istnieją full/sensitivity, .venv i PDF. Sprawdź git status i dotychczasowy stan commitów. Nie używaj git add . podczas równoległości.
+
+Przed startem: `git check-ignore -v materials_local/academic_review/claude_review.md` (musi potwierdzić ignorowanie). Jeśli nie, nie dodawaj pliku do Git; najpierw popraw lokalne ignorowanie. Dodaj wyłącznie dwa nowe pliki specification i cztery prompty: `git add -- specification/academic_revision.md specification/academic_revision_workflow.md prompts/09_A_academic_revision.md prompts/10_B_academic_revision.md prompts/11_C_academic_revision.md prompts/12_D_academic_review.md`. Sprawdź `git diff --cached --name-only`, commit `docs: define academic revision scope and agent tasks`.
+
+Uruchom w istniejących sesjach A i B równolegle (lub po kolei jeśli wygodniej). High/Extra High dobrze pasuje do złożonej pracy, szczególnie C i D. Każdy ma precyzyjny zakres; nie oczekuj automatycznej koordynacji. W każdej sesji użyj jednej krótkiej instrukcji:
+
+A: „Jesteś agentem A. Przeczytaj AGENTS.md i specification/academic_revision.md. Wykonaj prompts/09_A_academic_revision.md. Zmiany zatwierdzone przez użytkownika mają pierwszeństwo w zakresie etapu 8. B może pracować równolegle. Zakończ po swoim zadaniu, bez commita/pusha.”
+
+B: „Jesteś agentem B. Przeczytaj AGENTS.md i specification/academic_revision.md. Wykonaj prompts/10_B_academic_revision.md. A może pracować równolegle. Zakończ po swoim zadaniu, bez commita/pusha.”
+
+Po ukończeniu A i B wykonaj osobne commity (tylko pliki danego agenta), sprawdź statusy oraz wyniki. A: `feat: add isolated shelf-life stress experiment A6`; B: `feat: complete UML and BPMN models and improve diagram readability`. Kolejność commitów A/B dowolna. Jeśli któryś ma BLOCKED, rozwiąż rzeczywisty problem przed C.
+
+C: „Jesteś agentem C. A i B zakończyli etap 8 i ich zmiany są zatwierdzone. Przeczytaj AGENTS.md i specification/academic_revision.md oraz aktualne przekazania A/B. Wykonaj prompts/11_C_academic_revision.md. Opracuj rzeczywiste wyniki, skompiluj kompletny raport i prezentację; nie pozostawiaj niedokończonych elementów. STOP, bez commita/pusha.” Commit po weryfikacji: `feat: complete academic report, cost analysis and presentation`.
+
+D: „Jesteś agentem D. Przeczytaj AGENTS.md i specification/academic_revision.md. Wykonaj prompts/12_D_academic_review.md na stabilnym commicie i finalnych lokalnych artefaktach. Dokonaj niezależnej recenzji, zamknij wszystkie uwagi lub podaj NO-GO. Nie poprawiaj samodzielnie projektu. STOP, bez commita/pusha.” Commit: `docs: verify final academic revision of FreshStock`.
+
+Jeżeli NO-GO: przekaż wyłącznie przypisane uwagi właścicielowi przez prompts/08_fixes.md, wskazując reviews/academic_final_review.md i aktualną specyfikację; ponowna recenzja D. GO tylko po dowodach. Nie wysyłaj materiałów dydaktycznych, danych surowych, lokalnych PDF z danymi osobowymi ani .venv na GitHub. Wersja angielska dopiero po zaliczeniu. Końcowy raport i prezentacja są lokalne i gotowe do oddania. Jeśli chcesz dodatkowej niezależnej recenzji, podaj jej nowe PDF, prezentację, wytyczne, diagrams/ i results/tables + figures, oraz aktualny link/SHA.

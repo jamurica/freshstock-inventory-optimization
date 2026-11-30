@@ -1,0 +1,20 @@
+@startuml p2_as_is
+skinparam shadowing false
+skinparam defaultFontName Arial
+title P2 / AS-IS
+|Planowanie i zakupy|
+start
+:Wieczorem odczytaj dane P1 dla SKU;
+:Wyznacz IP = stan końcowy + wszystkie zamówienia w drodze;
+:Odczytaj stały próg s i stałą wielkość Q (polityka A);
+if (Czy IP jest poniżej s?) then ([IP < s])
+  :Złóż zamówienie q = Q;
+  |Dostawca|
+  :Potwierdź pełną dostawę na rano t + L;
+  |Planowanie i zakupy|
+  :Zarejestruj potwierdzone zamówienie dla P3;
+else ([IP >= s])
+  :Zakończ dzień dla SKU bez zamówienia;
+endif
+stop
+@enduml

@@ -1,0 +1,18 @@
+@startuml p1_to_be
+skinparam shadowing false
+skinparam defaultFontName Arial
+title P1 / TO-BE
+|System wspierający|
+start
+:Pobierz i zintegruj popyt, partie oraz dostawy w drodze (U1);
+:Sprawdź kompletność i spójność;
+while (Wykryto błąd?) is ([tak])
+  |Planowanie i zakupy|
+  :Wyjaśnij i skoryguj wyjątek;
+  |System wspierający|
+  :Ponownie zweryfikuj dane;
+endwhile ([nie])
+:Zaktualizuj rejestr partii i udostępnij\naktualne informacje o alertach P4 (U2);
+:Udostępnij dane do P2;
+stop
+@enduml

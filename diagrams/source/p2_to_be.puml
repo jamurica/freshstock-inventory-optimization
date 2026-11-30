@@ -1,0 +1,24 @@
+@startuml p2_to_be
+skinparam shadowing false
+skinparam defaultFontName Arial
+title P2 / TO-BE
+|System wspierający|
+start
+:Wieczorem wczytaj dane SKU z P1 i informację o ryzyku z P4;
+:Prognozuj popyt z 8 ostatnich obserwacji\ntego samego dnia tygodnia (U3);
+:Oblicz SS z 28 ostatnich błędów prognozy (U4);
+:Projektuj FEFO do rana t + L przed popytem,\nz potwierdzonymi dostawami i bez nowego zamówienia;
+:Wyznacz q_star i ogranicz do Qmax\nna podstawie minimalnej ważności (U5, polityka C);
+|Planowanie i zakupy|
+:Zweryfikuj rekomendację i informację P4;
+if (Czy potwierdzono dodatnią ilość?) then ([q > 0 i zaakceptowano])
+  :Złóż zamówienie;
+  |Dostawca|
+  :Potwierdź pełną dostawę na rano t + L;
+  |Planowanie i zakupy|
+  :Zarejestruj potwierdzone zamówienie dla P3;
+else ([q = 0 lub odrzucono])
+  :Zakończ dzień dla SKU bez zamówienia;
+endif
+stop
+@enduml

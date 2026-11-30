@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  id="P2Definitions" targetNamespace="urn:freshstock:p2:to-be">
+  <bpmn:message id="OrderMessage" name="Zamówienie" />
+  <bpmn:message id="ConfirmationMessage" name="Potwierdzenie dostawy" />
+  <bpmn:collaboration id="Collaboration" name="P2 / TO-BE">
+    <bpmn:participant id="FreshStock" name="FreshStock" processRef="Purchasing" />
+    <bpmn:participant id="Supplier" name="Dostawca" processRef="Supply" />
+    <bpmn:messageFlow id="Flow_Order_Request" sourceRef="Order" targetRef="Request" messageRef="OrderMessage" />
+    <bpmn:messageFlow id="Flow_Promise_Confirm" sourceRef="Promise" targetRef="Confirm" messageRef="ConfirmationMessage" />
+  </bpmn:collaboration>
+  <bpmn:process id="Purchasing" name="Planowanie i uzupełnianie zapasów" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Systems" name="System wspierający">
+        <bpmn:flowNodeRef>Daily</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Forecast</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Project</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Recommend</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Planning" name="Planowanie i zakupy">
+        <bpmn:flowNodeRef>Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Order</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Register</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ordered</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NoOrder</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Daily" name="Wieczorem / dla SKU">
+      <bpmn:outgoing>Flow_Daily_Read</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="DailyTimer"><bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P1D</bpmn:timeCycle></bpmn:timerEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Read" name="Pobierz dane P1 i informację P4">
+      <bpmn:documentation>Informacja P4 służy kontroli planisty. Nie jest dodatkowym odjęciem od zapasu ani korektą ilości.</bpmn:documentation>
+      <bpmn:incoming>Flow_Daily_Read</bpmn:incoming>
+      <bpmn:outgoing>Flow_Read_Forecast</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Forecast" name="Prognozuj popyt i oblicz SS (U3–U4)">
+      <bpmn:documentation>Prognoza f dla daty docelowej jest średnią 8 ostatnich obserwacji tego samego dnia tygodnia. SS = z*sd_error*sqrt(L), gdzie sd_error to odchylenie próbki z 28 ostatnich błędów prognozy jednodniowej.</bpmn:documentation>
+      <bpmn:incoming>Flow_Read_Forecast</bpmn:incoming>
+      <bpmn:outgoing>Flow_Forecast_Project</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Project" name="Projektuj FEFO do rana t + L">
+      <bpmn:documentation>Dla dni t+1…t+L−1 usuń nieważne, przyjmij potwierdzone dostawy i odejmij prognozowany popyt według FEFO. Rano t+L usuń nieważne i przyjmij potwierdzone dostawy przed popytem. Dla nieznanej ważności użyj minimum katalogowego m.</bpmn:documentation>
+      <bpmn:incoming>Flow_Forecast_Project</bpmn:incoming>
+      <bpmn:outgoing>Flow_Project_Recommend</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Recommend" name="Wyznacz q z limitem ważności (U5)">
+      <bpmn:documentation>q_star = ceil(max(0, f(t+L|t) + SS − I_projected)); Qmax = floor(sumy prognoz od t+L do t+L+m−1); q = min(q_star, Qmax).</bpmn:documentation>
+      <bpmn:incoming>Flow_Project_Recommend</bpmn:incoming>
+      <bpmn:outgoing>Flow_Recommend_Check</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Check" name="Zweryfikuj rekomendację">
+      <bpmn:documentation>W symulacji planista automatycznie akceptuje rekomendację.</bpmn:documentation>
+      <bpmn:incoming>Flow_Recommend_Check</bpmn:incoming>
+      <bpmn:outgoing>Flow_Check_Decision</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Decision" name="Zamówić?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_Check_Decision</bpmn:incoming>
+      <bpmn:outgoing>Flow_Decision_Order</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Decision_NoOrder</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Order" name="Wyślij zamówienie q" messageRef="OrderMessage">
+      <bpmn:incoming>Flow_Decision_Order</bpmn:incoming>
+      <bpmn:outgoing>Flow_Order_Confirm</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="Confirm" name="Odbierz potwierdzenie" messageRef="ConfirmationMessage">
+      <bpmn:incoming>Flow_Order_Confirm</bpmn:incoming>
+      <bpmn:outgoing>Flow_Confirm_Register</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:task id="Register" name="Zapisz dostawę dla P3">
+      <bpmn:incoming>Flow_Confirm_Register</bpmn:incoming>
+      <bpmn:outgoing>Flow_Register_Ordered</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Ordered" name="Zamówiono">
+      <bpmn:incoming>Flow_Register_Ordered</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="NoOrder" name="Bez zamówienia">
+      <bpmn:incoming>Flow_Decision_NoOrder</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Daily_Read" sourceRef="Daily" targetRef="Read" />
+    <bpmn:sequenceFlow id="Flow_Read_Forecast" sourceRef="Read" targetRef="Forecast" />
+    <bpmn:sequenceFlow id="Flow_Forecast_Project" sourceRef="Forecast" targetRef="Project" />
+    <bpmn:sequenceFlow id="Flow_Project_Recommend" sourceRef="Project" targetRef="Recommend" />
+    <bpmn:sequenceFlow id="Flow_Recommend_Check" sourceRef="Recommend" targetRef="Check" />
+    <bpmn:sequenceFlow id="Flow_Check_Decision" sourceRef="Check" targetRef="Decision" />
+    <bpmn:sequenceFlow id="Flow_Decision_Order" sourceRef="Decision" targetRef="Order" name="q &gt; 0 i zgoda">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">q &gt; 0 and accepted</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Decision_NoOrder" sourceRef="Decision" targetRef="NoOrder" name="q = 0 lub odrzucono">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">q = 0 or not accepted</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Order_Confirm" sourceRef="Order" targetRef="Confirm" />
+    <bpmn:sequenceFlow id="Flow_Confirm_Register" sourceRef="Confirm" targetRef="Register" />
+    <bpmn:sequenceFlow id="Flow_Register_Ordered" sourceRef="Register" targetRef="Ordered" />
+  </bpmn:process>
+  <bpmn:process id="Supply" name="Potwierdzenie zamówienia" isExecutable="false">
+    <bpmn:startEvent id="Request" name="Otrzymano zamówienie">
+      <bpmn:outgoing>Flow_Request_Promise</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="OrderReceived" messageRef="OrderMessage" />
+    </bpmn:startEvent>
+    <bpmn:sendTask id="Promise" name="Potwierdź pełną dostawę na rano t + L" messageRef="ConfirmationMessage">
+      <bpmn:incoming>Flow_Request_Promise</bpmn:incoming>
+      <bpmn:outgoing>Flow_Promise_Promised</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="Promised">
+      <bpmn:incoming>Flow_Promise_Promised</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Request_Promise" sourceRef="Request" targetRef="Promise" />
+    <bpmn:sequenceFlow id="Flow_Promise_Promised" sourceRef="Promise" targetRef="Promised" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="FreshStock_di" bpmnElement="FreshStock" isHorizontal="true">
+        <dc:Bounds x="100" y="88" width="1750" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Supplier_di" bpmnElement="Supplier" isHorizontal="true">
+        <dc:Bounds x="100" y="545" width="1750" height="117" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Systems_di" bpmnElement="Systems" isHorizontal="true">
+        <dc:Bounds x="130" y="88" width="1720" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Planning_di" bpmnElement="Planning" isHorizontal="true">
+        <dc:Bounds x="130" y="228" width="1720" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Daily_di" bpmnElement="Daily">
+        <dc:Bounds x="190" y="143" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="143" y="183" width="130" height="20" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Read_di" bpmnElement="Read">
+        <dc:Bounds x="260" y="125" width="140" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forecast_di" bpmnElement="Forecast">
+        <dc:Bounds x="435" y="125" width="140" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Project_di" bpmnElement="Project">
+        <dc:Bounds x="610" y="125" width="140" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Recommend_di" bpmnElement="Recommend">
+        <dc:Bounds x="785" y="125" width="140" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="960" y="260" width="140" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Decision_di" bpmnElement="Decision" isMarkerVisible="true">
+        <dc:Bounds x="1135" y="271" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1108" y="247" width="64" height="20" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Order_di" bpmnElement="Order">
+        <dc:Bounds x="1240" y="260" width="140" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Confirm_di" bpmnElement="Confirm">
+        <dc:Bounds x="1430" y="260" width="140" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Register_di" bpmnElement="Register">
+        <dc:Bounds x="1610" y="260" width="140" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ordered_di" bpmnElement="Ordered">
+        <dc:Bounds x="1790" y="278" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1743" y="318" width="130" height="20" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NoOrder_di" bpmnElement="NoOrder">
+        <dc:Bounds x="1142" y="365" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1095" y="405" width="130" height="20" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Request_di" bpmnElement="Request">
+        <dc:Bounds x="1292" y="585" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Promise_di" bpmnElement="Promise">
+        <dc:Bounds x="1430" y="567" width="140" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Promised_di" bpmnElement="Promised">
+        <dc:Bounds x="1630" y="585" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Daily_Read_di" bpmnElement="Flow_Daily_Read">
+        <di:waypoint x="226" y="161" />
+        <di:waypoint x="260" y="161" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Read_Forecast_di" bpmnElement="Flow_Read_Forecast">
+        <di:waypoint x="400" y="161" />
+        <di:waypoint x="435" y="161" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Forecast_Project_di" bpmnElement="Flow_Forecast_Project">
+        <di:waypoint x="575" y="161" />
+        <di:waypoint x="610" y="161" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Project_Recommend_di" bpmnElement="Flow_Project_Recommend">
+        <di:waypoint x="750" y="161" />
+        <di:waypoint x="785" y="161" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Recommend_Check_di" bpmnElement="Flow_Recommend_Check">
+        <di:waypoint x="925" y="161" />
+        <di:waypoint x="1030" y="161" />
+        <di:waypoint x="1030" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Check_Decision_di" bpmnElement="Flow_Check_Decision">
+        <di:waypoint x="1100" y="296" />
+        <di:waypoint x="1135" y="296" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decision_Order_di" bpmnElement="Flow_Decision_Order">
+        <di:waypoint x="1185" y="296" />
+        <di:waypoint x="1240" y="296" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1180" y="247" width="84" height="20" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decision_NoOrder_di" bpmnElement="Flow_Decision_NoOrder">
+        <di:waypoint x="1160" y="321" />
+        <di:waypoint x="1160" y="365" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1172" y="335" width="130" height="16" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Order_Confirm_di" bpmnElement="Flow_Order_Confirm">
+        <di:waypoint x="1380" y="296" />
+        <di:waypoint x="1430" y="296" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Confirm_Register_di" bpmnElement="Flow_Confirm_Register">
+        <di:waypoint x="1570" y="296" />
+        <di:waypoint x="1610" y="296" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Register_Ordered_di" bpmnElement="Flow_Register_Ordered">
+        <di:waypoint x="1750" y="296" />
+        <di:waypoint x="1790" y="296" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Request_Promise_di" bpmnElement="Flow_Request_Promise">
+        <di:waypoint x="1328" y="603" />
+        <di:waypoint x="1430" y="603" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Promise_Promised_di" bpmnElement="Flow_Promise_Promised">
+        <di:waypoint x="1570" y="603" />
+        <di:waypoint x="1630" y="603" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Order_Request_di" bpmnElement="Flow_Order_Request">
+        <di:waypoint x="1310" y="332" />
+        <di:waypoint x="1310" y="585" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Promise_Confirm_di" bpmnElement="Flow_Promise_Confirm">
+        <di:waypoint x="1500" y="567" />
+        <di:waypoint x="1500" y="332" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,26 @@
+@startuml p4_to_be
+skinparam shadowing false
+skinparam defaultFontName Arial
+title P4 / TO-BE
+|Kontrola jakości|
+start
+:Rano przed przyjęciami i wydaniami sprawdź daty partii;
+if (Czy są partie nieważne?) then ([expiry_day <= t])
+  :Wycofaj wszystkie nieważne partie ze sprzedaży;
+  |Magazyn i logistyka|
+  :Zaktualizuj stan i przekaż partie do utylizacji;
+  |Finanse|
+  :Zaewidencjonuj rzeczywistą stratę;
+else ([brak nieważnych partii])
+endif
+|System wspierający|
+:Wieczorem po aktualizacji P1 projektuj FEFO\ndo utraty ważności aktualnych partii,\nz prognozą i potwierdzonymi dostawami (U7);
+if (Czy projekcja wskazuje ryzyko?) then ([zagrożone sztuki > 0])
+  |Kontrola jakości|
+  :Udostępnij P2 alert z liczbą partii, sztuk i wartością (U8);
+else ([zagrożone sztuki = 0])
+  |System wspierający|
+  :Zapisz zerowe ryzyko dla dnia;
+endif
+stop
+@enduml

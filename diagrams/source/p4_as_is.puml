@@ -1,0 +1,17 @@
+@startuml p4_as_is
+skinparam shadowing false
+skinparam defaultFontName Arial
+title P4 / AS-IS
+|Kontrola jakości|
+start
+:Przed przyjęciami i wydaniami sprawdź daty partii;
+if (Czy są partie nieważne?) then ([expiry_day <= t])
+  :Wycofaj wszystkie nieważne partie ze sprzedaży;
+  |Magazyn i logistyka|
+  :Zaktualizuj stan i przekaż partie do utylizacji;
+  |Finanse|
+  :Zaewidencjonuj rzeczywistą stratę;
+else ([brak nieważnych partii])
+endif
+stop
+@enduml

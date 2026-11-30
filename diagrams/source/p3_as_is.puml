@@ -1,0 +1,46 @@
+@startuml p3_as_is
+skinparam shadowing false
+skinparam defaultFontName Arial
+title P3 / AS-IS / przyjęcie dostawy
+|Magazyn i logistyka|
+start
+:Przyjazd dostawy;
+:Sprawdź ilość i jakość;
+if (Czy dostawa zgodna?) then ([zgodna])
+  :Zarejestruj partię i datę utraty ważności;
+  :Zwiększ stan i udostępnij dane P1 oraz P4;
+else ([niezgodna])
+  |Kontrola jakości|
+  :Obsłuż niezgodność <<poza symulacją>>;
+endif
+stop
+
+@enduml
+
+@startuml p3_as_is_issue
+skinparam shadowing false
+skinparam defaultFontName Arial
+title P3 AS-IS / wydanie na zamówienie klienta
+
+|Sprzedaż i obsługa klienta|
+start
+:Odbierz zamówienie sklepu i zapisz pełny popyt;
+|Magazyn i logistyka|
+:Sprawdź ważne partie (rejestr magazynowy);
+if (Czy dostępne są sztuki?) then ([dostępne > 0])
+  :Kompletuj partie o expiry_day > t według FIFO;
+  if (Czy wystarczy na całe zamówienie?) then ([dostępne >= popyt])
+    :Wydaj pełną ilość;
+  else ([dostępne < popyt])
+    :Wydaj dostępną ilość;
+    |Sprzedaż i obsługa klienta|
+    :Odnotuj pozostałą ilość jako utracony popyt;
+  endif
+  |Magazyn i logistyka|
+  :Zmniejsz stan i udostępnij dane P1 oraz P4;
+else ([dostępne = 0])
+  |Sprzedaż i obsługa klienta|
+  :Odnotuj całe zamówienie jako utracony popyt;
+endif
+stop
+@enduml

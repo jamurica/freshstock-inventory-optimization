@@ -1,0 +1,25 @@
+@startuml process_map
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+top to bottom direction
+title Mapa procesów FreshStock
+rectangle "Zarząd\nNadzór nad kosztami i dostępnością" as Management
+rectangle "Sklepy B2B" as Stores
+rectangle "Dostawcy" as Suppliers
+rectangle "P1\nMonitorowanie zapasów\ni popytu" as P1
+rectangle "P2\nPlanowanie i uzupełnianie\nzapasów" as P2
+rectangle "P3\nPrzyjmowanie i wydawanie\nproduktów" as P3
+rectangle "P4\nNadwyżki i straty" as P4
+rectangle "Finanse\nEwidencja strat" as Finance
+Stores <--> P3 : zamówienia i wydania
+P3 --> P1 : popyt i stany
+P1 --> P2 : zestawienie danych
+P2 --> Suppliers : zamówienia
+Suppliers --> P3 : dostawy
+P2 --> P3 : potwierdzone dostawy
+P3 --> P4 : stany partii
+P4 --> P2 : straty / ryzyko w TO-BE
+P4 --> Finance : dane o stratach
+Management ..> P2 : nadzór
+@enduml

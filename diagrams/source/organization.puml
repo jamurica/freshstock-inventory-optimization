@@ -1,0 +1,11 @@
+@startwbs organization
+skinparam defaultFontName Arial
+skinparam shadowing false
+title Struktura organizacyjna FreshStock
+* Zarząd
+** Planowanie i zakupy\nP1 i P2
+** Magazyn i logistyka\nP3
+** Sprzedaż i obsługa klienta\nPopyt i zamówienia sklepów
+** Kontrola jakości\nP4
+** Finanse\nEwidencja strat
+@endwbs

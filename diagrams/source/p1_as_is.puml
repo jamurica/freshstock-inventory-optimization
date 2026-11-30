@@ -1,0 +1,17 @@
+@startuml p1_as_is
+skinparam shadowing false
+skinparam defaultFontName Arial
+title P1 / AS-IS
+partition "Planowanie i zakupy" {
+start
+:Pobierz raporty popytu, partii i dostaw w drodze;
+:Scal raporty ręcznie w Excelu;
+:Zweryfikuj kompletność i zgodność danych;
+while (Wykryto błąd?) is ([tak])
+  :Wyjaśnij i skoryguj dane ze źródłem;
+  :Ponownie zweryfikuj dane;
+endwhile ([nie])
+:Sporządź zestawienie i przekaż do P2;
+stop
+}
+@enduml

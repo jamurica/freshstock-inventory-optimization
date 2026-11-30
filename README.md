@@ -1,33 +1,82 @@
 # FreshStock – modelowanie i optymalizacja zapasów
 
-Projekt zaliczeniowy (Informatyka stosowana, Data Science). Fikcyjna hurtownia nabiału B2B. Porównanie procesów AS-IS/TO-BE oraz polityk zarządzania zapasami z ograniczoną trwałością. Wszystkie dane syntetyczne. Repozytorium startowe: konfiguracja i specyfikacja, **bez implementacji i wyników**.
+Projekt zaliczeniowy z modelowania procesów biznesowych. FreshStock to fikcyjna hurtownia nabiału B2B z jednym magazynem, trzema dostawcami, 25 sklepami i 12 SKU. Projekt porównuje procesy AS-IS i TO-BE oraz bada, jak polityki zamawiania i wydawania towaru wpływają na koszty, dostępność i straty z przeterminowania.
 
-## Start (Windows / PowerShell)
-W prywatnym repo GitHub sklonowanym do lokalnego folderu rozpakuj zawartość pakietu (nie dodatkowy poziom katalogu). Otwórz folder w VS Code. Nie nadpisuj istniejących zmian. Materiały uczelniane i dwa wcześniejsze pakiety PDF/PNG skopiuj do `materials_local/` (ignorowany przez Git). Nie są wymagane do samego uruchomienia symulacji.
+## Metody i zakres
 
-Wersja referencyjna to Python 3.13.14. W tym repozytorium użyj istniejącego `.venv`.
+- UML i BPMN opisują monitorowanie zapasów, zamawianie, przyjmowanie i wydawanie produktów oraz obsługę ryzyka przeterminowania.
+- Symulator dzienny obsługuje partie z terminami ważności, dostawy z ustalonym czasem realizacji oraz wydania FIFO i FEFO. Porównuje stały próg zamawiania (A), prognozę według dnia tygodnia z dynamicznym zapasem bezpieczeństwa (B) i projekcję FEFO z limitem ważności (C).
+- Popyt jest syntetyczny. Model Poissona uwzględnia sezonowość, dzień tygodnia i wspólny dzienny szok gamma. Scenariusze w ramach tego samego seeda korzystają z tych samych wejść losowych (CRN).
+- Eksperyment bazowy obejmuje 150 przebiegów, a analiza wrażliwości 300. Pełne przebiegi mają po 365 dni pomiaru, 28 dni rozgrzewki i 84 dni historii. Analiza używa sparowanych różnic po seedach i 95% przedziałów ufności t.
+
+## Wyniki symulacji
+
+| Wynik | Obserwacja |
+| --- | --- |
+| Dostępność w bazie | Wszystkie scenariusze osiągnęły portfelowy Fill Rate co najmniej 95% w każdym seedzie. |
+| Najniższy średni koszt bazowy | S2 (A/FEFO) osiągnął 29 175,88 PLN rocznie. Średnia oszczędność względem S0 wyniosła 13,38 PLN, a 95% przedział ufności od −0,35 do 27,10 PLN objął zero. |
+| Kompromis w S4 | S4 (C/FEFO z alertami) miał zerowe wycofania i niższy zapas niż S0. Roczny koszt był średnio wyższy o 20 269,57 PLN, głównie przez koszt zamawiania. |
+| Wrażliwość A1–A5 | S0 był tańszy od S4 w każdym badanym warunku. Oba scenariusze utrzymały portfelowy Fill Rate powyżej 95% w każdym seedzie. |
+
+Źródłem liczb są [agregaty bazowe](results/tables/baseline_summary.csv), [porównania sparowane](results/tables/baseline_paired.csv) i [wyniki wrażliwości](results/tables/sensitivity_paired.csv).
+
+## Instalacja i testy
+
+Skopiuj repozytorium i wykonaj polecenia z jego katalogu głównego. Środowisko referencyjne to Python 3.13.14. Na Windows w PowerShell:
 
 ```powershell
-.\.venv\Scripts\python.exe --version
+py -3.13 --version
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-git status --short
+.\.venv\Scripts\python.exe -m pytest -q
 ```
-Na nowej kopii repozytorium bez `.venv` sprawdź `py -3.13 --version`. Gdy polecenie zwróci 3.13.14, utwórz środowisko przez `py -3.13 -m venv .venv` i zainstaluj zależności przez `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Jeśli `py` jest niedostępne, użyj `python` po sprawdzeniu wersji. Aktywacja przez `.\.venv\Scripts\Activate.ps1` jest opcjonalna. W VS Code wybierz interpreter `.venv`. Instalację Java/PlantUML, edytora BPMN i LaTeX przeprowadź w razie potrzeby, wg komunikatów agentów i za zgodą.
 
-## Kolejność agentów
-1. Zrób commit startowy (tylko pliki projektu, sprawdź gitignore). Otwórz osobną sesję A, wklej `prompts/01_A_bootstrap.md`.
-2. Po bootstrapie i commicie w sesji A wklej `02_A_implementation.md`; osobno uruchom B z `03_B_processes.md`. Obaj pracują w różnych katalogach. Nie commituj wszystkich plików naraz przy pracy równoległej.
-3. Gdy A i B skończą i zmiany są zapisane w commicie, świeża sesja D: `04_D_technical_review.md`. Właściciele poprawiają błędy wg `08_fixes.md`; D re-review. Bez blockerów/high -> pełny eksperyment.
-4. A: `05_A_full_run.md`; po pomyślnym wykonaniu i sprawdzeniu manifestu C: `06_C_analysis_report.md`. C wykonuje sensitivity przez istniejący silnik. A może integrować CLI po C.
-5. Po integracji i commicie D: `07_D_final_review.md`; naprawa i re-review. Nie oddawaj projektu przy otwartych istotnych błędach.
+Jeśli masz już `.venv`, użyj jego interpretera po sprawdzeniu wersji. Na Linuxie lub macOS odpowiednikiem jest utworzenie środowiska przez `python3.13 -m venv .venv` i użycie `.venv/bin/python`.
 
-## Docelowe polecenia (dopiero po implementacji)
-`python run.py --mode generate`, `--mode quick`, `--mode full`, `--mode sensitivity`, `--mode plots`, `python -m pytest -v`. Użyj interpretera .venv. Wyniki lokalne w results/runs; zagregowane tabele i wykresy przeznaczone do repo. Szczegóły w specyfikacji.
+## Odtworzenie eksperymentów i wykresów
 
-Szkielet CLI udostępnia pomoc przez `.\.venv\Scripts\python.exe run.py --help`. Tryby zgłaszają brak implementacji. Poniższe podpisy obowiązują przy implementacji kolejnych etapów.
+Uruchamiaj poszczególne polecenia w zależności od tego, które artefakty chcesz odtworzyć.
 
-- A udostępni `src.experiments.run_experiments(config_dir, output_dir, conditions, scenario_ids, seeds, measurement_days)` do uruchamiania wybranych warunków, scenariuszy i seedów. Wyniki zapisze w `output_dir` zgodnie z kontraktem v1.
-- C udostępni `analysis.visualizations.generate_plots(full_dir, sensitivity_dir, output_dir)` do odczytu wyników i zapisu wykresów. A zintegruje wywołanie z trybem `plots` po dostarczeniu funkcji przez C.
+| Tryb | Działanie | Domyślny katalog |
+| --- | --- | --- |
+| `generate` | Eksport popytu i potencjalnych dostaw bez symulacji magazynu | `data/synthetic/generate/` |
+| `quick` | Pięć scenariuszy, dwa seedy i 30 dni pomiaru do kontroli działania | `results/runs/quick/` |
+| `full` | Pięć scenariuszy bazowych × 30 seedów | `results/runs/full/` |
+| `sensitivity` | S0 i S4 × pięć warunków A1–A5 × 30 seedów | `results/runs/sensitivity/` |
+| `plots` | Walidacja gotowych wejść i odtworzenie czterech tabel oraz ośmiu wykresów | `results/runs/plots/` |
 
-## Dokumentacja
-`AGENTS.md`, `specification/`, `config/`, `prompts/`. Notacja UML/BPMN do potwierdzenia u prowadzącego. Nie publikuj materiałów dydaktycznych lub danych osobowych. Po zaliczeniu planowana wersja angielska.
+```powershell
+.\.venv\Scripts\python.exe run.py --mode generate
+.\.venv\Scripts\python.exe run.py --mode quick
+.\.venv\Scripts\python.exe run.py --mode full
+.\.venv\Scripts\python.exe run.py --mode sensitivity
+.\.venv\Scripts\python.exe run.py --mode plots
+```
+
+Każdy tryb wymaga nowego katalogu docelowego. W kolejnym przebiegu wskaż go przez `--output-dir`. Do wygenerowania wykresów wystarczą istniejące, kompletne wyniki full i sensitivity z konfiguracji projektu. Tryb `plots` nie uruchamia symulacji. Przy niestandardowych ścieżkach podaj je jawnie:
+
+```powershell
+.\.venv\Scripts\python.exe run.py --mode plots --full-dir results/runs/full --sensitivity-dir results/runs/sensitivity --output-dir results/runs/plots-repro
+```
+
+Tabele i wykresy trafią do `tables/` i `figures/` w wybranym katalogu. Do automatyzacji służą funkcje `src.experiments.run_experiments(config_dir, output_dir, conditions, scenario_ids, seeds, measurement_days)` oraz `analysis.visualizations.generate_plots(full_dir, sensitivity_dir, output_dir)`.
+
+## Struktura repozytorium
+
+| Lokalizacja | Zawartość |
+| --- | --- |
+| [src/](src/) i [run.py](run.py) | Symulator, metryki, eksperymenty i CLI |
+| [analysis/](analysis/) | Walidacja wyników, statystyki, analiza wrażliwości i wykresy |
+| [config/](config/) i [specification/](specification/) | Parametry, metodyka i kontrakt danych |
+| [tests/](tests/) | Testy jednostkowe i integracyjne |
+| [diagrams/source/](diagrams/source/) i [diagrams/exports/](diagrams/exports/) | Edytowalne UML/BPMN oraz eksporty SVG i PNG. [Instrukcja renderowania](diagrams/README.md). |
+| [results/tables/](results/tables/) i [results/figures/](results/figures/) | Cztery zagregowane tabele CSV i osiem wykresów PNG użytych w analizie |
+| [report/main.tex](report/main.tex) i [report/sections/](report/sections/) | Źródła raportu. [Instrukcja kompilacji](report/README.md) tworzy lokalny `report/build/main.pdf`. Proponowana ścieżka dla wersji zatwierdzonej do udostępnienia to `report/FreshStock.pdf`. |
+| [reviews/](reviews/) | Recenzje techniczne |
+
+Surowe CSV i manifesty przebiegów są odtwarzalne lokalnie. Git ignoruje je razem z `.venv/`, `report/build/` i `materials_local/`.
+
+## Ograniczenia
+
+Wyniki opisują fikcyjny katalog i syntetyczny popyt. Przedziały ufności odzwierciedlają zmienność modelu między seedami. Model przyjmuje stały czas dostaw, utratę niezaspokojonego popytu i brak ograniczeń pojemności oraz minimalnych partii zamówienia. Analiza wrażliwości zmienia jeden warunek naraz i porównuje S0 z S4. Szacunek czasu pracy w P1 jest ilustracyjny i pozostaje poza kosztami symulacji.

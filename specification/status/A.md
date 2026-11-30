@@ -1,5 +1,21 @@
 # Agent A
 
+## Końcowa integracja techniczna
+
+**STATUS: COMPLETED.** Bazą prac był `bcdaf2f`. Przed zmianami drzewo było czyste. `git ls-remote origin refs/heads/main` i `git rev-list --left-right --count HEAD...origin/main` potwierdziły ten sam commit lokalnie i na GitHubie, bez rozbieżności.
+
+| Ustalenie | Zmiana i weryfikacja |
+| --- | --- |
+| README zatrzymał się na bootstrapie | `README.md` opisuje działające CLI, metody, artefakty, ograniczenia i wyniki sprawdzone w czterech tabelach. |
+| MEDIUM z `reviews/final_review.md` | `run.py` wywołuje `analysis.visualizations.generate_plots` z domyślnymi katalogami full/sensitivity, opcjonalnymi ścieżkami wejść i nowym katalogiem wyjścia. W teście CLI cztery tabele i osiem PNG miały identyczne SHA-256 względem śledzonych artefaktów. CLI odrzuciło quick jako wejście full. |
+| Kompletność i ignorowanie | `git ls-tree` i `git check-ignore` potwierdziły na bazie origin/main cztery tabele, osiem wykresów, 12 edytowalnych źródeł diagramów i 24 eksporty, cztery źródła LaTeX oraz trzy pliki testów. Obecne reguły ignorują odtwarzalne surowe dane, środowisko, pliki budowania i materiały dydaktyczne. Lokalny PDF jest w `report/build/main.pdf`. Po zgodzie użytkownika wersję do udostępnienia można umieścić w `report/FreshStock.pdf`. |
+
+Zmieniono `README.md`, `run.py`, `tests/test_cli.py` i ten status. `.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider` zaliczyło 15 testów. Wywołania CLI `generate`, `quick`, `full` i `sensitivity` sprawdzono na skróconej konfiguracji w odrębnym katalogu tymczasowym. Właściwy `plots` działał na zapisanych pełnych wynikach, z wyjściem do nowego katalogu tymczasowego. Istniejące eksperymenty zachowały rozmiary i czasy modyfikacji. Pełnych eksperymentów nie ponawiano. `git diff --check` nie wykazało błędów.
+
+Pozostają dwa wcześniejsze ustalenia LOW dotyczące daty w manifeście i precyzji testu okna błędów. `report/README.md` wymienia pole prowadzącego, którego nie ma na stronie tytułowej. Wymagania tytułu i zakres UML/BPMN pozostają do potwierdzenia. PDF nie został opublikowany.
+
+Można wykonać commit `fix: integrate FreshStock plots CLI and refresh README`. Następnie przekaż D stabilny commit i polecenie ponownej recenzji z `prompts/08_fixes.md` oraz `prompts/07_D_final_review.md`. D może sprawdzić integrację po commicie, bez czekania na rozstrzygnięcie wymagań tytułu. Nie wykonano commita ani pusha.
+
 ## Pełny eksperyment
 
 **STATUS: COMPLETED.** Przebieg z 2026-11-30 wykonano na commicie `c67ade13849b14085d6688da5ec623cee19cfde6`, po GO D i zleceniu użytkownika. Kod, testy i konfiguracja odpowiadały recenzowanemu commitowi `76013ad`. Drzewo było czyste przed uruchomieniem. SHA-256 konfiguracji to `700d7e5f024fb94c2bb466914eae6c7d17b01b668d5e33b8521d311141f4de49`.

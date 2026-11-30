@@ -1,0 +1,38 @@
+\clearpage
+\appendix
+\section{Aneks modeli UML i BPMN}
+\label{app:models}
+
+\subsection{Indeks diagramów}
+\label{sec:diagram-index}
+
+Indeks obejmuje osiem logicznych modeli aktywności UML i osiem modeli BPMN. Podano numer rysunku i stronę w raporcie. Panele P3 przedstawiają niezależne zdarzenia inicjujące. W P4 TO-BE panel UML (a) przedstawia poranne wycofanie, a panel (b) wieczorną ocenę ryzyka.
+
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Proces & Wariant & UML & BPMN\\
+\midrule
+P1 & AS-IS & \AcademicModelIndexEntry{p1_as_is} & \AcademicModelIndexEntry{p1_as_is_bpmn}\\
+P1 & TO-BE & \AcademicModelIndexEntry{p1_to_be} & \AcademicModelIndexEntry{p1_to_be_bpmn}\\
+P2 & AS-IS & \AcademicModelIndexEntry{p2_as_is} & \AcademicModelIndexEntry{p2_as_is_bpmn}\\
+P2 & TO-BE & \AcademicModelIndexEntry{p2_to_be} & \AcademicModelIndexEntry{p2_to_be_bpmn}\\
+P3 & AS-IS (a) przyjęcie & \AcademicModelIndexEntry{p3_as_is_receipt} & \AcademicModelIndexEntry{p3_as_is_receipt_bpmn}\\
+P3 & AS-IS (b) wydanie & \AcademicModelIndexEntry{p3_as_is_issue} & \AcademicModelIndexEntry{p3_as_is_issue_bpmn}\\
+P3 & TO-BE (a) przyjęcie & \AcademicModelIndexEntry{p3_to_be_receipt} & \AcademicModelIndexEntry{p3_to_be_receipt_bpmn}\\
+P3 & TO-BE (b) wydanie & \AcademicModelIndexEntry{p3_to_be_issue} & \AcademicModelIndexEntry{p3_to_be_issue_bpmn}\\
+P4 & AS-IS & \AcademicModelIndexEntry{p4_as_is} & \AcademicModelIndexEntry{p4_as_is_bpmn}\\
+P4 & TO-BE & \AcademicModelIndexEntry{p4_to_be_withdrawal}, \AcademicModelIndexEntry{p4_to_be_risk} & \AcademicModelIndexEntry{p4_to_be_bpmn}\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Rysunek~\ref{fig:model-organization} przedstawia strukturę organizacyjną, a rysunek~\ref{fig:model-process_map} mapę procesów. BPMN P2 i diagramy aktywności UML znajdują się w opisie procesów. Kolejne strony zawierają arkusze BPMN dla P1, P3 i P4.
+
+\AcademicPortraitDiagram{p1_as_is_bpmn}{P1 AS-IS, BPMN. Obieg raportów, powrót po korekcie i zestawienie dla P2.}
+\AcademicPortraitDiagram{p1_to_be_bpmn}{P1 TO-BE, BPMN. Walidacja w torze systemu i wyjątek w torze planisty.}
+\AcademicLandscapeDiagram{p3_as_is_receipt_bpmn}{P3 AS-IS (a), BPMN. Awizo przyjazdu i kontrola zgodności dostawy.}
+\AcademicLandscapeDiagram{p3_as_is_issue_bpmn}{P3 AS-IS (b), BPMN. Zamówienie sklepu i wydanie dostępnych partii według FIFO.}
+\AcademicLandscapeDiagram{p3_to_be_receipt_bpmn}{P3 TO-BE (a), BPMN. Awizo przyjazdu i zapis w centralnym rejestrze.}
+\AcademicLandscapeDiagram{p3_to_be_issue_bpmn}{P3 TO-BE (b), BPMN. Zamówienie sklepu i wydanie dostępnych partii według FEFO.}
+\AcademicLandscapeDiagram{p4_as_is_bpmn}{P4 AS-IS, BPMN. Poranne wycofanie i zapis rzeczywistej straty.}
+\AcademicLandscapeDiagram{p4_to_be_bpmn}{P4 TO-BE, BPMN. Poranne wycofanie i odrębna wieczorna ocena ryzyka.}

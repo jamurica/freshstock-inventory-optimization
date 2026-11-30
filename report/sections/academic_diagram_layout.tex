@@ -1,0 +1,86 @@
+\usepackage{pdflscape}
+\usepackage{capt-of}
+
+\newcommand{\AcademicDiagram}[4]{%
+  \begin{minipage}[t]{#3}
+    \centering
+    \includegraphics[width=\linewidth,height=#4,keepaspectratio]{../diagrams/exports/#1.pdf}
+    \captionof{figure}{#2}\label{fig:model-#1}
+  \end{minipage}%
+}
+
+\newcommand{\AcademicPortraitDiagram}[2]{%
+  \clearpage
+  \vspace*{\fill}
+  \noindent\AcademicDiagram{#1}{#2}{\linewidth}{0.88\textheight}\par
+  \vfill
+  \clearpage
+}
+
+\newcommand{\AcademicLandscapeDiagram}[2]{%
+  \begin{academiclandscapepage}
+    \vspace*{\fill}
+    \noindent\AcademicDiagram{#1}{#2}{\linewidth}{0.93\textheight}\par
+  \end{academiclandscapepage}
+}
+
+\newenvironment{academiclandscapepage}{%
+  \begin{landscape}
+  \thispagestyle{empty}
+  \setlength{\abovecaptionskip}{4pt}%
+  \nointerlineskip
+  \vbox to \dimexpr\textheight-1pt\relax\bgroup
+}{%
+  \par
+  \vfill
+  \nointerlineskip
+  \hbox to \linewidth{\hfil\raisebox{-8mm}[0pt][0pt]{\thepage}\hfil}%
+  \egroup
+  \end{landscape}
+}
+
+\newcommand{\AcademicStackedDiagrams}[6]{%
+  \clearpage
+  \vspace*{\fill}
+  {\centering
+    \AcademicDiagram{#1}{#2}{#5}{#6}\par
+    \vspace{4mm}
+    \AcademicDiagram{#3}{#4}{#5}{#6}\par
+  }
+  \vfill
+  \clearpage
+}
+
+\newcommand{\AcademicContextDiagrams}{%
+  \AcademicLandscapeDiagram{organization}{Struktura organizacyjna FreshStock i odpowiedzialność działów.}
+  \AcademicPortraitDiagram{process_map}{Mapa procesów FreshStock i przepływy między P1--P4.}
+}
+
+\newcommand{\AcademicMainDiagrams}{%
+  \begin{academiclandscapepage}
+    \vspace*{\fill}
+    \noindent
+    \AcademicDiagram{p1_as_is}{P1 AS-IS, UML. Ręczne zestawienie danych i pętla korekty.}{0.48\linewidth}{0.85\textheight}
+    \hfill
+    \AcademicDiagram{p1_to_be}{P1 TO-BE, UML. Automatyzacja pobrania, weryfikacji i publikacji.}{0.48\linewidth}{0.85\textheight}\par
+  \end{academiclandscapepage}
+  \AcademicPortraitDiagram{p2_as_is}{P2 AS-IS, UML. Polityka A i odpowiedź dostawcy.}
+  \AcademicLandscapeDiagram{p2_to_be}{P2 TO-BE, UML. Prognoza, projekcja i decyzja według polityki C.}
+  \AcademicLandscapeDiagram{p2_as_is_bpmn}{P2 AS-IS, BPMN. Zamówienie stałej ilości, potwierdzenie, odmowa lub upływ terminu.}
+  \AcademicLandscapeDiagram{p2_to_be_bpmn}{P2 TO-BE, BPMN. Rekomendacja C i wymiana komunikatów z dostawcą.}
+  \AcademicStackedDiagrams
+    {p3_as_is_receipt}{P3 AS-IS (a), UML. Przyjęcie dostawy i obsługa odstępstwa.}
+    {p3_to_be_receipt}{P3 TO-BE (a), UML. Przyjęcie w centralnym rejestrze partii.}
+    {0.96\linewidth}{0.44\textheight}
+  \AcademicPortraitDiagram{p3_as_is_issue}{P3 AS-IS (b), UML. Wydanie FIFO i zapis utraconego popytu.}
+  \AcademicPortraitDiagram{p3_to_be_issue}{P3 TO-BE (b), UML. Wydanie FEFO i zapis utraconego popytu.}
+  \AcademicStackedDiagrams
+    {p4_as_is}{P4 AS-IS, UML. Poranne wycofanie i ewidencja straty.}
+    {p4_to_be_withdrawal}{P4 TO-BE (a), UML. Poranna kontrola i obowiązkowe wycofanie.}
+    {0.98\linewidth}{0.415\textheight}
+  \AcademicPortraitDiagram{p4_to_be_risk}{P4 TO-BE (b), UML. Wieczorna projekcja ryzyka i informacja dla P2.}
+}
+
+\newcommand{\AcademicModelIndexEntry}[1]{%
+  \hyperref[fig:model-#1]{\ref*{fig:model-#1} (s.~\pageref*{fig:model-#1})}%
+}

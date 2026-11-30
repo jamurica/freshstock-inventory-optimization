@@ -1,0 +1,39 @@
+\section{Ekonomika wdrożenia i wrażliwość kosztowa}
+\subsection{Wycena tych samych zdarzeń magazynowych}
+Dla dni pomiaru w każdym seedzie zsumowano dzienne stany zamknięcia, wartość wycofań i wartość braków. Zamówienia uzgodniono z dodatnimi pozycjami rejestru zakupowego. W drugim wariancie rozliczenia każda kombinacja dostawcy i dnia złożenia zamówienia jest jednym dokumentem. Przypisanie dostawcy wynika z katalogu SKU, niezależnie od terminu odbioru. Koszt za dokument zastępuje koszt za pozycję. Ta wycena wykorzystuje zapisane zdarzenia bez zmiany dostaw, wycofań czy FR.
+
+Dla stawki \(x\) różnica średniego kosztu między S4 i S0 jest liniowa, \(\Delta(x)=a+bx\), a próg średnich wynosi \(-a/b\) przy \(b\ne0\). Pozostałe stawki są bazowe. Przedział 95\% w każdym punkcie dotyczy różnicy w tej wycenie, obliczonej przed agregacją dla każdego seeda.
+\begin{table}[ht]\centering
+\caption{Wybrane punkty siatek wyceny, średnie i sparowane 95\% CI. Stawki oznaczają PLN za pozycję lub dokument, PLN za sztukodzień albo ułamek wartości braku.}
+\small\begin{tabular}{lrrrrr}\CostGrid\end{tabular}
+\end{table}
+\FloatBarrier
+
+Przy koszcie za pozycję SKU średnie S4 i S0 zrównują się przy około 0,6664 PLN. S4 jest tańszy przy niższej stawce, a na korzyść S0 działa rosnąca stawka. Dlatego wynik bazowy przy 10 PLN jest szczególnie wrażliwy na koszt obsługi zamówienia. Przy rozliczaniu za unikatowy dokument dostawca--dzień punkt równowagi wynosi około 13,03 PLN za dokument. Przy 10 PLN różnica zmienia znak i jest niewielka wobec kosztów rocznych. Zmiana modelu księgowania wymaga sprawdzenia, czy koszty w praktyce naliczają się na poziomie dokumentu, pozycji lub obu czynności.
+
+Przy wzroście kosztu utrzymania mniejszy średni zapas S4 zwiększa jego względną korzyść. Przecięcie występuje przy około 0,058 PLN/szt./dzień. Zmiana współczynnika braków w siatce 0,10--1,00 nie odwraca wyniku przy bazowych opłatach za pozycję. Wykres obejmuje pełną siatkę jednoczynnikową, a tabele dodatkowe zawierają wszystkie średnie i przedziały.
+\AcademicPlot{cost_grid}{Zmiana wycenionego kosztu S4 minus S0. Pasmo to sparowany 95\% CI przy każdej stawce. Panele kosztu zamawiania stosują alternatywne jednostki rozliczenia.}
+\FloatBarrier
+
+\subsection{Wartość uwolnionego czasu P1}
+Przyjęty czas pobrania, konsolidacji, weryfikacji i raportowania wynosi odpowiednio 15, 25, 15 i 10 min w AS-IS oraz 2, 0, 5 i 3 min w TO-BE. Zmiana 65 do 10 min daje 55 min na cykl. Dla 250 cykli rocznie nakład spada z 270,83 do 41,67 h, a dla 365 cykli z 395,42 do 60,83 h. Drugi wariant odpowiada cyklowi codziennemu, pierwszy planowi ograniczonemu do 250 cykli. Założone koszty to 5\,000 PLN jednorazowo i 1\,000 PLN rocznie, przy całkowitym koszcie godziny 60, 80 albo 100 PLN.
+
+Jeśli \(H\) to uwolnione godziny, a \(r\) to stawka, wartość roczna netto wynosi \(Hr-1\,000\), bilans roku 1 wynosi \(Hr-6\,000\), a prosty zwrot to \(5\,000/(Hr-1\,000)\) lat przy dodatnim rocznym wyniku netto.
+\begin{table}[ht]\centering
+\caption{Ilustracyjna analiza wartości P1. Brutto oznacza wycenę uwolnionego czasu, a netto odejmuje roczne utrzymanie.}
+\small\begin{tabular}{rrrrrrr}\WorkValue\end{tabular}
+\end{table}
+\FloatBarrier
+
+Próg dodatniego bilansu w roku 1 dla samego P1 wynosi 26,18 PLN/h (250 cykli) albo 17,93 PLN/h (365). Gdyby dodatkowo pokrywać bazowy wzrost kosztu zapasów S4 względem S0, próg wyniósłby odpowiednio 114,63 oraz 78,51 PLN/h. Drugi rachunek obowiązuje pod warunkiem rozłączności kosztów i rzeczywistego wykorzystania uwolnionego czasu. Czas dostępny dla innych zadań ma wartość, lecz dopiero konkretna zmiana zadań lub kosztów przekłada się na wynik finansowy. Jeśli wycena pracy pokrywa się z opłatą za obsługę zamówień, prowadzi się oba rachunki osobno.
+
+\subsection{Rekomendacja biznesowa}
+\begin{enumerate}
+\item Utrzymać politykę A jako punkt odniesienia dla decyzji zakupowych. Przy bazowej wycenie nie wdrażać pełnego wariantu S4: utrzymuje cel dostępności, lecz kosztuje więcej i obniża FR względem S0. Dalszą ocenę kosztu zacząć od pomiaru udziału prac wykonywanych na dokument i na pozycję oraz od wartości utraconego popytu.
+\item Uruchomić ograniczony pilotaż P1 po wyznaczeniu rzeczywistego czasu cyklu, kosztów utrzymania i sposobu wykorzystania uwolnionych godzin. Warunek finansowy to dodatni bilans w roku 1 przy potwierdzonych nakładach. Mierzyć pełność popytu, błędy rejestrów i aktualność danych obok minut na cykl.
+\item Wprowadzić FEFO jako regułę operacyjną po zapewnieniu poprawnych dat i identyfikatorów partii. Kontrolować odsetek wydań zgodnych z FEFO, liczbę wycofań i FR. Średnia różnica kosztu S2 względem S0 jest mała, a przedział obejmuje zero.
+\item Projekcję C i alerty pilotażować dla grup z udokumentowanym ryzykiem krótkiej ważności. Przed rozszerzeniem sprawdzić równocześnie koszt, FR i wycofania względem B z FEFO. Jeśli obsługa nie osiąga wymaganego minimum, sama redukcja strat nie uzasadnia zmiany.
+\end{enumerate}
+
+\subsection{Ograniczenia wnioskowania}
+Fikcyjny katalog, popyt syntetyczny, pełne dostawy w ustalonym terminie i automatyczna akceptacja zamówień ograniczają uogólnienie. Poza symulacją pozostają wyjątki operacyjne, pojemność, minima dostaw, zwroty, przeceny i wymóg minimalnej pozostałej ważności dla odbiorcy. Przedziały ufności nie obejmują niepewności stawek lub struktury dostaw poza przyjętymi wariantami. Analiza wyceny zachowuje polityki i ilości, a zmiany warunków operacyjnych testuje pojedynczo. A6 wyznacza odpowiedź na skrajne skrócenie ważności, bez określania prawdopodobieństwa takiego zdarzenia.

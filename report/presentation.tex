@@ -1,0 +1,216 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[polish]{babel}
+\usepackage{array,booktabs,tabularx,tikz}
+
+\definecolor{ink}{HTML}{102733}
+\definecolor{muted}{HTML}{465F68}
+\definecolor{teal}{HTML}{006A61}
+\definecolor{lightteal}{HTML}{E5F4F0}
+\definecolor{rust}{HTML}{8A3E1E}
+\definecolor{rulegray}{HTML}{C5D5D8}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{footline}{fg=muted}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \vspace{4mm}\insertframetitle\par
+  \vspace{1.5mm}{\color{rulegray}\hrule height .5pt}\vspace{2mm}}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hskip8mm\scriptsize FreshStock\hfill
+  \insertframenumber/\inserttotalframenumber\hskip8mm}\vspace{2.8mm}}
+\newcommand{\tagline}[1]{{\small\color{muted}#1}}
+\newcommand{\highlight}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\caution}[1]{\textcolor{rust}{\textbf{#1}}}
+\newcommand{\callout}[1]{%
+  \par\medskip\setbeamercolor{summary}{fg=ink,bg=lightteal}%
+  \begin{beamercolorbox}[sep=2mm,wd=\linewidth]{summary}#1\end{beamercolorbox}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{frame}[plain]
+\vspace{4mm}
+{\large\bfseries\color{teal} FreshStock\par}
+\vspace{5mm}
+{\LARGE\bfseries Modelowanie i optymalizacja procesów\\[1mm]
+uzupełniania zapasów produktów\\[1mm]
+o ograniczonym terminie przydatności\par}
+\vspace{5mm}
+{\large Porównanie wariantów usprawnienia na podstawie symulacji\par}
+\vspace{5mm}
+\callout{\textbf{Cel badania.} Porównać koszt pięciu heurystyk przy wymaganiu, aby Fill Rate wynosił co najmniej 95\%.}
+\end{frame}
+
+\begin{frame}{Cztery procesy w hurtowni FreshStock}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.33\textwidth}
+\textbf{Fikcyjna hurtownia nabiału}\par\medskip
+{\Large\highlight{3}}\ dostawców\par\smallskip
+{\Large\highlight{1}}\ magazyn chłodniczy\par\smallskip
+{\Large\highlight{12}}\ pozycji asortymentowych\par\smallskip
+{\Large\highlight{25}}\ sklepów B2B
+\end{column}
+\begin{column}{.63\textwidth}
+\centering
+\begin{tikzpicture}[process/.style={draw=teal,fill=lightteal,
+  text width=23mm,minimum height=11mm,align=center,inner sep=1mm,font=\small}]
+  \node[process] (p1) at (1.25,1.7) {\textbf{P1}\\Monitorowanie};
+  \node[process] (p2) at (4.25,1.7) {\textbf{P2}\\Uzupełnianie};
+  \node[process] (p3) at (7.25,1.7) {\textbf{P3}\\Przyjęcia i wydania};
+  \node[process] (p4) at (7.25,0) {\textbf{P4}\\Wycofania};
+  \draw[->,thick,teal] (p1) -- (p2);
+  \draw[->,thick,teal] (p2) -- (p3);
+  \draw[->,thick,teal] (p3) -- (p4);
+  \draw[->,dashed,thick,teal] (p4.west) -| (p2.south);
+  \node[font=\scriptsize,anchor=north,text=muted] at (5.12,-.06) {alert TO-BE};
+\end{tikzpicture}
+\par\smallskip
+\raggedright
+\tagline{P1 dostarcza dane zakupom. P3 obsługuje dostawy i wydania oraz przekazuje stan partii do P4.}
+\end{column}
+\end{columns}
+\callout{UML opisuje działania i role. BPMN odwzorowuje zdarzenia, decyzje i komunikację między uczestnikami.}
+\end{frame}
+
+\begin{frame}{Ograniczenia procesu AS-IS}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{5.0cm}Y@{}}
+\toprule
+\textbf{Proces} & \textbf{Przyczyna} & \textbf{Możliwy skutek} \\
+\midrule
+P1 & Ręczne scalanie danych & Opóźnione lub niepełne dane do decyzji.\\
+P2 & Stały próg i ilość zamówienia & Słabsza reakcja na zmianę popytu i krótką ważność.\\
+P3 & Kolejność przyjęcia (FIFO) & Późniejsza partia może stracić ważność wcześniej.\\
+P4 & Ewidencja straty po wycofaniu & Planowanie poznaje problem po upływie terminu.\\
+\bottomrule
+\end{tabularx}
+\vspace{2.5mm}
+
+\tagline{To potencjalne wąskie gardła fikcyjnej hurtowni. Symulacja wykorzystuje pełny zgłoszony popyt, również przy brakach.}
+\end{frame}
+
+\begin{frame}{Usprawnienia w modelu TO-BE}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Usprawnienie} & \textbf{Zmiana w procesie} \\
+\midrule
+\highlight{P1 · U1, U2} & Automatyczne scalanie danych oraz zweryfikowany rejestr partii.\\
+\highlight{P2 · U3, U4} & Prognoza według dnia tygodnia i zapas bezpieczeństwa z błędów prognozy.\\
+\highlight{P2 · U5} & Projekcja użytecznego zapasu i limit zamówienia wynikający z ważności.\\
+\highlight{P3 · U6} & FEFO, czyli pierwszeństwo partii o najwcześniejszym terminie utraty ważności.\\
+\highlight{P4 · U7, U8} & Wykrywanie zagrożonych partii i przekazanie alertu planowaniu.\\
+\bottomrule
+\end{tabularx}
+\vspace{2.5mm}
+
+\tagline{Polityka C samodzielnie oblicza ilość zamówienia. Dzienny alert P4 służy do oceny ryzyka.}
+\end{frame}
+
+\begin{frame}{Metodyka porównania wariantów}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Wariant} & \textbf{Polityka} & \textbf{Wydanie}\\
+\midrule
+S0 & A, stałe progi & FIFO\\
+S1 & B, dynamiczna & FIFO\\
+S2 & A, stałe progi & FEFO\\
+S3 & B, dynamiczna & FEFO\\
+S4 & C, z projekcją & FEFO\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{.51\textwidth}
+\textbf{30 sparowanych replikacji}\par
+Warianty w parze otrzymują wspólny popyt i losowania potencjalnych dostaw. CI 95\% liczymy z różnic w obrębie seeda.\par\medskip
+\textbf{365 dni pomiaru}\par
+Symulacja korzysta z 84 dni historii i 28 dni rozgrzewki. Dostawy są pełne, ze stałym czasem realizacji.
+\end{column}
+\end{columns}
+\callout{150 przebiegów w bazie, 300 w A1–A5 oraz 90 w A6. Oceniamy koszt, Fill Rate i faktyczne wycofania.}
+\end{frame}
+
+\begin{frame}{Wynik bazowy i test krótkiej ważności}
+\setlength{\tabcolsep}{2pt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\highlight{Warunki bazowe}\par\smallskip
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr}
+\toprule
+Wariant & Koszt [tys. PLN] & FR [\%]\\
+\midrule
+S0 & 29,19 & 99,82\\
+S2 & 29,18 & 99,82\\
+S4 & 49,46 & 99,04\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\caution{S4 kosztuje o 20,27 tys. PLN więcej niż S0.}
+Główną przyczyną są częstsze zamówienia.
+\end{column}
+\begin{column}{.51\textwidth}
+\highlight{A6 · ważność skrócona do 40\%}\par\smallskip
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr}
+\toprule
+Wariant & Koszt [tys. PLN] & FR [\%] & \shortstack[r]{Wycofania\\{}[szt.]}\\
+\midrule
+S0 & 230,45 & 97,74 & 60\,958\\
+S3 & 72,36 & 98,52 & 7\,331\\
+S4 & 64,37 & 98,08 & 3\,880\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\highlight{S4 względem S3 zmniejsza koszt o 7,99 tys. PLN i FR o 0,44 p.p.}
+\end{column}
+\end{columns}
+\callout{Wszystkie bazowe przebiegi przekraczają cel FR 95\%. W A6 też utrzymano ten cel mimo silnej zmiany kosztów i strat.}
+\end{frame}
+
+\begin{frame}{Koszt zamawiania i wartość czasu P1}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{Kiedy koszt S4 zrówna się z S0?}\par\medskip
+{\Large\highlight{0,67}}\ PLN za pozycję SKU\par\smallskip
+{\Large\highlight{13,03}}\ PLN za dokument na dostawcę i dzień\par\medskip
+\tagline{To dwa odrębne sposoby naliczania opłat. Ponowna wycena tych samych zdarzeń zachowuje FR.}
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{Co daje automatyzacja P1?}\par\medskip
+{\Large\highlight{55}}\ min mniej na cykl\par\smallskip
+{\Large\highlight{229–335}}\ h uwolnione rocznie\par\medskip
+\tagline{Założenia obejmują 250 lub 365 cykli, wdrożenie za 5 tys. PLN i utrzymanie za 1 tys. PLN/rok.}
+\end{column}
+\end{columns}
+\callout{Próg stawki dla P1 w roku 1 to 26,18 lub 17,93 PLN/h. Przy pokrywaniu także różnicy kosztu S4 rośnie do 114,63 lub 78,51 PLN/h, jeśli składniki kosztów są rozłączne.}
+\end{frame}
+
+\begin{frame}{Rekomendacje wdrożeniowe}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}p{3.8cm}Y@{}}
+\toprule
+\textbf{Priorytet} & \textbf{Warunek decyzji} \\
+\midrule
+\highlight{P1 · automatyzacja} & Potwierdzić 55 min/cykl w pilotażu, wycenić wykorzystanie czasu i porównać wartość z kosztem wdrożenia.\\
+\highlight{P3 · FEFO} & Przetestować na wiarygodnych datach partii. Bazowy przedział oszczędności S2 względem S0 obejmuje zero.\\
+\highlight{P2/P4 · polityka C} & Testować na SKU z wysokimi stratami lub bardzo krótką ważnością. Monitorować osobno FR, wycofania, koszt i migawki ryzyka.\\
+\bottomrule
+\end{tabularx}
+\callout{Odłożyć pełne wdrożenie S4 w warunkach bazowych. Wyniki A6 uzasadniają pilotaż tam, gdzie ryzyko utraty ważności jest wysokie.}
+\end{frame}
+
+\end{document}

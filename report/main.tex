@@ -3,166 +3,57 @@
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
 \else
   \usepackage{fontspec}
 \fi
 \usepackage[polish]{babel}
 \usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{amsmath,graphicx,booktabs,array}
+\usepackage{amsmath,graphicx,booktabs,array,tabularx}
+\usepackage[hypcap=false]{caption}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
-\graphicspath{{../diagrams/exports/}{../results/figures/}}
-\setlength{\parskip}{5pt}
+\input{sections/academic_diagram_layout.tex}
+\input{../results/tables/academic_report.tex}
+\input{build/title-local.tex}
+\setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
-\newcommand{\diagram}[3]{\begin{figure}[ht!]\centering
-  \includegraphics[width=\linewidth,height=#3\textheight,keepaspectratio]{#1.png}
-  \caption{#2}\end{figure}}
-\newcommand{\widebpmn}[2]{\begin{figure}[ht!]\centering
-  \includegraphics[angle=90,width=.77\textwidth,height=.85\textheight,keepaspectratio]{#1.png}
-  \caption{#2}\end{figure}}
+\newcommand{\AcademicPlot}[2]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{../results/figures/academic_#1.pdf}
+  \caption{#2}
+  \end{figure}}
 \begin{document}
 \hypersetup{pageanchor=false}
 \begin{titlepage}
 \centering
-{\large [Politechnika Łódzka, FTIMS]\par}
-\vspace{10mm}
+{\large Politechnika Łódzka\\ Wydział Fizyki Technicznej, Informatyki i Matematyki Stosowanej\par}
+\vspace{8mm}
 {\large Modelowanie procesów biznesowych\\ Studia magisterskie, Data Science\par}
 \vfill
 {\LARGE\bfseries Modelowanie i optymalizacja procesów uzupełniania zapasów produktów o ograniczonym terminie przydatności\par}
 \vspace{7mm}
-{\large Studium symulacyjne dystrybutora produktów mlecznych FreshStock\par}
+{\large FreshStock – porównanie wariantów usprawnienia na podstawie symulacji\par}
 \vfill
 \begin{tabular}{ll}
-Autor & [Jakub Mirowski]\\
-Numer albumu & [264354]\\
-Miejsce i rok & [Łódź, 2026]
+\FreshstockAuthorRows
+Prowadząca & dr Anita Fajczak-Kowalska\\
+Miejsce i rok & Łódź, 2026
 \end{tabular}
 \vfill
 \end{titlepage}
 \hypersetup{pageanchor=true}
 \tableofcontents
 \clearpage
-\section{Firma, cel i zakres}
-FreshStock to fikcyjna hurtownia B2B. Jeden magazyn chłodniczy obsługuje 25 sklepów, współpracuje z trzema dostawcami i utrzymuje 12 pozycji asortymentowych (SKU). Sklepy oczekują realizacji zamówień, a hurtownia ponosi koszty przechowywania, zamawiania, braków i wycofań. Przedmiotem analizy są decyzje o uzupełnianiu i wydawaniu zapasów od rejestracji popytu do wydania lub wycofania partii. Popyt sklepów jest agregowany dziennie dla SKU. Produkcja, transport, chłodnictwo, pełna rachunkowość i wdrożenie ERP/WMS pozostają poza zakresem.
-
-Celem jest ustalenie, które warianty obniżają modelowany koszt roczny przy średnim Fill Rate (FR) co najmniej 95\%. Porównanie obejmuje pełny wariant AS-IS i TO-BE oraz trzy warianty pośrednie. Usprawnienia P1 oceniono oddzielnie na podstawie założonych czasów pracy.
-
-Planowanie i zakupy przygotowują dane i zlecają zamówienia. Magazyn przyjmuje, wydaje i wycofuje partie. Sprzedaż rejestruje popyt sklepów, kontrola jakości nadzoruje ważność, finanse ewidencjonują straty, a zarząd nadzoruje koszty i dostępność. Dostawcy i sklepy są uczestnikami zewnętrznymi.
-\diagram{organization}{Struktura organizacyjna FreshStock według materiałów B.}{.40}
+\input{sections/academic_processes.tex}
 \clearpage
-\section{Opis procesów i przepływ informacji}
-P1 zbiera pełny popyt, stan i potwierdzone zamówienia w drodze. P2 wykorzystuje te dane do podjęcia decyzji o złożeniu zamówienia. P3 przyjmuje dostawy i wydaje towar na zamówienia klientów. Aktualizacje partii i stanów wracają do P1 oraz P4. P4 przekazuje informacje o stratach do finansów, a w wariancie TO-BE komunikuje także ryzyko planowaniu.
-
-Procesy są cykliczne i częściowo równoległe. Przyjęcie dostawy i zamówienie klienta niezależnie uruchamiają działania magazynu. W modelu dziennym przyjęcia odbywają się rano, a decyzja zakupowa wieczorem po poznaniu pełnego popytu.
-\diagram{process_map}{Mapa procesów i przepływów informacji według materiałów B.}{.55}
-
-Osiem diagramów aktywności UML pokazuje akcje, decyzje i odpowiedzialność ról w P1--P4. Dwa modele BPMN 2.0 pokazują współpracę w P2. Zestaw wynika z wytycznej opisu procesów w UML i obecności BPMN w wykazie etapów projektu. Zakres notacji pozostaje do potwierdzenia u prowadzącego.
+\input{sections/academic_method.tex}
 \clearpage
-\section{P1. Monitorowanie zapasów i popytu}
-W AS-IS planista ręcznie pobiera i łączy raporty w Excelu oraz ponawia weryfikację przy niespójności. Opóźnione dane osłabiają aktualność informacji. Rejestracja samej sprzedaży pomija popyt utracony przy brakach.
-
-U1 automatyzuje pobranie i konsolidację danych. U2 udostępnia zweryfikowany rejestr partii i informacje o alertach. Pracownik nadal rozwiązuje wyjątki, a ocena ryzyka pozostaje zadaniem P4.
-\diagram{p1_as_is}{P1 w wariancie AS-IS, UML.}{.32}
-\diagram{p1_to_be}{P1 w wariancie TO-BE, UML.}{.32}
+\input{sections/academic_results.tex}
 \clearpage
-\section{P2. Planowanie i uzupełnianie}
-W AS-IS planista porównuje pozycję zapasu ze stałym progiem i zamawia stałą ilość, gdy pozycja spadnie poniżej progu. Dwie partie o tej samej liczbie sztuk mają ten sam wpływ na decyzję bez względu na pozostałą ważność. Stałe parametry słabiej reagują na sezon i różnice między dniami tygodnia.
-
-W TO-BE U3 prognozuje popyt, U4 aktualizuje zapas bezpieczeństwa, a U5 oblicza zapas użyteczny w dniu dostawy i ogranicza wielkość rekomendacji. Model procesu zawiera weryfikację przez planistę. W symulacji rekomendacja jest akceptowana automatycznie.
-\diagram{p2_as_is}{P2 w wariancie AS-IS, UML.}{.56}
-\clearpage
-\diagram{p2_to_be}{P2 w wariancie TO-BE, UML.}{.79}
-\clearpage
-\subsection{Współpraca z dostawcą w AS-IS}
-Wysłanie zamówienia i potwierdzenie dostawcy są przepływami komunikatów między uczestnikami. Decyzja o zamówieniu zależy od relacji pozycji zapasu do progu.
-\widebpmn{p2_as_is_bpmn}{P2 w wariancie AS-IS, BPMN 2.0.}
-\clearpage
-\subsection{Współpraca z dostawcą w TO-BE}
-Prognoza, projekcja i weryfikacja rekomendacji należą do procesu hurtowni. Komunikacja z dostawcą następuje, gdy planista złoży zamówienie.
-\widebpmn{p2_to_be_bpmn}{P2 w wariancie TO-BE, BPMN 2.0.}
-\clearpage
-\section{P3. Przyjmowanie i wydawanie}
-Przyjęcie dostawy obejmuje kontrolę i zapis daty utraty ważności. Zamówienie sklepu uruchamia osobną ścieżkę wydania. Przy częściowej realizacji lub braku niezaspokojona ilość przepada. Niezgodności dostawy są wyjątkami procesu biznesowego pozostającymi poza symulacją.
-
-FIFO wydaje według kolejności przyjęcia. Później przyjęta partia może mieć wcześniejszą datę utraty ważności. U6 zmienia regułę na FEFO, czyli wydanie najpierw partii o najwcześniejszym terminie. Data przyjęcia i identyfikator rozstrzygają remisy. W obu wariantach wydawane są wyłącznie partie ważne.
-\diagram{p3_as_is}{P3 w wariancie AS-IS, dwa niezależne wyzwalacze, UML.}{.56}
-\clearpage
-\diagram{p3_to_be}{P3 w wariancie TO-BE, dwa niezależne wyzwalacze, UML.}{.79}
-\clearpage
-\section{P4. Nadwyżki i straty}
-W AS-IS codzienne wycofanie, utylizacja i ewidencja ujmują straty po utracie ważności. TO-BE zachowuje wycofanie i dodaje projekcję zagrożenia aktualnych partii (U7), z informacją zwrotną dla planowania (U8). Raport obejmuje zagrożone partie, prognozowane sztuki i ich wartość. Ta sama partia może wystąpić w kolejnych migawkach. Rzeczywistą stratę ewidencjonuje się przy wycofaniu.
-
-Projekcja FEFO uwzględnia znane dostawy i prognozę. Alert jest informacją biznesową. Polityka C liczy własną projekcję przydatnego zapasu, a wielkość rekomendacji wynika z tej projekcji i limitu.
-\diagram{p4_as_is}{P4 w wariancie AS-IS, UML.}{.32}
-\diagram{p4_to_be}{P4 w wariancie TO-BE, UML.}{.32}
-\clearpage
-\section{Analiza czasowa U1 i U2}
-\begin{table}[ht!]\centering
-\begin{tabular}{lrrr}\toprule
-Czynność & AS-IS [min] & TO-BE [min] & Różnica [min]\\\midrule
-Pobranie danych & 15 & 2 & 13\\
-Konsolidacja & 25 & 0 & 25\\
-Weryfikacja & 15 & 5 & 10\\
-Raportowanie & 10 & 3 & 7\\\midrule
-Łącznie & 65 & 10 & 55\\\bottomrule
-\end{tabular}
-\caption{Założony nakład pracy na cykl P1.}
-\end{table}
-Zmiana wynosi 55 minut na cykl, czyli około 84,6\% stanu wyjściowego. Największa założona oszczędność dotyczy konsolidacji. Weryfikacja i raportowanie w TO-BE nadal wymagają pracy. Wyliczenie ilustruje mechanizm U1/U2 przy przyjętych czasach. Jakość danych, częstość wyjątków, czas rzeczywistego przebiegu i koszt pracy wymagają osobnego pomiaru. Rachunek P1 pozostaje poza kosztami magazynowymi i porównaniami S0--S4.
-\clearpage
-\section{Dane, symulacja i polityki}
-Dla 12 SKU skonfigurowano średni popyt, sezonowość, koszt jednostkowy, czas dostawy oraz zakres ważności. Warunkowy popyt jest Poissona, a wspólny dzienny szok $G_t$ ma rozkład gamma o kształcie 25 i skali $1/25$.
-\[
- \lambda_{i,t}=\mu_i W_{\mathrm{weekday}(t)}
- \left[1+A_i\cos\!\left(2\pi(d_t-\phi_i)/365\right)\right]G_t .
-\]
-$d_t$ to numer dnia roku. Ważność potencjalnej dostawy jest losowana jednostajnie w całkowitym zakresie SKU. W ramach warunku warianty o tym samym seedzie korzystają ze wspólnego popytu i przypisanych losowań ważności (CRN). Każde powtórzenie wykorzystuje 84 dni historii, 28 rozgrzewki i 365 pomiaru. Model przyjmuje pełne dostawy rano w dniu $t+L$, utracony popyt i brak ograniczenia pojemności.
-
-Dzień zaczyna się wycofaniem nieważnych partii i przyjęciem dostaw. Następnie następuje wydanie, uzupełnienie historii obserwacji, obliczenie alertów S4 i rekomendacji oraz zapis stanu. Polityka widzi dane znane do wieczora $t$. Okres pomiaru rozpoczyna się stanem z końca rozgrzewki. Zapas i zamówienia pozostające po ostatnim dniu są raportowane osobno.
-
-W polityce A pozycja zapasu $IP$ obejmuje stan końcowy i zamówienia w drodze. Gdy $IP<s$, zamawia się $Q$, gdzie
-\[
-s=\lceil\bar D L + z s_D\sqrt L\rceil,\qquad Q=\lceil2\bar D\rceil .
-\]
-W politykach B i C prognoza $\widehat D_{t+h|t}$ korzysta z ośmiu ostatnich obserwacji tego samego dnia tygodnia. Zapas bezpieczeństwa $SS=z s_e\sqrt L$ opiera się na 28 ostatnich dostępnych błędach jednodniowych. Przyjęto $z=1{,}645$. Polityka B zamawia $\lceil\max(0,\sum_{h=1}^L\widehat D_{t+h|t}+SS-IP)\rceil$.
-
-C projektuje zapas $I_{\rm proj}$ przed popytem dnia dostawy, symulując wydania FEFO i wycofania z potwierdzonymi dostawami po drodze. Dla ich nieznanej ważności podstawia minimum katalogowe $m$. Rekomendację ogranicza popyt w oknie minimalnej ważności.
-\[
- q=\min\!\left(
- \lceil\max(0,\widehat D_{t+L|t}+SS-I_{\rm proj})\rceil,\;
- \left\lfloor\sum_{h=L}^{L+m-1}\widehat D_{t+h|t}\right\rfloor\right).
-\]
-W S0 działa A/FIFO, w S1 B/FIFO, w S2 A/FEFO, w S3 B/FEFO, w S4 C/FEFO z alertami. C jest heurystyką. Współczynnik $z$ wyznacza składnik zapasu bezpieczeństwa i sam nie gwarantuje FR.
-\clearpage
-\section{Wskaźniki, porównania i walidacja}
-FR to $100\sum Y/\sum D$ dla sprzedaży $Y$ i zapotrzebowania $D$. Częstość braków to odsetek dodatnich SKU-dni popytu z utraconą sprzedażą. WR to $100\sum E/(I_{\mathrm{open},0}+\sum R)$ dla wycofań $E$ i dostaw $R$. Koszt obejmuje dzienne utrzymanie (0,01 PLN za sztukę stanu końcowego), wycofania w koszcie zakupu, zamawianie (10 PLN za dodatnie zamówienie SKU) i braki (35\% wartości niezaspokojonych sztuk). Średni zapas portfela to średnia dziennych sum, a rotacja portfela odnosi wartość sprzedanego towaru do średniej wartości zapasu.
-
-MAE mierzy średni bezwzględny błąd jednodniowy po SKU-dniach. WAPE dzieli sumę bezwzględnych błędów przez popyt, a Bias dzieli sumę prognoza minus popyt przez popyt. Procenty dla portfela wynikają z sum. Rozgrzewka jest wyłączona z KPI, a zerowe mianowniki dają brak wartości.
-
-Każdy scenariusz obejmuje 30 niezależnych seedów. Raportowane są średnia, odchylenie próbki, mediana, minimum, maksimum i przedział 95\% t dla średniej
-\[
- \bar x \pm t_{0{,}975;n-1}\frac{s}{\sqrt n}.
-\]
-Różnice liczone są najpierw w parach o tym samym seedzie i warunku. Koszt i WR mają znak S0 minus S4, a FR znak S4 minus S0. W innych parach zachowano taki sam kierunek względem scenariusza wcześniejszego i późniejszego. Przedziały opisują losowość syntetycznego modelu, przy pojedynczych porównaniach. Dni i SKU składają się na przebiegi, a jednostką replikacji pozostaje seed.
-
-Kontrole wejść i wyników sprawdziły manifest, schematy, klucze, liczebność siatki, CRN popytu i ważności, terminy dostawy, bilans zapasu i popytu oraz uzgodnienie kosztów dziennych ze wskaźnikami kosztowymi.
-\diagram{demand_forecast}{P01, seed 0, pierwsze 60 dni. Prognozy jednodniowe S0 i S4 dla tego samego popytu.}{.28}
-\clearpage
-\input{sections/results.tex}
-\clearpage
-\section{Ryzyka, ograniczenia i wnioski}
-Brak danych empirycznych ogranicza wnioski do scenariuszy syntetycznych. W praktyce potrzebny jest pełny zapis popytu, ponieważ zarejestrowana sprzedaż przy braku nie oddaje potrzeb klientów. Błędy w terminach ważności osłabiłyby FEFO i projekcję. Wdrożenie wymagałoby sprawdzenia danych z dostaw i skuteczności obsługi wyjątków. Koszt braku oraz czasy P1 są założeniami, więc ocena ekonomiczna zależy od ich potwierdzenia.
-
-Model przyjmuje stałe czasy pełnych dostaw, brak zamówień oczekujących ze strony sklepów i automatyczną akceptację rekomendacji. Pomija zmianę cen, zwroty, anulowanie zamówień i dodatkowy wymóg pozostałej ważności przy wydaniu. Warianty wrażliwości zmieniają pojedyncze warunki i nie obejmują ich interakcji. Wartości na końcu okresu mogą różnić się między politykami, dlatego wyniki należy czytać wraz z zapasem i zamówieniami w drodze.
-
-\input{sections/conclusions.tex}
-
-\section{Źródła projektowe}
-\begin{itemize}
-\item \texttt{specification/business\_specification.md} określa zakres biznesowy.
-\item \texttt{specification/analytical\_methodology.md} określa reguły symulacji i sposób oceny.
-\item \texttt{specification/data\_contract.md} i \texttt{config/} określają dane, jednostki i parametry eksperymentu.
-\item \texttt{diagrams/} i \texttt{report/inputs/business/} zawierają formalne modele i opis biznesowy B.
-\item \texttt{results/runs/full/} i \texttt{results/runs/sensitivity/} zawierają lokalne wyniki uruchomień. Zagregowane wyniki znajdują się w \texttt{results/tables/} i \texttt{results/figures/}.
-\end{itemize}
+\input{sections/academic_economics.tex}
+\FloatBarrier
+\input{sections/academic_bibliography.tex}
+\input{sections/academic_diagram_appendix.tex}
 \end{document}
-

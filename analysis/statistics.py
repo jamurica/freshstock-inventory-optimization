@@ -26,20 +26,24 @@ COMPARISONS = [("S0", "S1"), ("S0", "S2"), ("S1", "S3"),
 CONDITIONS = ["A1", "A2", "A3", "A4", "A5"]
 
 
-def load_run(directory, mode):
+def load_run(directory, mode, *, config_dir=None, conditions=None, scenarios=None):
     """Sprawdź kompletność i spójność plików kontraktu v1."""
     directory = Path(directory)
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
-    conditions = ["BASE"] if mode == "full" else CONDITIONS
-    scenarios = ["S0", "S1", "S2", "S3", "S4"] if mode == "full" else ["S0", "S4"]
+    config_dir = ROOT / "config" if config_dir is None else Path(config_dir)
+    if conditions is None:
+        conditions = ["BASE"] if mode == "full" else CONDITIONS
+    if scenarios is None:
+        scenarios = ["S0", "S1", "S2", "S3", "S4"] if mode == "full" else ["S0", "S4"]
     seeds = list(range(30))
     expected = dict(mode=mode, schema_version=1, completed=True, seeds=seeds,
                     condition_ids=conditions, scenario_ids=scenarios, history_days=84,
-                    warmup_days=28, measurement_days=365, config_sha256=config_hash(ROOT / "config"))
+                    warmup_days=28, measurement_days=365, config_sha256=config_hash(config_dir))
     for key, value in expected.items():
         if manifest.get(key) != value:
             raise ValueError(f"{directory}: niezgodne pole manifestu {key}")
-    skus = pd.read_csv(ROOT / "config/products.csv")["sku"].tolist()
+    products = pd.read_csv(config_dir / "products.csv").set_index("sku")
+    skus = products.index
     counts = manifest["row_counts"]
     if set(counts) != set(KEYS):
         raise ValueError(f"{directory}: niepełna lista plików w manifeście")
@@ -90,7 +94,7 @@ def load_run(directory, mode):
             or not daily_order.in_transit_units.eq(
                 previous.in_transit_units.fillna(0) + daily_order.ordered_units - daily_order.received_units).all()):
         raise ValueError(f"{directory}: przerwany bilans stanu lub zamówień w drodze")
-    lead = pd.read_csv(ROOT / "config/products.csv").set_index("sku").lead_time_days
+    lead = products.lead_time_days
     arrivals = orders.due_day < 365
     if (not orders.order_day.between(-28, 364).all()
             or orders.duplicated(RUN + ["sku", "order_day"]).any()

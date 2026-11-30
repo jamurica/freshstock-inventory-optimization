@@ -1,29 +1,32 @@
-# Raport FreshStock
+# FreshStock — raport i prezentacja
 
-`main.tex` to główny dokument po polsku. Strona tytułowa zawiera pola autora, uczelni, prowadzącego, numeru albumu i miejscowości z rokiem. Materiały B są w `inputs/business/`, a diagramy pochodzą z `../diagrams/exports/`. Dane liczbowe pochodzą z pełnych przebiegów i analizy wrażliwości.
-
-## Odtworzenie tabel i wykresów
-
-Z katalogu głównego repozytorium, po przygotowaniu zweryfikowanych wyników A:
+W katalogu głównym odtwórz wyniki bazowe, wrażliwość i A6 w osobnych katalogach, jeśli jeszcze ich nie ma. Następnie wygeneruj tabele i wykresy etapu akademickiego:
 
 ~~~powershell
-.\.venv\Scripts\python.exe -B -m analysis.visualizations
+.\.venv\Scripts\python.exe -B -m analysis.academic
 ~~~
 
-Polecenie czyta `results/runs/full` i `results/runs/sensitivity`. Można podać inne lokalizacje przez `--full-dir`, `--sensitivity-dir` i `--output-dir`. Aby odtworzyć brakujący eksperyment wrażliwości, użyj `.\.venv\Scripts\python.exe -B run.py --mode sensitivity` z nowym katalogiem docelowym. Tabele w raporcie są migawką wyników tego etapu. Po uruchomieniu z inną konfiguracją trzeba uzgodnić i zaktualizować liczby w raporcie.
+Moduł czyta katalogi results/runs/full, results/runs/sensitivity i results/runs/a6. Parametry --full-dir, --sensitivity-dir, --stress-dir i --output-dir pozwalają zmienić ścieżki. Raport ładuje tabele LaTeX z results/tables/academic_report.tex i wykresy wektorowe z results/figures/. Diagramy PDF są dostępne w diagrams/exports/. Agregaty i wykresy akademickie mają przedrostek academic_. Wcześniejsze polecenie plots zachowuje własny zestaw wyjść.
 
-Funkcja dla integracji przez A to `analysis.visualizations.generate_plots(full_dir, sensitivity_dir, output_dir)`. Zapisuje pod `output_dir` katalogi `tables/` i `figures/`. Oczekuje pełnych manifestów full i sensitivity, zgłasza błąd dla niekompletnych wejść i nie uruchamia symulacji.
+## Kompilacja lokalna
 
-## Kompilacja PDF
+W katalogu report utwórz build oraz build/presentation. W ignorowanym przez Git pliku build/title-local.tex zdefiniuj polecenie \FreshstockAuthorRows, którego treść stanowią dwa wiersze tablicy LaTeX z własnym imieniem i nazwiskiem oraz numerem albumu. Jeżeli pracujesz w pierwotnej kopii projektu po etapie 8, gotowy plik znajduje się już w build. Przykład składni poniżej używa wyłącznie opisu pól.
 
-W środowisku z TeX Live albo MiKTeX i pakietami `babel-polish`, `geometry`, `amsmath`, `graphics`, `booktabs`, `tools`, `hyperref` oraz fontami T1:
+~~~latex
+\newcommand{\FreshstockAuthorRows}{%
+Autor & \textit{imię i nazwisko}\\
+Numer albumu & \textit{numer albumu}\\
+}
+~~~
+
+W katalogu report uruchom:
 
 ~~~powershell
-Set-Location report
-New-Item -ItemType Directory -Force build | Out-Null
-latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build main.tex
+New-Item -ItemType Directory -Force build, build/presentation | Out-Null
+tectonic -o build --keep-logs main.tex
+tectonic -o build/presentation --keep-logs presentation.tex
 ~~~
 
-Jeśli działa samo `pdflatex`, uruchom dwa razy `pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build main.tex` z katalogu `report/`. Przenośny Tectonic z dostępem do pakietów LaTeX pozwala skompilować raport poleceniem `tectonic -o build --keep-logs main.tex` z tego samego katalogu. Pierwsze uruchomienie Tectonic może pobrać pakiety i fonty.
+Sprawdzono Tectonic 0.17.0. Jeśli przenośna kopia znajduje się w build/tectonic-tool, użyj .\build\tectonic-tool\tectonic.exe w miejsce tectonic. Narzędzie przy pierwszej kompilacji może pobrać pakiety i fonty. W środowisku TeX Live lub MiKTeX alternatywą jest latexmk -pdf -outdir=build main.tex i latexmk -xelatex -outdir=build/presentation presentation.tex z wymaganymi pakietami i fontami.
 
-Wynik to `report/build/main.pdf`. Sprawdź log kompilacji, liczbę stron, spis treści, wzory, czytelność diagramów UML i obróconych BPMN oraz podpisy wykresów. Założone czasy U1/U2 są prowadzone oddzielnie od kosztów symulacji.
+Raport ma postać build/main.pdf, a edytowalne źródło slajdów to presentation.tex. Prezentacja PDF jest w build/presentation/presentation.pdf. Materiał do obrony znajduje się w defense.md. PDF-y i dane osobowe znajdują się w ignorowanym katalogu build. Zawartość wejściowa uczelni pozostaje w materials_local/.

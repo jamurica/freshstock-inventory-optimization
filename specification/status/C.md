@@ -1,5 +1,37 @@
 # Agent C
 
+## Etap 8 — poprawki akademickie
+
+**STATUS: COMPLETED** (2026-11-30, punkt wyjścia `58c1791`). Pakiet jest gotowy do recenzji D. Dane i opublikowane wcześniej wyniki BASE/A1–A5 zachowano, 16 skrótów SHA-256 surowych plików jest zgodnych z rejestrem wykonania A6.
+
+| Uwaga | Zmiana | Dowód |
+| --- | --- | --- |
+| B1 | Jawna analiza czterech potencjalnych wąskich gardeł, macierz przyczyn, skutków, U1–U8, KPI i sposobów oceny. | PDF, rozdziały 3–5 i tabele 4–8. Wszystkie sześć punktów Wytycznych w spisie i treści. |
+| H2 | 23 arkusze wektorowe w jednym PDF. Pełne modele UML, podstawowe BPMN P2 i pozostałe BPMN w indeksowanym aneksie. | Render 43 stron, w tym 11 poziomych. Wszystkie etykiety są poziome, najmniejsza zmierzona etykieta Arial 8,29 pt. Złożono dłuższy raport, aby zapewnić rozmiar etykiet. |
+| H3 | Wartość P1 w sześciu założeniach, z kosztami jednorazowymi i utrzymaniem, netto, rokiem 1 i prostym zwrotem. | `academic_p1_value.csv`. 229,17 lub 334,58 h rocznie. Progi P1 26,18 lub 17,93 PLN/h, a razem z bazowym wzrostem kosztu S4 przy rozłączności pracy 114,63 lub 78,51 PLN/h. |
+| H4 | Wycena tych samych zdarzeń per SKU albo per dokument dostawca–dzień, siatki opłat, koszt zapasu i braków. | `academic_cost_grid.csv`, `academic_cost_drivers.csv`, `academic_cost_thresholds.csv` i wykres. Progi 0,6664 PLN/pozycję, 13,0251 PLN/dokument i 0,05750 PLN/szt./dzień. Dla kosztu braków brak progu w sensownym zakresie. Bazowe koszty po seedach zgodne z KPI. |
+| H5/O2 | A6 ze zweryfikowanym snapshotem i osobnym porównaniem S0/S3/S4. Interpretacja kosztu, obsługi, wycofań, projekcji i alertów. | W bazie S4−S0 = +20 269,57 PLN, −0,7875 p.p. FR. W A6 S4−S3 = −7 987,55 PLN [−8 389,76; −7 585,34] i −0,4422 p.p. FR. Względem S0 w A6: −166 082,08 PLN i +0,3398 p.p. FR. Wszystkie scenariusze A6 przekroczyły 95% FR w każdym seedzie. |
+| H5/O2 | Wyjaśnienie A5 i fazy aktywności C. | A5 S4 = BASE S4 w 22 polach KPI × 390 par wierszy. Odtworzenie nie wykazało wiązania limitu ani dodatnich wycofań w projekcji w BASE/A5. W A6 9 876 decyzji z wiążącym limitem, 4 071 z dodatnim wycofaniem w projekcji i 4 628 dodatnich migawek ryzyka. Migawki nie stanowią unikatowych partii. |
+| M1/M2/M4 | Zmodyfikowano tytułową, usunięto język roboczy. Zachowano tytuł i uściślono zakres porównania heurystyk. | PDF zawiera prawdziwe dane i cztery zweryfikowane, cytowane pozycje OMG, INFORMS i OTexts. Dane autora w ignorowanym `report/build/title-local.tex`. |
+| M3/L4/L5 | Nowe wykresy PDF/PNG, wspólny popyt nazwany wprost, Tabela i CI po minus przed. | Wykresy kosztu/FR w panelach, kosztów z legendą poza wykresem, prognoz, zapasu S0/S4 i wrażliwości. 234 + 234 sparowane wiersze historyczne zgodne po zmianie znaków i zamianie krańców CI. Historyczne CSV zachowują poprzednią konwencję. |
+| M5/M6/M8 | Katalog 12 SKU, ryzyka, legenda i rozróżnienie walidacji formalnej oraz logicznej. | Katalog porównano z konfiguracją. Uwzględniono dowody PlantUML, XSD/DI, bpmn-js i przegląd ścieżek. |
+| M7 | Prezentacja Beamer i materiał do obrony. | 8 slajdów, PDF i źródło. Każdy slajd przejrzano po renderze. |
+
+### Pliki i rzeczywista walidacja
+
+- `analysis/statistics.py`, `analysis/{academic,academic_figures,academic_tex,economics}.py`, `tests/test_academic_analysis.py`.
+- `results/tables/academic_*` (osiem CSV i jedna tabela makr LaTeX) i `results/figures/academic_*` (sześć PDF i sześć PNG).
+- `report/main.tex`, `report/sections/academic_*.tex`, `report/presentation.tex`, `report/defense.md`, `report/README.md`, główny `README.md` oraz ten status. Trzy zastąpione sekcje LaTeX z poprzedniej wersji usunięto.
+- `python -B -m analysis.academic` oraz uruchomienie do osobnego `--output-dir` odczytały komplet manifestów i 707 400 / 1 414 800 / 424 440 wierszy dziennych. Sprawdzono skrót snapshotu A6, identyczny popyt i transformację ważności. Niezależne porównanie 4 290 historycznych wierszy statystyk i 468 sparowanych wierszy potwierdziło zgodność wartości.
+- `python -B -m pytest -q -p no:cacheprovider` — 26 zaliczonych testów. `python -B run.py --mode plots --output-dir <nowy katalog>` — zgodne SHA-256 wszystkich 12 historycznych wyjść. `git diff --check` — kod 0.
+- Tectonic 0.17.0 skompilował raport i slajdy kodem 0. W logach TeX brak przepełnień, brakujących znaków i nierozwiązanych odwołań. Kompilator wypisał komunikat Fontconfig i informację o pominięciu tagów osadzanych PDF. Kontrola PyMuPDF obejmowała 43 strony, 11 stron poziomych, 65 odnośników, rozmiar i kierunek etykiet oraz zgodność 64/64 wierszy tabel wygenerowanych z CSV. Obejrzano render każdej strony raportu, poprawiono złożenie diagramów P4 i czytelność wykresu A1–A5, a następnie sprawdzono ponowny render. Obejrzano wszystkie osiem slajdów.
+
+### Przekazanie
+
+Raport lokalny `report/build/main.pdf`, prezentacja `report/build/presentation/presentation.pdf`. Kompilacja w `report/`: `tectonic -o build --keep-logs main.tex` i `tectonic -o build/presentation --keep-logs presentation.tex`. Pliki zaliczeniowe i dane autora są ignorowane przez Git. Materiały uczelniane i recenzja pozostają lokalne.
+
+Można wykonać commit `feat: complete academic report, cost analysis and presentation`. Dodaj jawnie `README.md`, `analysis/`, `report/`, `results/tables/`, `results/figures/`, `tests/test_academic_analysis.py` i ten status. Sprawdź `git diff --cached --name-only` oraz zakres prywatnych plików przed commitem. Następnie przekaż D stabilny commit i oba lokalne PDF zgodnie z `prompts/12_D_academic_review.md`. D czeka na ten commit. Kod A i modele B są już zintegrowane; dalsza recenzja nie została rozpoczęta.
+
 ## Poprawki po recenzji końcowej
 
 **STATUS: COMPLETED w zakresie C** (2026-11-30, recenzowany commit `65681d1`).

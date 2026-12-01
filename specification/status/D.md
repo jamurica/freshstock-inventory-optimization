@@ -1,5 +1,15 @@
 # Agent D
 
+## Końcowa kontrola regresji redakcyjnej
+
+**STATUS: COMPLETED. Werdykt GO.** Kontrola 2026-12-01 na commicie `75287ed2a722d3c35b46c942582661a4c33f9cac`, względem pozytywnie ocenionego `91e171c` z recenzją zapisaną w `74719ad`. Szczegóły są w `reviews/editorial_final_review.md`.
+
+Raport skrócono z 43 do 40 stron (34 do 31 przed aneksem). Bezpośrednio w PDF potwierdzono wszystkie sześć wymagań prowadzącej, pełną metodykę, macierz U1–U8 i analizę wartościową. Zestaw obejmuje 8 UML i 8 BPMN. Obejrzano wszystkie 40 stron i 8 slajdów. Prezentacja zawiera siedem diagramów z mapą oraz jeden dwupanelowy wykres. Slajdy 2–5 prowadzą przez P1–P4, a `report/defense.md` odpowiada ich kolejności.
+
+Pytest 26/26. PlantUML kod 0 i BPMN 10/10 XSD/DI. Ponowna kompilacja Tectonic do TEMP odtworzyła identyczny tekst i raster obu końcowych PDF. Zweryfikowano spis, podpisy, indeks, cele odsyłaczy i liczby. Kod, konfiguracja i śledzone wyniki nie zmieniły się względem poprzedniego odbioru. Testy i kompilacja nie wymagały ponowienia pełnych eksperymentów. Nie stwierdzono regresji wymagającej poprawy.
+
+Można commitować oba pliki D jako `docs: record FreshStock editorial regression review`. Dodaj je przez `git add -- reviews/editorial_final_review.md specification/status/D.md` i sprawdź `git diff --cached --name-only`. Do oddania służą lokalne `report/build/main.pdf` oraz `report/build/presentation/presentation.pdf`, a do przygotowania `report/defense.md`. Kolejny agent i etap poprawek nie są potrzebne.
+
 ## Ostateczny odbiór akademicki i techniczny — etap 8
 
 **STATUS: COMPLETED. Decyzja GO.** Recenzja 2026-11-30 na stabilnym commicie `91e171cb0455e923ce116f4784c305c0ce5c236d`. Wyniki i dowody są w `reviews/academic_final_review.md`. Macierz R1–R27 zawiera sześć wymagań zweryfikowanych bezpośrednio na podstawie końcowego raportu. Zamknięto 21 uwag Claude'a, O1 świadomie nie dotyczy, oba wcześniejsze techniczne LOW i MEDIUM CLI są zamknięte.

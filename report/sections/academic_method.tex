@@ -1,7 +1,7 @@
 \section{Metodyka symulacji i walidacja}
 \label{sec:method}
 \subsection{Projekt eksperymentu}
-Stan bazowy obejmuje pięć ustalonych wariantów heurystycznych. Porównanie pozwala ocenić decyzje w ramach zadanego katalogu, warunków popytu i kosztów. Zakres badania obejmuje wybór spośród tych wariantów przy progu obsługi, bez przeszukiwania parametrów lub przestrzeni wszystkich reguł zamawiania. Literatura zapasów nietrwałych wskazuje na znaczenie odróżnienia reguł dla ustalonej ważności i produktów o postępującej utracie wartości \cite{nahmias}. Tutaj przyjęto pierwsze ujęcie, z losowaną liczbą pełnych dni ważności po dostawie.
+Eksperyment porównuje pięć ustalonych heurystyk przy danym katalogu, popycie, kosztach i progu obsługi. Zakres optymalizacji ogranicza się do wyboru spośród tych wariantów, bez strojenia parametrów. W modelu partie mają określoną liczbę pełnych dni ważności po dostawie, zgodnie z ujęciem zapasów o ustalonej ważności wyróżnianym w literaturze \cite{nahmias}.
 
 \begin{table}[ht]\centering
 \caption{Warianty uzupełniania i wydawania.}
@@ -26,7 +26,6 @@ Popyt \(D_{i,t}\) ma rozkład Poissona warunkowo względem intensywności
 \(d_t\) jest dniem roku, \(W\) mnożnikiem dnia tygodnia, \(A_i\) amplitudą, a \(\phi_i\) fazą sezonowości SKU. Szok \(G_t\) jest wspólny dla SKU danego dnia. Bazowa ważność potencjalnej dostawy jest losowana jednostajnie z całkowitego zakresu danego SKU. Pierwszy niedopuszczalny dzień wydania to dzień dostawy plus ważność.
 
 Rano magazyn wycofuje nieważne partie i przyjmuje pełną dostawę, następnie wydaje towar. Popyt przewyższający dostępny zapas przepada. Wieczorem aktualizuje się historię popytu, oblicza alert w S4, ustala zamówienie i zapisuje stan. Zamówienie z wieczora dnia \(t\) dociera rano \(t+L\). Rozgrzewka ustala stan początkowy pomiaru. Ostatni stan i dostawy w drodze raportuje się bez sztucznego rozliczania przyszłych dostaw.
-\clearpage
 \subsection{Decyzje o zamówieniu i wskaźniki}
 Pozycja \(IP\) obejmuje stan na koniec dnia i dostawy w drodze. W A średnia \(\bar D\) i odchylenie próbki \(s_D\) pochodzą z historii. Zamówienie \(Q=\lceil2\bar D\rceil\) następuje, gdy \(IP<\lceil\bar DL+zs_D\sqrt L\rceil\), gdzie \(z=1{,}645\). B i C stosują średnią z ośmiu ostatnich obserwacji tego samego dnia tygodnia. Prognozy jednodniowe ocenia się względem obserwacji dostępnych po ich sporządzeniu, zgodnie z zasadą oceny prognozy poza zbiorem danych użytych do jej obliczenia \cite{hyndman}. Zapas bezpieczeństwa \(SS=zs_e\sqrt L\) wykorzystuje odchylenie próbki z 28 ostatnich dostępnych błędów. W B zamówienie wynosi \(\lceil\max(0,\sum_{h=1}^{L}\widehat D_{t+h|t}+SS-IP)\rceil\).
 
@@ -44,9 +43,8 @@ Heurystyki korzystają z danych dostępnych do chwili decyzji. Alert P4 jest oso
 \item[Prognozy] MAE to średni błąd bezwzględny dla SKU-dni. WAPE dzieli sumę błędów bezwzględnych przez sumę popytu, a Bias dzieli sumę prognoza minus popyt przez sumę popytu. Przy zerowym mianowniku wskaźnik jest nieokreślony.
 \item[Koszty] Zamykanie zapasu kosztuje za sztukodzień, wycofanie według wartości sztuki, zamawianie za dodatnią pozycję, a braki według części wartości niezaspokojonego popytu. W bazie stawki to odpowiednio 0,01 PLN/szt./dzień, 100\% wartości, 10 PLN/pozycję oraz 35\% wartości braku.
 \end{description}
-\clearpage
 \subsection{Kontrole modelu i interpretacja statystyczna}
-Modele UML sprawdzono składniowo narzędziem PlantUML. Dziesięć dokumentów BPMN (z osobnymi panelami P3) zweryfikowano względem XSD BPMN 2.0.2, sprawdzono kompletność danych rozmieszczenia kształtów i połączeń (DI) oraz import do bpmn-js. Przy przeglądzie logicznym prześledzono decyzje, role i ścieżki wyjątków od zdarzenia do zakończenia w obu notacjach. Formalne kontrole potwierdzają składnię i odczytywalność, a przegląd ścieżek służy ocenie zgodności z opisem procesu.
+Kontrole formalne i logiczne modeli procesów opisano w sekcji~\ref{sec:model-validation}.
 
 W danych symulacji sprawdzono kompletność 707\,400, 1\,414\,800 i 424\,440 wierszy dziennych odpowiednio dla BASE, A1--A5 i A6, unikatowe klucze, zgodność kalendarza i przypisanie SKU. Walidacja objęła równość popytu między porównywanymi scenariuszami, terminy dostaw, bilanse zapasu i popytu oraz końcowy stan zamówień w drodze. Zdarzenia odtworzone z rejestrów dziennych i zakupowych uzgodniono ze składnikami rocznego kosztu portfela przy bazowych stawkach. A6 ma osobną zweryfikowaną konfigurację. Porównano pełny popyt A6 z BASE oraz ważność każdej potencjalnej dostawy z zatwierdzoną transformacją.
 

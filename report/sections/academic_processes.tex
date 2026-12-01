@@ -1,8 +1,8 @@
 \section{Opis firmy, cel i zakres projektu}
 \label{sec:company}
-FreshStock to fikcyjna hurtownia B2B produktów mlecznych. Jeden magazyn chłodniczy uzupełnia zapas u trzech dostawców i zaopatruje 25 sklepów. Przedmiotem projektu jest dzienny cykl monitorowania, planowania, przyjęć, wydań i wycofań, od zgłoszenia popytu oraz decyzji zakupowej po zmianę stanu magazynu lub ewidencję straty. Produkcja, przewóz, chłodnictwo, wdrożenie systemów ERP/WMS i pełna rachunkowość są poza zakresem.
+FreshStock to fikcyjna hurtownia B2B produktów mlecznych. Jeden magazyn chłodniczy uzupełnia zapas u trzech dostawców i zaopatruje 25 sklepów. Projekt obejmuje dzienny cykl monitorowania, zamawiania, przyjmowania, wydawania i wycofywania towaru. Produkcja, przewóz, chłodnictwo, wdrożenie ERP/WMS i pełna rachunkowość są poza zakresem.
 
-Celem jest porównanie pięciu heurystycznych wariantów gospodarowania zapasem przy wymaganym portfelowym poziomie realizacji popytu (Fill Rate) co najmniej 95\%. Ocena obejmuje koszt, zapas, straty i dostępność. Wybór spośród zdefiniowanych wariantów opiera się na symulacji. Parametry polityk pozostają ustalone. Osobny rachunek wartości pracy dotyczy usprawnień monitorowania i raportowania.
+Celem jest porównanie w symulacji pięciu ustalonych wariantów heurystycznych przy wymaganym portfelowym poziomie realizacji popytu (Fill Rate) co najmniej 95\%. Ocena obejmuje koszt, zapas, straty i dostępność. Wartość czasu uwolnionego dzięki usprawnieniu monitorowania i raportowania oszacowano osobno.
 
 \subsection{Interesariusze i obieg danych}
 \begin{center}\begin{minipage}{\linewidth}\centering
@@ -28,7 +28,7 @@ Zarząd & Kontrola kosztów i dostępności przy bezpiecznych wydaniach. & Zesta
 System wspierający w TO-BE pobiera i waliduje dane oraz wykonuje obliczenia. Planista zatwierdza rekomendację, a kontrola jakości odpowiada za obsługę odstępstw i ocenę ryzyka.
 
 \subsection{Asortyment i wejścia ilościowe}
-Każdy SKU ma bazowe natężenie popytu, określony czas realizacji dostawy \(L\), zakres ważności po przyjęciu, koszt jednostkowy i przypisanego dostawcę. Wszystkie wartości są parametrami modelu fikcyjnej hurtowni. Natężenie bazowe jest korygowane przez kalendarz oraz wspólny szok popytowy. Model wytwarza jeden dzienny popyt na SKU, reprezentujący łączne zamówienia sklepów.
+Katalog określa bazowy popyt, czas dostawy \(L\), zakres ważności po przyjęciu, koszt jednostkowy i dostawcę. Model generuje łączny dzienny popyt sklepów na każdy SKU, uwzględniając kalendarz i wspólny szok popytowy.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \captionof{table}{Parametry 12 SKU. Źródło: katalog \texttt{config/products.csv}.}
@@ -62,20 +62,23 @@ P12 & Serek homogenizowany & 85 & 10--14 & 2 & 2,00 & D2 \\
 Struktura i mapa procesów (rys.~\ref{fig:model-organization} i~\ref{fig:model-process_map}) określają role i przekazania między P1--P4. P2 jest głównym procesem decyzyjnym, a P3 realizuje operacje magazynowe. P1 wspiera je informacją o popycie i zapasie. P4 zabezpiecza wydania, ewidencjonuje straty, a po usprawnieniach sygnalizuje także ryzyko.
 
 \subsection{Przebieg AS-IS i TO-BE}
-\textbf{P1. Monitorowanie zapasów i popytu.}
-W AS-IS planista pobiera raporty o popycie, zapasach i potwierdzonych zamówieniach w drodze, scala je w arkuszu i weryfikuje zestawienie. Stwierdzona niespójność uruchamia korektę i ponowną weryfikację. Sprawdzone zestawienie zasila P2. W TO-BE system automatyzuje pobieranie i scalanie, sprawdza kompletność, aktualizuje wspólny rejestr partii i udostępnia opublikowaną informację o ryzyku wraz z jej datą. Pracownik obsługuje niezgodności.
+\textbf{P1. Monitorowanie zapasów i popytu} (rys.~\ref{fig:model-p1_as_is} i~\ref{fig:model-p1_to_be}).
+W AS-IS planista pobiera raporty o popycie, zapasach i potwierdzonych zamówieniach w drodze. Scala je, a po ewentualnej korekcie ponawia weryfikację przed przekazaniem zestawienia do P2. W TO-BE system pobiera i scala dane, sprawdza kompletność, aktualizuje rejestr partii i udostępnia datowaną informację o ryzyku. Pracownik obsługuje niezgodności.
 
-\textbf{P2. Planowanie i uzupełnianie zapasów.}
-Wieczorem planista odczytuje pozycję zapasu \(IP\), czyli stan końcowy wraz z potwierdzonymi zamówieniami w drodze. W AS-IS przy \(IP<s\) zamawia stałą ilość \(Q\), a przy \(IP\ge s\) kończy cykl bez zamówienia. W TO-BE przed decyzją system oblicza prognozę, zapas bezpieczeństwa, użyteczny zapas w dniu dostawy i limit ilości według minimalnej ważności. Planista weryfikuje rekomendację. Po wysłaniu zamówienia w obu stanach tylko potwierdzenie po stronie dostawcy prowadzi do zapisu dostawy oczekiwanej przez P3. Odmowa lub upływ czasu na odpowiedź uruchamia wyjaśnienie odstępstwa.
+\textbf{P2. Planowanie i uzupełnianie zapasów} (rys.~\ref{fig:model-p2_as_is}--\ref{fig:model-p2_to_be_bpmn}).
+Wieczorem planista odczytuje pozycję zapasu \(IP\), obejmującą stan końcowy i potwierdzone zamówienia w drodze. W AS-IS zamawia \(Q\) przy \(IP<s\), a przy \(IP\ge s\) kończy cykl bez zamówienia. W TO-BE system wyznacza prognozę, zapas bezpieczeństwa, użyteczny zapas w dniu dostawy i limit ilości według minimalnej ważności. Planista weryfikuje rekomendację. W obu stanach potwierdzenie dostawcy pozwala zapisać dostawę dla P3, a odmowa lub brak odpowiedzi w terminie uruchamia obsługę odstępstwa.
 
-\textbf{P3. Przyjmowanie i wydawanie produktów.}
-Przyjazd dostawy i zamówienie sklepu uruchamiają niezależne ścieżki. Przy przyjęciu magazyn kontroluje ilość, jakość i ważność, rejestruje partię i aktualizuje stan. Rozbieżność lub opóźnienie kieruje dostawę do obsługi odstępstwa. Przy wydaniu magazyn realizuje z ważnych partii ilość \(Y=\min(D,A)\), gdzie \(D\) oznacza zapotrzebowanie, a \(A\) dostępną ilość. Rejestruje wydanie pełne, częściowe albo brak oraz utracony popyt \(D-Y\). W AS-IS o kolejności decyduje kolejność przyjęć (FIFO), w TO-BE najwcześniejsza data utraty ważności (FEFO). Kontrola ważności obowiązuje w obu stanach.
+\textbf{P3. Przyjmowanie i wydawanie produktów} (rys.~\ref{fig:model-p3_as_is_receipt}--\ref{fig:model-p3_to_be_issue}).
+Przyjazd dostawy i zamówienie sklepu uruchamiają niezależne ścieżki. Magazyn sprawdza ilość, jakość i ważność dostawy, rejestruje partię i aktualizuje stan. Rozbieżność lub opóźnienie uruchamia obsługę odstępstwa. Z ważnych partii magazyn wydaje \(Y=\min(D,A)\), gdzie \(D\) to zapotrzebowanie, a \(A\) to dostępna ilość. Rejestruje wydanie pełne, częściowe lub brak oraz utracony popyt \(D-Y\). W AS-IS obowiązuje kolejność przyjęć (FIFO), w TO-BE pierwszeństwo ma najwcześniejsza data utraty ważności (FEFO).
 
-\textbf{P4. Nadwyżki i straty.}
-Poranna kontrola identyfikuje partie, których ważność upłynęła, zdejmuje je ze stanu i przekazuje do utylizacji. Finanse otrzymują ilość i wartość faktycznego wycofania. W TO-BE wieczorem po aktualizacji P1 osobna projekcja szacuje ryzyko dla aktualnych partii. Kontrola jakości udostępnia planowaniu wynik jako dzienną migawkę. Pozostaje ona odrębna od ewidencji strat i od obliczenia wielkości zamówienia w P2.
+\textbf{P4. Nadwyżki i straty} (rys.~\ref{fig:model-p4_as_is}--\ref{fig:model-p4_to_be_risk}).
+Rano wycofuje się nieważne partie do utylizacji i ewidencjonuje straty. W TO-BE P4 przekazuje P2 wieczorną migawkę ryzyka.
 
+\begin{samepage}
 \subsection{Notacja i walidacja modeli}
+\label{sec:model-validation}
 Osiem modeli aktywności UML pokazuje akcje oraz warunki przejść w torach odpowiedzialności~\cite{omg-uml}. Osiem modeli BPMN 2.0 opisuje te same procesy przez zdarzenia, zadania, dane i komunikaty między uczestnikami~\cite{omg-bpmn}. Podział przyjęcia oraz wydania P3 na panele zachowuje niezależność zdarzeń. Indeks w aneksie~\ref{sec:diagram-index} wskazuje wszystkie arkusze wraz z wariantami.
+\par\end{samepage}
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \captionof{table}{Legenda diagramów aktywności UML i modeli BPMN.}
@@ -98,7 +101,7 @@ BPMN & Arkusz z zagiętym rogiem & Obiekt danych związany z wejściem lub wyjś
 \end{tabularx}
 \end{minipage}\end{center}
 
-Składnia aktywności przeszła kontrolę PlantUML. Dziesięć plików BPMN przeszło walidację XSD, kontrolę wymiarów i odwołań elementów graficznych oraz import do bpmn-js bez ostrzeżeń. Przegląd logiki prześledził korekty danych w P1, próg i odpowiedzi dostawcy w P2, niezależne zdarzenia i trzy wyniki wydania w P3 oraz rozdzielenie wycofania i alertów w P4. Sprawdzenie struktury i składni uzupełniono oceną zgodności tych ścieżek z regułami biznesowymi.
+Składnię UML sprawdzono w PlantUML. Dziesięć plików BPMN przeszło walidację XSD BPMN 2.0.2, kontrolę wymiarów i odwołań elementów graficznych (DI) oraz import do bpmn-js bez ostrzeżeń. W przeglądzie zgodności z regułami biznesowymi prześledzono korekty danych w P1, próg i odpowiedzi dostawcy w P2, niezależne zdarzenia i trzy wyniki wydania w P3 oraz rozdzielenie wycofań i alertów w P4.
 
 \AcademicContextDiagrams
 \AcademicMainDiagrams
@@ -121,7 +124,7 @@ Decyzja & P2 do dostawcy i po potwierdzeniu do P3, P4 do magazynu & Ilość i te
 \end{tabularx}
 \end{minipage}\end{center}
 
-W cyklu dobowym najpierw wycofywane są partie nieważne, potem rozlicza się dostawy i wydania. Po aktualizacji informacji P1 w S4 powstaje ocena ryzyka P4, a następnie decyzja zakupowa. Kolejność obliczeń porządkuje dzienną agregację. W działalności magazynu przyjęcie i wydanie mogą zostać wywołane osobno, co zachowano na diagramach. Symulacja przyjmuje pełne dostawy rano w dniu \(t+L\), automatyczną akceptację dodatniej rekomendacji i pełen zgłoszony popyt. Odmowy, opóźnienia, odstępstwa ilościowe i jakościowe oraz korekty danych są obsługiwane w modelu biznesowym. Leżą poza modelem ilościowym.
+Cykl dobowy łączy poranne wycofania, dostawy i wydania z wieczorną aktualizacją P1, oceną ryzyka w S4 i decyzją zakupową. Odmowy, opóźnienia, odstępstwa ilościowe i jakościowe oraz korekty danych ujęto w modelu biznesowym. Symulacja opiera się na pełnych dostawach, zgłoszonym popycie i automatycznej akceptacji dodatniej rekomendacji.
 
 \subsection{Efektywność AS-IS i nakład pracy P1}
 Bazowy S0 jest punktem odniesienia dla stanu AS-IS. W symulacji średni roczny koszt portfela wyniósł 29\,189,25 PLN, średni Fill Rate 99,822\%, średni zapas 1\,742,6 szt., a wycofania 51,0 szt. Bardzo małe wycofania w relacji do obrotu ograniczają możliwy efekt samej zmiany kolejności wydań. Koszty wynikają ze zdarzeń magazynowych i zakupowych w modelu.
@@ -143,11 +146,11 @@ Raportowanie & 10 & 3 \\
 \bottomrule
 \end{tabular}
 \end{minipage}\end{center}
-Z założeń wynika 55 min mniej pracy na cykl. W ujęciu rocznym odpowiada to zmianie z 270,8 do 41,7 godz. przy 250 cyklach oraz z 395,4 do 60,8 godz. przy 365 cyklach. To szacunek czasu pracy P1. Pomiary wykorzystania innych zasobów, przepustowości i kolejek wykraczają poza przyjęty model. Wycena czasu pracy jest osobną analizą.
+Szacowane 55 min mniej pracy na cykl oznacza spadek rocznego nakładu z 270,8 do 41,7 godz. przy 250 cyklach oraz z 395,4 do 60,8 godz. przy 365 cyklach. Wycena P1 jest odrębna od symulacji zapasów. Model nie obejmuje wykorzystania innych zasobów, przepustowości ani kolejek.
 
 \section{Analiza błędów i nieprawidłowości}
 \label{sec:problems}
-Cztery potencjalne ograniczenia AS-IS zidentyfikowano przez prześledzenie przekazań, decyzji i momentu pojawienia się informacji. Pierwsze ograniczenie dotyczy pracy biurowej, drugie decyzji o zakupie, trzecie kolejności wydania, a czwarte czasu reakcji na zagrożenie. Ich częstość w rzeczywistym przedsiębiorstwie pozostaje nieoszacowana. Wartości ilościowe obejmują założony nakład P1 i wyniki symulacji w P2--P4.
+Cztery potencjalne ograniczenia AS-IS wynikają z przebiegu przekazań, decyzji i dostępu do informacji. Ich częstości w rzeczywistym przedsiębiorstwie nie oszacowano. Ocena ilościowa obejmuje założony nakład P1 i wyniki symulacji P2--P4.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \captionof{table}{Ograniczenia AS-IS, ich przyczyny i powiązanie z oceną usprawnień.}
@@ -165,7 +168,7 @@ P4. Reakcja po zdarzeniu & Codzienna kontrola identyfikuje wycofania dopiero prz
 \end{tabularx}
 \end{minipage}\end{center}
 
-Do rozpoznania zwłoki P1 służy czas od dostępności źródeł do publikacji oraz czas aktywnej pracy. W P2 ograniczenie polega na doborze wielkości i terminu zamówienia do użytecznego stanu. W P3 występuje rozbieżność priorytetów, gdy daty przyjęcia i utraty ważności porządkują partie inaczej. W P4 ograniczeniem jest moment uzyskania informacji pozwalającej zaplanować działania. Są to wąskie gardła decyzyjne lub informacyjne zdefiniowane dla fikcyjnego procesu. Wspólny pełny popyt w scenariuszach pozwala porównywać decyzje zakupowe przy jednakowej obserwacji popytu. Ewentualne pomijanie niezrealizowanych ilości dotyczy diagnozy procesu biznesowego i pilotażu.
+W pilotażu zwłokę P1 można mierzyć czasem od dostępności danych do publikacji i czasem aktywnej pracy. Pomijanie niezrealizowanych ilości jest zagrożeniem dla procesu biznesowego. W symulacji scenariusze korzystają z tego samego pełnego popytu.
 
 \section{Wprowadzone usprawnienia w modelu TO-BE}
 \label{sec:improvements}
@@ -189,7 +192,7 @@ U8 / P4 & Przekazanie planowaniu liczby partii, sztuk i wartości zagrożonej w 
 \end{tabularx}
 \end{minipage}\end{center}
 
-S0 opisuje stan A/FIFO, a S4 stan C/FEFO z alertami. S1--S3 pozwalają porównać zmianę polityki zamawiania i zmianę reguły wydawania. U1 i U2 oceniono poza symulowanym kosztem zapasów. W S4 wielkość zamówienia wynika z własnej projekcji polityki C i limitu ilości. U7 dostarcza informację o ryzyku, a U8 tworzy organizacyjne sprzężenie zwrotne. Alert nie jest drugim pomniejszeniem stanu ani źródłem osobnej korekty decyzji. Porównanie scenariuszy ocenia zdefiniowane pakiety. Odrębny efekt każdego z ośmiu usprawnień nie jest identyfikowany.
+Scenariusze S0--S4 pozwalają porównać polityki zamawiania i reguły wydawania. U1 i U2 oceniono poza symulowanym kosztem zapasów. U7 wyznacza ryzyko, a U8 zapewnia przekazanie go planowaniu. Wielkość zamówienia w S4 wynika z projekcji i limitu polityki C, bez dodatkowej korekty na podstawie alertu. Porównanie dotyczy pakietów zmian, więc nie wyodrębnia efektu każdego usprawnienia.
 
 \subsection{Ryzyka i bariery wdrożenia}
 Prawdopodobieństwo i wpływ to jakościowe szacunki dla fikcyjnego wdrożenia. Przypisanie właściciela określa, kto kontroluje dane lub podejmuje działanie w pilotażu.

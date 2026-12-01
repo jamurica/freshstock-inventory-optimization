@@ -3,11 +3,12 @@
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 \else
   \usepackage{fontspec}
 \fi
 \usepackage[polish]{babel}
-\usepackage{array,booktabs,tabularx,tikz}
+\usepackage{tikz}
 
 \definecolor{ink}{HTML}{102733}
 \definecolor{muted}{HTML}{465F68}
@@ -24,17 +25,24 @@
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{frametitle}{%
   \vspace{4mm}\insertframetitle\par
-  \vspace{1.5mm}{\color{rulegray}\hrule height .5pt}\vspace{2mm}}
+  \vspace{1.5mm}{\color{rulegray}\hrule height .5pt}\vspace{1.5mm}}
 \setbeamertemplate{footline}{%
   \hbox to \paperwidth{\hskip8mm\scriptsize FreshStock\hfill
   \insertframenumber/\inserttotalframenumber\hskip8mm}\vspace{2.8mm}}
 \newcommand{\tagline}[1]{{\small\color{muted}#1}}
 \newcommand{\highlight}[1]{\textcolor{teal}{\textbf{#1}}}
-\newcommand{\caution}[1]{\textcolor{rust}{\textbf{#1}}}
 \newcommand{\callout}[1]{%
-  \par\medskip\setbeamercolor{summary}{fg=ink,bg=lightteal}%
+  \par\smallskip\setbeamercolor{summary}{fg=ink,bg=lightteal}%
   \begin{beamercolorbox}[sep=2mm,wd=\linewidth]{summary}#1\end{beamercolorbox}}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\diagram}[2]{%
+  \includegraphics[height=#2,width=\linewidth,keepaspectratio]{../diagrams/exports/#1.pdf}}
+\tikzset{
+  activity/.style={draw=teal!55,fill=lightteal,rounded corners=1mm,
+    align=center,font=\small,minimum height=8mm,inner xsep=2mm,inner ysep=1mm},
+  asis/.style={activity,draw=rulegray,fill=black!4},
+  flow/.style={->,draw=teal,thick},
+  edge label/.style={font=\scriptsize,text=muted,fill=white,inner sep=1mm}
+}
 
 \begin{document}
 
@@ -48,169 +56,164 @@ o ograniczonym terminie przydatności\par}
 \vspace{5mm}
 {\large Porównanie wariantów usprawnienia na podstawie symulacji\par}
 \vspace{5mm}
-\callout{\textbf{Cel badania.} Porównać koszt pięciu heurystyk przy wymaganiu, aby Fill Rate wynosił co najmniej 95\%.}
+\callout{Porównujemy koszt pięciu heurystyk przy celu Fill Rate \(\ge 95\%\).}
 \end{frame}
 
-\begin{frame}{Cztery procesy w hurtowni FreshStock}
+\begin{frame}{Od danych o zapasie do wydań i wycofań}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.33\textwidth}
-\textbf{Fikcyjna hurtownia nabiału}\par\medskip
-{\Large\highlight{3}}\ dostawców\par\smallskip
+\begin{column}{.28\textwidth}
+\vspace{3mm}
+\textbf{Fikcyjna hurtownia nabiału B2B}\par\medskip
 {\Large\highlight{1}}\ magazyn chłodniczy\par\smallskip
-{\Large\highlight{12}}\ pozycji asortymentowych\par\smallskip
-{\Large\highlight{25}}\ sklepów B2B
+{\Large\highlight{3}}\ dostawców\par\smallskip
+{\Large\highlight{25}}\ sklepów\par\smallskip
+{\Large\highlight{12}}\ pozycji asortymentu
 \end{column}
-\begin{column}{.63\textwidth}
+\begin{column}{.69\textwidth}
 \centering
-\begin{tikzpicture}[process/.style={draw=teal,fill=lightteal,
-  text width=23mm,minimum height=11mm,align=center,inner sep=1mm,font=\small}]
-  \node[process] (p1) at (1.25,1.7) {\textbf{P1}\\Monitorowanie};
-  \node[process] (p2) at (4.25,1.7) {\textbf{P2}\\Uzupełnianie};
-  \node[process] (p3) at (7.25,1.7) {\textbf{P3}\\Przyjęcia i wydania};
-  \node[process] (p4) at (7.25,0) {\textbf{P4}\\Wycofania};
-  \draw[->,thick,teal] (p1) -- (p2);
-  \draw[->,thick,teal] (p2) -- (p3);
-  \draw[->,thick,teal] (p3) -- (p4);
-  \draw[->,dashed,thick,teal] (p4.west) -| (p2.south);
-  \node[font=\scriptsize,anchor=north,text=muted] at (5.12,-.06) {alert TO-BE};
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[activity,text width=29mm] (p1) at (0,1.7)
+    {\textbf{P1}\\Monitorowanie\\zapasu i popytu};
+  \node[activity,text width=29mm] (p2) at (5.4,1.7)
+    {\textbf{P2}\\Planowanie\\i zakupy};
+  \node[activity,text width=29mm] (p3) at (5.4,-1.7)
+    {\textbf{P3}\\Przyjęcia i wydania};
+  \node[activity,text width=29mm] (p4) at (0,-1.7)
+    {\textbf{P4}\\Nadwyżki i straty};
+  \draw[flow] (p1) -- node[edge label,above]{dane} (p2);
+  \draw[flow] (p2.south) -- node[edge label,right,align=left]{potwierdzone\\dostawy} (p3.north);
+  \draw[flow] (p3) -- node[edge label,below]{partie} (p4);
+  \draw[flow] (p3.north west) -- node[edge label,above right]{popyt i stany} (p1.south east);
+  \draw[flow,dashed,rounded corners=1mm] (p4.west) -- (-2.05,-1.7) -- (-2.05,3.0)
+    -- node[edge label,above]{alert TO-BE} (5.4,3.0) -- (p2.north);
 \end{tikzpicture}
-\par\smallskip
-\raggedright
-\tagline{P1 dostarcza dane zakupom. P3 obsługuje dostawy i wydania oraz przekazuje stan partii do P4.}
 \end{column}
 \end{columns}
-\callout{UML opisuje działania i role. BPMN odwzorowuje zdarzenia, decyzje i komunikację między uczestnikami.}
 \end{frame}
 
-\begin{frame}{Ograniczenia procesu AS-IS}
-\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{5.0cm}Y@{}}
-\toprule
-\textbf{Proces} & \textbf{Przyczyna} & \textbf{Możliwy skutek} \\
-\midrule
-P1 & Ręczne scalanie danych & Opóźnione lub niepełne dane do decyzji.\\
-P2 & Stały próg i ilość zamówienia & Słabsza reakcja na zmianę popytu i krótką ważność.\\
-P3 & Kolejność przyjęcia (FIFO) & Późniejsza partia może stracić ważność wcześniej.\\
-P4 & Ewidencja straty po wycofaniu & Planowanie poznaje problem po upływie terminu.\\
-\bottomrule
-\end{tabularx}
-\vspace{2.5mm}
-
-\tagline{To potencjalne wąskie gardła fikcyjnej hurtowni. Symulacja wykorzystuje pełny zgłoszony popyt, również przy brakach.}
+\begin{frame}{P1 · Przygotowanie danych do decyzji}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering\diagram{p1_as_is}{53mm}
+\end{column}
+\begin{column}{.48\textwidth}
+\centering\diagram{p1_to_be}{53mm}
+\end{column}
+\end{columns}
+\callout{\textbf{65 \(\to\) 10 minut na cykl} przy założonej automatyzacji i wspólnym rejestrze partii.}
 \end{frame}
 
-\begin{frame}{Usprawnienia w modelu TO-BE}
-\renewcommand{\arraystretch}{1.28}
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-\textbf{Usprawnienie} & \textbf{Zmiana w procesie} \\
-\midrule
-\highlight{P1 · U1, U2} & Automatyczne scalanie danych oraz zweryfikowany rejestr partii.\\
-\highlight{P2 · U3, U4} & Prognoza według dnia tygodnia i zapas bezpieczeństwa z błędów prognozy.\\
-\highlight{P2 · U5} & Projekcja użytecznego zapasu i limit zamówienia wynikający z ważności.\\
-\highlight{P3 · U6} & FEFO, czyli pierwszeństwo partii o najwcześniejszym terminie utraty ważności.\\
-\highlight{P4 · U7, U8} & Wykrywanie zagrożonych partii i przekazanie alertu planowaniu.\\
-\bottomrule
-\end{tabularx}
-\vspace{2.5mm}
-
-\tagline{Polityka C samodzielnie oblicza ilość zamówienia. Dzienny alert P4 służy do oceny ryzyka.}
+\begin{frame}{P2 · Od stałego progu do rekomendacji zamówienia}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering
+{\large\textbf{AS-IS} · polityka A}\par\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[asis,text width=44mm] (read) at (0,3.8) {Odczytaj pozycję zapasu \(IP\)};
+  \draw[teal!55,fill=white] (0,3.0) -- (1.25,2.4) -- (0,1.8) -- (-1.25,2.4) -- cycle;
+  \node[font=\small] at (0,2.4) {\(IP<s\)?};
+  \node[asis,text width=22mm] (send) at (-1.6,.65) {Zamów\\stałe \(Q\)};
+  \node[asis,text width=22mm] (stop) at (1.6,.65) {Zakończ cykl};
+  \draw[flow] (read) -- (0,3.0);
+  \draw[flow] (-1.25,2.4) -| node[edge label,near end,left]{tak} (send.north);
+  \draw[flow] (1.25,2.4) -| node[edge label,near end,right]{nie} (stop.north);
+\end{tikzpicture}
+\end{column}
+\begin{column}{.48\textwidth}
+\centering
+{\large\textbf{TO-BE} · polityka C}\par\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[activity,text width=53mm] (forecast) at (0,3.8) {Prognoza i zapas bezpieczeństwa\\U3–U4};
+  \node[activity,text width=53mm] (projection) at (0,2.5) {Projekcja FEFO do dnia dostawy};
+  \node[activity,text width=53mm] (cap) at (0,1.35) {Ilość \(q\) z limitem ważności · U5};
+  \node[activity,text width=53mm] (verify) at (0,.2) {Weryfikacja przez planistę};
+  \draw[flow] (forecast) -- (projection);
+  \draw[flow] (projection) -- (cap);
+  \draw[flow] (cap) -- (verify);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\smallskip
+\tagline{Wybrane kroki decyzji P2. Zamówienie w TO-BE jest wysyłane, gdy \(q>0\) i planista je zatwierdzi.}
 \end{frame}
 
-\begin{frame}{Metodyka porównania wariantów}
+\begin{frame}{P3 i P4 · Kolejność wydań i ocena ryzyka}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.46\textwidth}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{}lll@{}}
-\toprule
-\textbf{Wariant} & \textbf{Polityka} & \textbf{Wydanie}\\
-\midrule
-S0 & A, stałe progi & FIFO\\
-S1 & B, dynamiczna & FIFO\\
-S2 & A, stałe progi & FEFO\\
-S3 & B, dynamiczna & FEFO\\
-S4 & C, z projekcją & FEFO\\
-\bottomrule
-\end{tabular}
+\centering
+{\large\textbf{P3} · wydanie}\par\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[activity,text width=51mm] (stock) at (0,3.5) {Sprawdź ważny zapas\\po zgłoszeniu popytu};
+  \node[asis,text width=23mm] (fifo) at (-1.62,1.72)
+    {\textbf{AS-IS}\\FIFO\\wg przyjęcia};
+  \node[activity,text width=23mm] (fefo) at (1.62,1.72)
+    {\textbf{TO-BE}\\FEFO\\wg ważności};
+  \node[activity,text width=51mm] (update) at (0,-.06) {Zaktualizuj stan i zapisz brak};
+  \draw[flow] (stock.south) -- ++(0,-.35) -| (fifo.north);
+  \draw[flow] (stock.south) -- ++(0,-.35) -| (fefo.north);
+  \draw[flow] (fifo.south) -- ++(0,-.25) -| (update.north);
+  \draw[flow] (fefo.south) -- ++(0,-.25) -| (update.north);
+\end{tikzpicture}
 \end{column}
 \begin{column}{.51\textwidth}
-\textbf{30 sparowanych replikacji}\par
-Warianty w parze otrzymują wspólny popyt i losowania potencjalnych dostaw. CI 95\% liczymy z różnic w obrębie seeda.\par\medskip
-\textbf{365 dni pomiaru}\par
-Symulacja korzysta z 84 dni historii i 28 dni rozgrzewki. Dostawy są pełne, ze stałym czasem realizacji.
+\centering
+\diagram{p4_to_be_risk}{51mm}
 \end{column}
 \end{columns}
-\callout{150 przebiegów w bazie, 300 w A1–A5 oraz 90 w A6. Oceniamy koszt, Fill Rate i faktyczne wycofania.}
+\callout{FEFO daje pierwszeństwo partii z najkrótszą ważnością. Alert P4 informuje planistę o ryzyku.}
 \end{frame}
 
-\begin{frame}{Wynik bazowy i test krótkiej ważności}
-\setlength{\tabcolsep}{2pt}
+\begin{frame}{Wyniki bazowe i test krótkiej ważności}
+\tagline{5 wariantów w bazie · 30 wspólnych seedów · 365 dni pomiaru}\par
+\vspace{4mm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.47\textwidth}
-\highlight{Warunki bazowe}\par\smallskip
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr}
-\toprule
-Wariant & Koszt [tys. PLN] & FR [\%]\\
-\midrule
-S0 & 29,19 & 99,82\\
-S2 & 29,18 & 99,82\\
-S4 & 49,46 & 99,04\\
-\bottomrule
-\end{tabular*}
-\par\medskip
-\caution{S4 kosztuje o 20,27 tys. PLN więcej niż S0.}
-Główną przyczyną są częstsze zamówienia.
+\begin{column}{.48\textwidth}
+{\large\textbf{Baza · S4 względem S0}}\par\smallskip
+{\LARGE\textcolor{rust}{\textbf{+20,27 tys. PLN}}}\par
+\small roczny koszt\par\medskip
+{\large\textbf{−0,79 p.p.}}\par
+\small Fill Rate
 \end{column}
-\begin{column}{.51\textwidth}
-\highlight{A6 · ważność skrócona do 40\%}\par\smallskip
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr}
-\toprule
-Wariant & Koszt [tys. PLN] & FR [\%] & \shortstack[r]{Wycofania\\{}[szt.]}\\
-\midrule
-S0 & 230,45 & 97,74 & 60\,958\\
-S3 & 72,36 & 98,52 & 7\,331\\
-S4 & 64,37 & 98,08 & 3\,880\\
-\bottomrule
-\end{tabular*}
-\par\medskip
-\highlight{S4 względem S3 zmniejsza koszt o 7,99 tys. PLN i FR o 0,44 p.p.}
+\begin{column}{.48\textwidth}
+{\large\textbf{A6 · S4 względem S3}}\par\smallskip
+{\LARGE\highlight{−7,99 tys. PLN}}\par
+\small roczny koszt\par\medskip
+{\large\textbf{−0,44 p.p.}}\par
+\small Fill Rate\par\smallskip
+\small \textbf{3\,451 szt. mniej wycofań}
 \end{column}
 \end{columns}
-\callout{Wszystkie bazowe przebiegi przekraczają cel FR 95\%. W A6 też utrzymano ten cel mimo silnej zmiany kosztów i strat.}
+\vspace{3mm}
+\(\mathrm{FR}=100\%\cdot\dfrac{\text{sztuki wydane}}{\text{sztuki zgłoszone przez sklepy}}\)\par
+\medskip
+\tagline{W A6 skrócono ważność z mnożnikiem 0,4. Każdy przebieg BASE i A6 osiągnął FR \(\ge 95\%\).}
 \end{frame}
 
-\begin{frame}{Koszt zamawiania i wartość czasu P1}
+\begin{frame}{Próg opłacalności zależy od jednostki rozliczenia}
+\centering
+\includegraphics[width=\linewidth,height=42mm,keepaspectratio,trim=0 205bp 0 0,clip]{../results/figures/academic_cost_grid.pdf}
+\par\smallskip
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
-\textbf{Kiedy koszt S4 zrówna się z S0?}\par\medskip
-{\Large\highlight{0,67}}\ PLN za pozycję SKU\par\smallskip
-{\Large\highlight{13,03}}\ PLN za dokument na dostawcę i dzień\par\medskip
-\tagline{To dwa odrębne sposoby naliczania opłat. Ponowna wycena tych samych zdarzeń zachowuje FR.}
+\centering \highlight{0,67 PLN} za pozycję SKU
 \end{column}
 \begin{column}{.48\textwidth}
-\textbf{Co daje automatyzacja P1?}\par\medskip
-{\Large\highlight{55}}\ min mniej na cykl\par\smallskip
-{\Large\highlight{229–335}}\ h uwolnione rocznie\par\medskip
-\tagline{Założenia obejmują 250 lub 365 cykli, wdrożenie za 5 tys. PLN i utrzymanie za 1 tys. PLN/rok.}
+\centering \highlight{13,03 PLN} za dokument dostawca–dzień
 \end{column}
 \end{columns}
-\callout{Próg stawki dla P1 w roku 1 to 26,18 lub 17,93 PLN/h. Przy pokrywaniu także różnicy kosztu S4 rośnie do 114,63 lub 78,51 PLN/h, jeśli składniki kosztów są rozłączne.}
+\par\smallskip
+\tagline{Różnica S4–S0. Pasmo oznacza sparowany 95\% przedział ufności. Pozostałe stawki są bazowe.}
 \end{frame}
 
 \begin{frame}{Rekomendacje wdrożeniowe}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabularx}{\linewidth}{@{}p{3.8cm}Y@{}}
-\toprule
-\textbf{Priorytet} & \textbf{Warunek decyzji} \\
-\midrule
-\highlight{P1 · automatyzacja} & Potwierdzić 55 min/cykl w pilotażu, wycenić wykorzystanie czasu i porównać wartość z kosztem wdrożenia.\\
-\highlight{P3 · FEFO} & Przetestować na wiarygodnych datach partii. Bazowy przedział oszczędności S2 względem S0 obejmuje zero.\\
-\highlight{P2/P4 · polityka C} & Testować na SKU z wysokimi stratami lub bardzo krótką ważnością. Monitorować osobno FR, wycofania, koszt i migawki ryzyka.\\
-\bottomrule
-\end{tabularx}
-\callout{Odłożyć pełne wdrożenie S4 w warunkach bazowych. Wyniki A6 uzasadniają pilotaż tam, gdzie ryzyko utraty ważności jest wysokie.}
+\callout{\large\bfseries W warunkach bazowych odłożyć pełne wdrożenie S4}
+\vspace{4mm}
+{\large\highlight{P1} \quad Pilotaż automatyzacji}\par
+\tagline{Zmierzyć czas cyklu i zestawić wartość uwolnionej pracy z kosztem wdrożenia.}\par\medskip
+{\large\highlight{P3} \quad FEFO po weryfikacji danych}\par
+\tagline{Sprawdzić daty partii i monitorować wycofania.}\par\medskip
+{\large\highlight{P2/P4} \quad Pilotaż C i alertów przy ryzyku krótkiej ważności}\par
+\tagline{Porównać koszt, FR i wycofania z B + FEFO.}\par
 \end{frame}
 
 \end{document}

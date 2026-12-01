@@ -1,24 +1,24 @@
 \section{Analiza procesów po wprowadzeniu usprawnień}
 \label{sec:results}
 \subsection{Koszt i poziom obsługi w warunkach bazowych}
-W całym portfelu każdy bazowy przebieg przekroczył 95\% FR. Próg nie rozstrzyga więc wyboru między tymi wariantami. Najniższy średni koszt odnotowano w S2 (A/FEFO). Różnica kosztu względem S0 wyniosła \(-13{,}38\) PLN, z przedziałem obejmującym zero. W S0 wycofano średnio 51 sztuk, co odpowiada WR 0,0125\% oraz kosztowi około 150 PLN na rok, czyli około 0,5\% kosztu portfela. Przy tak małej skali strat sama zmiana kolejności wydań ma ograniczone pole do oszczędności.
+Każdy bazowy przebieg przekroczył portfelowy próg 95\% FR. S2 (A/FEFO) miał najniższy średni koszt, o \(13{,}38\) PLN niższy niż w S0. Przedział ufności różnicy obejmował zero. W S0 wycofano średnio 51 sztuk (WR 0,0125\%), co kosztowało około 150 PLN rocznie, czyli 0,5\% kosztu portfela. Mała skala strat ogranicza oszczędności z samej zmiany kolejności wydań.
 
 \begin{table}[ht]\centering
 \caption{Średnie bazowe portfela z 30 seedów dla każdego wariantu. Zapas to średni stan dzienny.}
 \begin{tabular}{lrrrrr}\BaseResults\end{tabular}
 \end{table}
 
-S4 obniżył średni zapas o około 67\% i nie odnotował wycofań w bazie. Średni utracony popyt wzrósł z 726 do 3\,941 sztuk, a koszt wzrósł o 20\,269{,}57 PLN, czyli o około 69\%. Średni FR spadł o 0,7875 p.p. Niezależnie od progu obsługi różnica ma znaczenie, gdy odbiorcy cenią wysoką dostępność. W końcu okresu S0 miał średnio 1\,847 sztuk na stanie i 1\,667 w drodze, a S4 odpowiednio 560 i 1\,851.
+W bazie S4 obniżył średni zapas o około 67\% i nie odnotował wycofań. Względem S0 średni utracony popyt wzrósł z 726 do 3\,941 sztuk, średni FR spadł o 0,7875 p.p., a koszt wzrósł o 20\,269{,}57 PLN (około 69\%). W końcu okresu S0 miał średnio 1\,847 sztuk na stanie i 1\,667 w drodze, a S4 odpowiednio 560 i 1\,851.
 
 \AcademicPlot{cost_service}{Średni koszt i FR w dwóch panelach ze wspólną osią scenariusza. Słupki oznaczają 95\% przedziały t dla średnich, a porównania par wykorzystują oddzielne przedziały z różnic wewnątrz seeda.}
-\clearpage
+\FloatBarrier
 \subsection{Źródła różnic i działanie usprawnień}
 \begin{table}[ht]\centering
 \caption{Zmiany bazowe po minus przed, parowane według seeda. Znak dodatni oznacza wzrost danej miary. FR w punktach procentowych.}
 \small\begin{tabular}{lrrrr}\BasePairs\end{tabular}
 \end{table}
 
-Zmiana z A na B podniosła koszt przy obu regułach wydania. S1 i S3 dały identyczne wyniki portfela, a przejście S3 do S4 zmieniło koszt średnio o około 2 PLN. Widoczna poprawa WAPE z 23,507\% w S0 do 19,505\% w S4 nie przełożyła się na wyższy FR. W S4 prognoza jest częścią decyzji razem z projekcją, zapasem bezpieczeństwa i limitem. Spadek utrzymania i przeterminowania nie pokrył wzrostu zamawiania i braków.
+Zmiana z A na B podniosła koszt przy obu regułach wydania. S1 i S3 dały identyczne wyniki portfela, a przejście z S3 do S4 zmieniło koszt średnio o około 2 PLN. WAPE spadł z 23,507\% w S0 do 19,505\% w S4, podczas gdy FR był niższy. Spadek kosztów utrzymania i przeterminowania nie pokrył wzrostu kosztów zamawiania i braków.
 
 \begin{table}[ht]\centering
 \caption{Składowe średniego rocznego kosztu w PLN. Tabela pokazuje również małe wartości wycofań.}
@@ -26,13 +26,12 @@ Zmiana z A na B podniosła koszt przy obu regułach wydania. S1 i S3 dały ident
 \end{table}
 
 \AcademicPlot{components}{Struktura kosztu. Kwoty dla niskich składowych odczytuje się z tabeli.}
-\clearpage
+\FloatBarrier
 \AcademicPlot{demand}{Jednodniowa prognoza i realizacja popytu P01 w pierwszych 60 dniach seeda 0. Popyt jest identyczny dla obu porównywanych wariantów.}
 \AcademicPlot{inventory}{Średnia z 30 seedów i ruchoma średnia z ostatnich maksymalnie siedmiu dni. Pokazano S0 i S4.}
 \FloatBarrier
-Wyniki potwierdzają różne profile pracy magazynu. Wariant S0 jednorazowo zamawia większą ilość po spadku pozycji zapasu poniżej progu. S4 częściej uzupełnia pozycje i utrzymuje niższy stan, a nadwyżkę po dostawie ogranicza prognozowanym popytem w oknie ważności. Dzienny przebieg i średnie pozwalają zauważyć ten kompromis. Pełne statystyki opisowe, przedziały ufności i agregaty per SKU są dodatkowymi tabelami CSV. Lokalne wyniki przebiegów zawierają wartości każdego seeda.
+S0 zamawia większe ilości po spadku pozycji zapasu poniżej progu. S4 składa zamówienia częściej i utrzymuje niższy stan. Statystyki opisowe, przedziały ufności i agregaty dla poszczególnych SKU zawierają dodatkowe tabele CSV, a wyniki przebiegów zawierają wartości każdego seeda.
 
-\clearpage
 \section{Wrażliwość operacyjna i test stresowy}
 \subsection{Zmiany popytu, dostawy i ważności A1--A5}
 W A1 i A2 natężenie popytu zmieniono o odpowiednio \(+20\%\) i \(-20\%\). A3 zwiększa zmienność wspólnego szoku do rozkładu gamma o kształcie 9 i skali \(1/9\). Zmiany popytowe obowiązują od pierwszego dnia pomiaru. Od rozgrzewki A4 wydłuża dostawę o dzień, a A5 skraca pozostałą ważność do maksimum z 1 i części całkowitej 0,8 pierwotnej ważności. Planista zna zmiany parametrów katalogowych. Historia bazowa pozostaje wspólna.
@@ -45,9 +44,9 @@ W A1 i A2 natężenie popytu zmieniono o odpowiednio \(+20\%\) i \(-20\%\). A3 z
 W A1--A5 oba warianty przekroczyły 95\% FR w każdym seedzie (minimum 97,71\% w S4/A3). S4 był droższy w każdym warunku, a wszystkie sparowane przedziały zmiany kosztu leżą powyżej zera. W A1 przedział zmiany FR obejmuje zero. Najwyższy wzrost kosztu przypada na A3, około 21\,558 PLN. W A2 i A5 S0 wycofał średnio odpowiednio 995 i 1\,897 sztuk przy zerowych wycofaniach S4.
 
 \AcademicPlot{scenarios}{Zmiany S4 minus S0 z 95\% CI. Dodatni koszt oznacza wyższy koszt S4, dodatni FR wyższą dostępność S4, a ujemny WR niższy udział wycofań. Wyniki osobnego testu skrajnego A6 przedstawiono w następnym podrozdziale.}
-\clearpage
+\FloatBarrier
 \subsection{A6 i aktywność mechanizmu wieku partii}
-W A6, od początku rozgrzewki, skrócono ważność po dostawie do \(\max(1,\lfloor0{,}4m_{\mathrm{los}}\rfloor)\) dni. Tę samą transformację zastosowano do katalogowego min./maks. i warunków początkowych zgodnie z mechanizmem generatora. Zachowano popyt, czasy dostaw i parametry BASE. A6 sprawdza działanie mechanizmu w ekstremalnych warunkach, bez roszczeń co do częstości takiej sytuacji w praktyce.
+W A6 od początku rozgrzewki skrócono ważność po dostawie do \(\max(1,\lfloor0{,}4m_{\mathrm{los}}\rfloor)\) dni. Tę samą transformację zastosowano do zakresu katalogowego i warunków początkowych. Zachowano popyt, czasy dostaw i pozostałe parametry BASE. A6 jest testem skrajnych warunków.
 \begin{table}[ht]\centering
 \caption{Średnia, odchylenie standardowe między seedami i 95\% CI średniej dla A6.}
 \small\begin{tabular}{llrrr}\StressResults\end{tabular}
@@ -57,13 +56,17 @@ W A6, od początku rozgrzewki, skrócono ważność po dostawie do \(\max(1,\lfl
 \small\begin{tabular}{lllrr}\StressPairs\end{tabular}
 \end{table}
 \FloatBarrier
-S4 w A6 znacznie obniżył koszt względem S0, o średnio 166\,082 PLN, i wycofania, o około 57 tys. sztuk. FR wzrósł z 97,743\% do 98,082\%. Względem S3 polityka C zmniejszyła koszt o około 7\,988 PLN i liczbę wycofań o 3\,451 sztuk kosztem spadku FR o 0,4422 p.p. Wartość mechanizmu ważności w tym warunku wynika z ograniczenia strat przy jednoczesnym pogorszeniu obsługi względem B z FEFO.
-\clearpage
-\subsection{Projekcja, limit i migawki ryzyka}
-\begin{table}[ht]\centering
-\caption{Decyzje dzienne S4 po SKU i seedzie oraz migawki ryzyka. Projekcja oznacza decyzje z dodatnim wycofaniem w projekcji przed popytem dnia dostawy. Trzy ostatnie kolumny są sumami migawek.}
-\small\begin{tabular}{lrrrrrrr}\TraceResults\end{tabular}
-\end{table}
-Limit jest zliczany wtedy, gdy zmniejszyłby rekomendowane zamówienie względem ilości bez limitu. Dodatnie wycofanie w projekcji nie przesądza samodzielnie o zmianie ilości, gdyż decyzja zależy też od pozostałego zapasu i limitu. W A6 limit zadziałał w 9\,876 z 131\,400 decyzji, a projekcja zawierała dodatnie wycofanie w 4\,071 decyzjach. P4 zgłosił 4\,628 dodatnich migawek w układzie seed--dzień--SKU. Partie, sztuki i PLN sumowane po datach mogą obejmować tę samą partię wielokrotnie. Wartości te opisują prognozowane ryzyko i nie wchodzą do rzeczywistych strat.
+\begin{samepage}
+S0 jest skrajnym punktem odniesienia w A6. Polityka A pomija skróconą ważność przy zamawianiu, co sprzyja wycofaniom i wysokim kosztom. Względem S0 wariant S4 obniżył średni koszt o 166\,082~PLN i wycofania o ok. 57 tys. szt., a FR wzrósł z 97,743\% do 98,082\%. Względem S3 koszt spadł o ok. 7\,988~PLN, wycofania o 3\,451 szt., a FR o 0,4422 p.p.
+\par\end{samepage}
 
-W BASE i A5 sprawdzono wszystkie 22 metryki dla 390 sparowanych wierszy S4 (każdy seed i zakres portfela albo SKU). Wyniki są identyczne w każdym polu. Odtworzenie decyzji wykazało brak wiązania limitu i brak dodatnich wycofań w projekcji w obu warunkach. Brak alertów oraz zgodne zamówienia pokazują, że w A5 skrócenie ważności nie zmieniło decyzji lub wycofań S4 mimo zmienionych terminów partii. W bazie różnica S3--S4 pozostaje niewielka, a sposób projekcji C nadal różni się od reguły B. Przy skrajnie krótkiej ważności w A6 limit, projekcja i alerty stają się obserwowalne.
+\begin{samepage}
+\subsection{Projekcja, limit i migawki ryzyka}
+\begin{center}\begin{minipage}{\linewidth}\centering
+\captionof{table}{Decyzje dzienne S4 po SKU i seedzie oraz migawki ryzyka. Projekcja oznacza decyzje z dodatnim wycofaniem w projekcji przed popytem dnia dostawy. Trzy ostatnie kolumny są sumami migawek.}
+\small\begin{tabular}{lrrrrrrr}\TraceResults\end{tabular}
+\end{minipage}\end{center}
+\par\end{samepage}
+W A6 limit obniżył rekomendowaną ilość w 9\,876 z 131\,400 decyzji, a 4\,071 projekcji wykazało wycofanie. Wpływ wycofania na zamówienie zależy też od pozostałego zapasu i limitu. P4 zgłosił 4\,628 dodatnich migawek w układzie seed--dzień--SKU. Sumy migawek mogą obejmować tę samą partię wielokrotnie i pozostają odrębne od rzeczywistych strat.
+
+W BASE i A5 wszystkie 22 metryki S4 były identyczne w 390 sparowanych wierszach (każdy seed dla portfela i SKU). W obu warunkach odtworzone projekcje nie wykazały wycofań, a limit nie ograniczał zamówień. Pomimo krótszej ważności w A5 zamówienia się nie zmieniły, a wycofania i alerty pozostały zerowe. Niewielka bazowa różnica między S3 a S4 nie świadczy o równoważności reguł B i C.

@@ -1,5 +1,31 @@
 # Agent C
 
+## Końcowa redakcja raportu i prezentacji
+
+**STATUS: COMPLETED** (2026-12-01, baza `b17e43f`). Pakiet do końcowej kontroli regresji obejmuje złożone PDF-y i zmiany w źródłach redakcyjnych.
+
+- Raport ma 40 zamiast 43 stron. Skrócono charakterystykę firmy, opisy P1–P4, powtarzającą się walidację, opis wyników i ekonomiki. Dopracowano podziały stron przy tabelach i ograniczeniach. §2.1 prowadzi do rys. 3–4, 5–8, 9–12 i 13–15. §8.2 wyjaśnia S0 jako skrajny punkt odniesienia przy polityce A pomijającej skróconą ważność. §9.2 nosi tytuł „Analiza wartościowa czasu pracy P1”.
+- Prezentacja ma osiem slajdów. Na slajdach 2–5 są mapa przepływów, zestawienie UML P1, porównanie decyzji zakupowych P2 i zestawienie FIFO/FEFO z wieczorną oceną ryzyka P4. Slajd 6 przedstawia wzór FR oraz wyniki bazowe i A6. Slajd 7 pokazuje dwa istniejące panele wyceny zamawiania i dwa progi zrównania kosztów. Ostatni slajd zaczyna się od decyzji o odłożeniu pełnego S4 w warunkach bazowych. `report/defense.md` odpowiada tej kolejności.
+- Lokalny plik Claude dotyczy wersji sprzed etapu 8. Najnowsze uwagi podane przez użytkownika zestawiono z końcowym GO D i aktualnymi materiałami B z `b17e43f`.
+
+### Pliki
+
+- `report/main.tex`, `report/presentation.tex`, `report/defense.md`.
+- `report/sections/academic_processes.tex`, `report/sections/academic_method.tex`, `report/sections/academic_results.tex`, `report/sections/academic_economics.tex`.
+- `specification/status/C.md`.
+
+### Kompilacja i kontrola
+
+- W katalogu `report/` polecenia `tectonic --only-cached -o build/editorial --keep-logs main.tex` i `tectonic --only-cached -o build/presentation --keep-logs presentation.tex` zakończyły się kodem 0. Zweryfikowany raport skopiowano do `report/build/main.pdf`. Prezentacja jest w `report/build/presentation/presentation.pdf`. PDF-y i lokalna strona tytułowa są ignorowane przez Git.
+- PyMuPDF wyrenderował i sprawdzono wizualnie 40 stron raportu oraz 8 slajdów 16:9. Potwierdzono 29 rysunków, 18 tabel, 11 stron poziomych, prawidłowe cele 8 odsyłaczy w §2.1, wszystkie dotychczasowe sekcje, bibliografię i kompletny indeks modeli. Najmniejsza odczytana etykieta Arial w raporcie ma 8,34 pt, wobec 8,29 pt w poprzednim PDF.
+- Porównano 64 wiersze z tabelami generowanymi z CSV oraz 12 pozycji z katalogiem SKU. Na slajdach sprawdzono obecność głównej rekomendacji, wartości i jednostki wyceny oraz położenie tekstu w obszarze strony. Logi TeX są wolne od przepełnień, brakujących znaków i nierozwiązanych odwołań. Tectonic wypisał komunikat Fontconfig i informację o pominięciu tagów osadzanych PDF.
+- `git diff --check` dał kod 0. `git diff --exit-code HEAD -- analysis src config results diagrams report/inputs tests run.py` potwierdził zgodność źródeł modelu, wyników i materiałów B z bazą. Kontrola tej rundy dotyczyła dokumentów i korzystała z gotowych wyników.
+- SHA-256 raportu `79c9d8553a1c6933ee50aa50b2b20f5493a94e17902ee9db70c5cc276b15d1c9`. SHA-256 prezentacji `d0b1ab2f9796f1a8ea33acdc2f8052ca09a6f2cea881cd25183a739a7bba0770`.
+
+### Przekazanie do D
+
+Można wykonać commit `docs: polish FreshStock report and defense slides`. Użytkownik dodaje wyłącznie osiem wskazanych plików i sprawdza indeks poleceniem `git diff --cached --name-only`. Po commicie agent D może wykonać końcową kontrolę regresji według części re-review w `prompts/08_fixes.md`, porównując oba lokalne PDF-y i nowy commit z `reviews/academic_final_review.md`. D czeka na stabilny commit. Poprawki A i B są już zintegrowane.
+
 ## Etap 8 — poprawki akademickie
 
 **STATUS: COMPLETED** (2026-11-30, punkt wyjścia `58c1791`). Pakiet jest gotowy do recenzji D. Dane i opublikowane wcześniej wyniki BASE/A1–A5 zachowano, 16 skrótów SHA-256 surowych plików jest zgodnych z rejestrem wykonania A6.

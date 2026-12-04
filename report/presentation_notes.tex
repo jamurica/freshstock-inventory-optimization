@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[polish]{babel}
+\usepackage[a4paper,margin=17mm,bottom=19mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\input{presentation_titles.tex}
+
+\definecolor{ink}{HTML}{13313D}
+\definecolor{teal}{HTML}{07685E}
+\definecolor{rulegray}{HTML}{CAD9DD}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\newcounter{slideentry}
+\newcommand{\field}[2]{\textbf{#1}\enspace #2\par}
+\newcommand{\slidenote}[8]{%
+  \par\addvspace{12pt}%
+  \stepcounter{slideentry}%
+  \noindent\begin{minipage}{\linewidth}%
+    \pdfbookmark[1]{\arabic{slideentry}. #1}{note-\arabic{slideentry}}%
+    {\color{teal}\large\bfseries \arabic{slideentry}. #1\par}
+    \vspace{1pt}{\color{rulegray}\hrule height .45pt}\vspace{2pt}
+    \field{Cel}{#2}
+    \field{Powiedz}{#3}
+    \field{Pokaż}{#4}
+    \field{Pojęcia i liczby}{#5}
+    \field{Wniosek}{#6}
+    \field{Przejście}{#7}
+    \field{Uwaga}{#8}
+  \end{minipage}\par
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\color{ink}
+{\huge\bfseries FreshStock\par}
+{\Large Ściągawka dla prezentującego\par}
+\medskip
+Przebieg obrony obejmuje slajdy 1–17. Slajdy 18–28 zawierają pełne modele do pytań. Numerację można wyszukiwać również w zakładkach PDF.
+
+\pdfbookmark[0]{Slajdy główne}{main-slides}
+\slidenote{\TitleProject}
+{Ustawić pytanie biznesowe i kryterium dostępności.}
+{„W hurtowni nabiału za duży zapas może stracić ważność, a za mały powoduje braki. Sprawdzam, jakie reguły zamówień i wydań opłaca się zastosować, jeśli firma chce realizować co najmniej 95 procent popytu.”}
+{Wskaż pytanie i liczbę 95\%. Powiedz, że w dalszej części porównasz kilka konkretnych sposobów działania.}
+{Fill Rate (FR) oznacza udział zgłoszonej ilości, którą wydano klientom. Koszt, wycofania i FR to odrębne wyniki.}
+{Ocenę decyzji opieramy na kosztach i stratach przy zadanym poziomie obsługi.}
+{„Zacznę od tego, jaką firmę opisuje model i jakie ma produkty.”}
+{„Optymalizacja” w tytule dotyczy wyboru spośród pięciu przyjętych reguł. Projekt nie stroi parametrów ani nie dowodzi optimum globalnego.}
+
+\slidenote{\TitleCompany}
+{Pokazać skalę firmy i oddzielić parametry wejściowe od danych z symulacji.}
+{„FreshStock to fikcyjna hurtownia. Kupuje od trzech dostawców, ma jeden magazyn chłodniczy i zaopatruje 25 sklepów. Produkty różnią się czasem dostawy i ważnością, więc jedna reguła może działać inaczej dla mleka niż dla jogurtu.”}
+{Przeczytaj wiersz mleka od lewej do prawej. Zestaw 4–6 dni ważności i dostawę w 1 dzień z 12–18 dniami i 2 dniami dla jogurtu naturalnego.}
+{B2B oznacza sprzedaż firmom. SKU to osobna pozycja asortymentowa. 180 szt./dzień dla mleka to parametr bazowego popytu, 2,80 PLN/szt. to koszt jednostkowy. Zakres ważności dotyczy dni po dostawie. Popyt losuje się z uwzględnieniem dnia tygodnia, sezonu i dziennego szoku. Ważność losuje się z katalogowego zakresu.}
+{Model wykorzystuje realistycznie opisany, hipotetyczny katalog i syntetyczne zdarzenia.}
+{„Przejdźmy od pojedynczego produktu do obiegu decyzji w hurtowni.”}
+{Liczby w tabeli to założenia wejściowe. 180 sztuk nie oznacza codziennej sprzedaży ani wyniku pomiaru.}
+
+\slidenote{\TitleMap}
+{Wyjaśnić odbiorcy znaczenie kodów P1–P4 przez jeden cykl pracy.}
+{„Planista potrzebuje danych o zapasie i popycie. Na tej podstawie zamawia. Magazyn przyjmuje i wydaje, a dane o partiach trafiają do kontroli strat. Aktualny stan i popyt wracają do monitorowania.”}
+{Idź zgodnie ze strzałkami P1 → P2 → P3 → P4. Wskaż zwrot popytu i stanów z P3 do P1 oraz informację o stratach do P2. Powiedz, gdzie pojawia się fizyczna dostawa i wydanie do sklepu.}
+{P1 monitorowanie, P2 zakupy, P3 operacje magazynu, P4 nadwyżki i straty. Potwierdzenie dostawy w P2 przekazuje magazynowi informację o zamówieniu. Towar dostarcza dostawca.}
+{Cztery procesy łączy obieg informacji. Decyzje zakupowe zależą od danych z magazynu i od popytu.}
+{„Teraz pokażę, jak w tym obiegu działa wariant początkowy.”}
+{Mapa pokazuje zależności między procesami. Przyjęcie dostawy i wydanie na zamówienie sklepu mają osobne wyzwalacze.}
+
+\slidenote{\TitleAsIs}
+{Podać liczbowy punkt odniesienia i cztery przyczyny problemów przed omówieniem zmian.}
+{„Stan obecny jest punktem odniesienia. W symulacji kosztował średnio około 29 tysięcy złotych rocznie, zrealizował prawie 99,82 procent popytu i wycofał średnio 51 sztuk. To wysoka obsługa i mała skala strat. Mimo tego z obiegu procesu widać miejsca narażone na opóźnienie i przeterminowanie.”}
+{Najpierw pokaż trzy wartości na górze. Potem na tabeli wskaż ręczne scalanie, stałą regułę, kolejność wydań i reakcję dopiero przy wykryciu nieważnej partii.}
+{AS-IS to stan obecny. S0 to jego wariant ilościowy. Średnie z raportu to 29\,189,25 PLN, FR 99,822\% i 51,0 szt. wycofań. Wartość wycofań 150,12 PLN to ok. 0,5\% rocznego kosztu.}
+{S0 ma zapas dostępności i niewielkie straty. Korzyści z usprawnień trzeba porównać z takim punktem odniesienia.}
+{„Pierwszy obszar zmian to przygotowanie danych, z których korzysta planista.”}
+{Potencjalne błędy są diagnozą fikcyjnego procesu. Symulacja wykorzystuje pełny popyt we wszystkich wariantach, także ilość niezrealizowaną.}
+
+\slidenote{\TitleMonitor}
+{Pokazać, gdzie automatyzacja zmienia odpowiedzialność w P1.}
+{„Po lewej planista pobiera raporty i scala je w arkuszu. Sprawdza dane, a przy niespójności wraca po korekcie. Po prawej system pobiera i scala dane, sprawdza je i po pozytywnej kontroli aktualizuje rejestr oraz udostępnia zestawienie zakupom. Wyjątek nadal wymaga działania człowieka.”}
+{W każdym UML znajdź pełne koło początku. Śledź zaokrąglone pola czynności w dół, potem romb i obie gałęzie. Porównaj tory: planowanie i właściciele danych, następnie system i planowanie. Na końcu wskaż U1, U2 i publikację do P2.}
+{UML to Unified Modeling Language. AS-IS i TO-BE oznaczają stan obecny i projektowany. U1–U8 numerują usprawnienia. U1 automatyzuje pobranie i scalenie, U2 wspiera rejestr partii i dostęp do informacji o alertach.}
+{Automatyzujemy powtarzalne kroki, zachowując kontrolę danych przed zakupami.}
+{„Zobaczmy, co planowanie robi z tym zestawieniem w stanie obecnym.”}
+{P1 daje dostęp do opublikowanych alertów. Aktualne ryzyko oblicza osobno P4. Czasy P1 wyceniamy później jako założenia.}
+
+\slidenote{\TitleOrderA}
+{Przeprowadzić odbiorcę przez kompletny BPMN zamówienia z polityką A.}
+{„Wieczorem planista bierze dane z P1. Odczytuje pozycję zapasu. Gdy spadnie poniżej progu, wysyła zamówienie stałej ilości. Jeżeli poziom wystarcza, cykl się kończy. Dopiero potwierdzenie dostawcy daje magazynowi termin dostawy.”}
+{Zacznij od zegara i odczytu P1. Wskaż romb z X i obie gałęzie. Dalej pokaż przerywany komunikat do dostawcy i odpowiedź, gałąź potwierdzenia z zapisem dla P3 oraz odmowę i zegar upływu terminu.}
+{BPMN to Business Process Model and Notation. Pula to uczestnik, tor to odpowiedzialność, okrąg to zdarzenie, romb z X to wybór jednej ścieżki. Ciągła strzałka prowadzi w procesie, przerywana przenosi komunikat między pulami. \(IP\) to pozycja zapasu, \(s\) próg, \(Q\) ilość, wszystkie w sztukach. \(L\) to dni dostawy.}
+{Stan obecny podejmuje decyzję przy prostym progu i zamawia stałą ilość.}
+{„W projekcie zmieniamy sposób wyliczenia ilości, a komunikacja z dostawcą nadal jest potrzebna.”}
+{Przy \(IP=s\) zamówienia nie wysyła się. Model procesu pokazuje też odmowę i brak odpowiedzi. W symulacji dostawy są pełne i terminowe.}
+
+\slidenote{\TitleOrderC}
+{Rozdzielić obliczenia systemu od odpowiedzialności planisty i dostawcy.}
+{„Nowy tor po lewej przygotowuje rekomendację. System przewiduje popyt, sprawdza użyteczny zapas i ogranicza ilość według ważności. Planista weryfikuje sugestię. Jeśli ilość jest dodatnia i zaakceptowana, zamówienie idzie do dostawcy.”}
+{Na pełnym BPMN przejdź z lewego toru do zadania planisty i rombu decyzji. Pokaż koniec bez zamówienia. Dla ścieżki wysłania prześledź wiadomości do dostawcy, potwierdzenie i rejestrację dostawy.}
+{\(SS\) to zapas bezpieczeństwa w sztukach. \(q\) to proponowana liczba sztuk. FEFO (First Expired, First Out) daje pierwszeństwo partii o najwcześniejszej dacie utraty ważności. U3 i U4 dotyczą prognozy i bufora, U5 projekcji i limitu.}
+{Projektowany proces zmienia rekomendację zakupową. Planista nadal zatwierdza decyzję, a dostawca potwierdza dostawę.}
+{„Powiększę teraz tylko fragment, w którym system liczy rekomendację.”}
+{Informacja P4 pomaga planowaniu ocenić ryzyko. Ilość liczy polityka C z własnej projekcji i limitu, bez dodatkowego odejmowania wartości alertu.}
+
+\slidenote{\TitleOrderDetail}
+{Objaśnić mechanizm polityki C na powiększeniu istniejącego BPMN.}
+{„Najpierw powstaje prognoza i bufor. Potem sprawdzam, z ilu ważnych sztuk skorzystam w dniu dostawy, po wcześniejszych wydaniach i wygaśnięciach. Dopiero na końcu nakładam limit wynikający z tego, ile da się sprzedać w okresie minimalnej ważności.”}
+{Czytaj cztery pola od „Wczytaj dane” do „Oblicz q z limitem ważności”. Na poprzednim slajdzie odbiorca widział wyjście z toru systemu do planisty.}
+{\(t\) to dzień decyzji, \(L\) to czas dostawy w dniach, \(t+L\) to dzień dostawy. Przykład ilustracyjny: przy prognozie 8 szt./dzień i minimalnej ważności 2 dni limit wynosi 16 szt. Rekomendacja 20 szt. po limicie wynosi 16 szt.}
+{C uwzględnia to, ile zapasu będzie jeszcze użyteczne, i ogranicza nadwyżkę.}
+{„Teraz przejdę do magazynu, bo kolejność wydań decyduje o tym, które partie zostają.”}
+{Powiększenie jest fragmentem pełnego BPMN z poprzedniego slajdu. 8, 2 i 16 są liczbami poglądowymi.}
+
+\slidenote{\TitleIssue}
+{Pokazać różnicę między kolejnością przyjęcia a końcem ważności.}
+{„Po obu stronach wydanie zaczyna się od zamówienia sklepu i kontroli ważnego zapasu. Zmienia się wybór partii. W pierwszej regule wychodzi najpierw to, co wcześniej przyjęto. W drugiej wychodzi to, co wcześniej straci ważność.”}
+{W obu UML wskaż start w sprzedaży, przejście do magazynu, romb dostępności, zadanie wydania i ścieżkę zapisu braków. Potem wskaż FIFO i FEFO w polu wydania. Osobne przyjęcie możesz pokazać na slajdzie 21.}
+{FIFO to First In, First Out. FEFO to First Expired, First Out. \(D\) to popyt, \(A\) ważny zapas, \(Y=\min(D,A)\) ilość wydana, a \(D-Y\) utracony popyt, wszystko w sztukach. U6 wprowadza FEFO.}
+{Przyjęcie buduje wiarygodny rejestr dat, a FEFO wykorzystuje je przy wydaniu.}
+{„Mimo tej kolejności niektóre partie mogą zostać. Za to odpowiada P4.”}
+{FEFO ustala kolejność tylko wśród ważnych partii. Żaden wariant nie wydaje towaru po terminie.}
+
+\slidenote{\TitleWaste}
+{Oddzielić faktyczną stratę od oszacowania ryzyka.}
+{„Rano magazyn zdejmuje partie po terminie. Koszt straty pojawia się po wycofaniu. W TO-BE dochodzi druga ścieżka. Wieczorem system szacuje zagrożenie dla bieżących partii i przekazuje dodatni wynik do planowania.”}
+{Po lewej prześledź poranną decyzję od kontroli dat do utylizacji i finansów. Po prawej wskaż dane P1, projekcję U7 i romb ryzyka, a potem zapis zera albo przekazanie alertu U8. Poranny UML TO-BE jest na slajdzie 26.}
+{Migawka to stan prognozowanego zagrożenia w danym dniu. Jedna partia może pojawić się w kilku migawkach. U7 oblicza ryzyko, U8 przekazuje informację.}
+{Rejestr wycofań opisuje faktyczne zdarzenia, alert daje wcześniejszy sygnał.}
+{„Te mechanizmy przełożyłem na trzy reguły zamawiania do porównania w modelu.”}
+{Sumy migawek mogą wielokrotnie ujmować tę samą partię. Do kosztu straty wchodzą faktyczne wycofania.}
+
+\slidenote{\TitlePolicy}
+{Wyjaśnić różnicę A, B i C przez jedno pytanie o ilość zamówienia.}
+{„Dodaję to, co jest na stanie, i to, co jest już w drodze. A sprawdza próg. B pyta, ile trzeba uzupełnić do prognozy i bufora. C idzie krok dalej i sprawdza, czy część zapasu będzie nadal ważna, gdy dotrze dostawa.”}
+{Wskaż wzór na \(IP\), a następnie czytaj wiersze A, B, C. Pokaż niżej pochodzenie prognozy i bufora.}
+{\(IP\), \(s\) i \(Q\) są w sztukach. W A \(Q\) to dwukrotna średnia dzienna, zaokrąglona w górę. B i C biorą średnią z 8 poprzednich wystąpień danego dnia tygodnia. \(SS=z s_e\sqrt L\), gdzie \(z=1{,}645\) to współczynnik zapasu, \(s_e\) to odchylenie 28 błędów w sztukach, a \(L\) czas dostawy w dniach.}
+{A ma stały próg, B dopasowuje ilość do prognozy, C dodatkowo uwzględnia ważność.}
+{„Żeby oddzielić wpływ zakupów od kolejności wydań, zestawiłem reguły w pięciu wariantach.”}
+{Zapas bezpieczeństwa reaguje na zmienność prognozy. Osiągnięty FR sprawdzamy osobno w wynikach.}
+
+\slidenote{\TitleMethod}
+{Wyjaśnić uczciwe porównanie i znaczenie miar.}
+{„S0 odtwarza stan obecny. Warianty pośrednie zmieniają osobno zakupy albo kolejność wydań. W każdym powtórzeniu porównywane warianty dostają te same losowania. Liczę, ile z popytu zrealizowano i jaki koszt poniesiono w mierzonym roku.”}
+{Pokaż parę S0/S2 jako zmianę samego wydawania i parę S3/S4 jako porównanie polityk przy FEFO. Wskaż historię, rozgrzewkę i pomiar, a potem licznik oraz mianownik FR.}
+{30 niezależnych powtórzeń, po 84 dniach historii i 28 rozgrzewki, z pomiarem przez 365 dni. Ilustracja: wydanie 98 ze 100 zgłoszonych sztuk daje FR 98\%. W kosztach bazowych: 0,01 PLN za sztukę stanu na dzień, 10 PLN za dodatnią pozycję zamówienia, pełna wartość wycofania i 35\% wartości braku.}
+{Wspólne realizacje losowe pozwalają liczyć różnice parami, bez zmiany popytu w obrębie porównania.}
+{„Najpierw porównajmy wszystkie pięć wariantów w bazowych warunkach.”}
+{95\% przedział ufności z różnic sparowanych opisuje niepewność średniej w modelu. Poziom ufności i próg 95\% FR oznaczają różne rzeczy. Weryfikacja obejmowała m.in. bilanse zapasu, klucze i ścieżki UML/BPMN.}
+
+\slidenote{\TitleBase}
+{Pokazać wartości bezwzględne i koszt kompromisu w bazie.}
+{„Na górnym wierszu jest nasz punkt odniesienia, S0. S4 ma zero wycofań i mniejszy zapas, ale wyższy koszt i niższy poziom obsługi. Największą różnicę kosztową powoduje częstsze zamawianie. S2 daje najniższą średnią kosztu, lecz przewaga względem S0 jest niewielka.”}
+{Czytaj ten sam wiersz w trzech panelach. Po lewej są tysiące PLN rocznie, pośrodku procent FR z przerywaną linią 95\%, po prawej wycofania w sztukach. Przejdź od S0 do S4, a następnie pokaż S2.}
+{S4 kosztuje 49\,458,83 PLN przy FR 99,035\% i 0 wycofań. Różnica S4–S0 to +20\,269,57 PLN, z 95\% przedziałem od +19\,999,49 do +20\,539,66 PLN, i −0,7875 punktu procentowego FR. S2 ma średnio o 13,38 PLN niższy koszt niż S0, z przedziałem obejmującym zero.}
+{W bazie cel FR spełnia każde powtórzenie. Pełny pakiet S4 wiąże się z wyraźną dopłatą.}
+{„Przy 51 sztukach strat w S0 ważność rzadko zmienia ocenę. Sprawdziłem więc skrajnie krótką ważność.”}
+{Punkty FR pokazują średnie na osi zawężonej do okolic celu. Różnicę w punktach procentowych obliczono przed zaokrągleniem.}
+
+\slidenote{\TitleAStress}
+{Wyjaśnić, kiedy mechanizm wieku partii staje się istotny.}
+{„Skróciłem ważność po dostawie do 40 procent, z zaokrągleniem w dół do pełnych dni i minimum jednego dnia. Popyt i czasy dostaw zostały bazowe. Stały próg w S0 pomija skróconą ważność, dlatego traktuję S0 jako skrajne odniesienie. Przy wspólnym FEFO S4 ma mniej wycofań i niższy koszt od S3. Spada też poziom realizacji popytu.”}
+{Wskaż trzy panele jak w bazie. Pokaż wysokie wycofania S0, po czym czytaj wiersze S3 i S4. Zakończ na różnicy u dołu slajdu.}
+{A6 to 3 warianty × 30 powtórzeń. S3 kosztuje 72\,358,9 PLN, a S4 64\,371,4 PLN. S4–S3 to −7\,987,55 PLN (95\% CI od −8\,389,76 do −7\,585,34), −3\,450,8 szt. wycofań i −0,4422 p.p. FR. Limit zmniejszył ilość w 9\,876 decyzjach S4, a P4 zapisał 4\,628 dodatnich migawek.}
+{Przy skrajnie krótkiej ważności C może ograniczać wycofania. Koszt ocenia się razem z obsługą.}
+{„Niezależnie od ważności wniosek kosztowy zależy też od jednostki rozliczenia zamówień.”}
+{A6 jest testem stresowym, a nie opisem typowego rynku. Migawki ryzyka nie są liczbą unikatowych partii.}
+
+\slidenote{\TitleCost}
+{Odczytać punkt, w którym średnia różnica kosztu zmienia znak.}
+{„W lewej wycenie płacę za każdą dodatnią pozycję zamówienia. W prawej grupuję pozycje jednego dostawcy z tego samego dnia w jeden dokument. Zmieniam tylko stawkę i sposób grupowania, a wszystkie dostawy i wydania w danych zostają te same.”}
+{Przeczytaj jednostkę osi poziomej w każdym panelu. Oś pionowa to roczny koszt S4 minus S0 w tysiącach PLN. Linia pokazuje średnią dla kolejnych stawek, a pasmo to sparowany 95\% przedział ufności. Wskaż przecięcie z zerem i dwa progi.}
+{Progi wynoszą około 0,6664 PLN za pozycję i 13,03 PLN za dokument. Przy 10 PLN za pozycję S4 jest o 20\,269,57 PLN droższy. Przy 10 PLN za dokument S4 jest o 336,09 PLN tańszy. Ujemna różnica oznacza niższy koszt S4.}
+{To samo fizyczne wykonanie daje różne koszty, gdy firma rozlicza pracę na poziomie pozycji albo dokumentu.}
+{„Odrębnie od zamówień wyceniłem potencjalny czas uwolniony przez automatyzację P1.”}
+{Panele mają różne skale pionowe. Punkty przecięcia dotyczą średniej, a pasma pokazują jej niepewność. Nie sumuj obu opłat.}
+
+\slidenote{\TitleTime}
+{Pokazać, jak przeliczyć założony czas pracy na warunkowy bilans.}
+{„Założyłem, że przygotowanie danych skraca się z 65 do 10 minut. Różnicę mnożę przez liczbę cykli. Potem wyceniam godziny i odejmuję koszt wdrożenia oraz utrzymania w pierwszym roku.”}
+{Wskaż 65 i 10 min, stawkę i koszty pod nimi. Przeczytaj wiersz 250 cykli w tabeli, a potem 365. Wyjaśnij, dlaczego w wariancie codziennym jest więcej uwolnionych godzin.}
+{Uwolnione godziny \(H\) to 55 min × liczba cykli / 60 min na godzinę. Przy 250 cyklach \(H=229{,}17\) h. Pozostaje \(H\cdot80-5\,000-1\,000\), czyli 12\,333,33 PLN w roku 1. Przy 365 cyklach bilans wynosi 20\,766,67 PLN.}
+{P1 można oceniać oddzielnie. Przed decyzją należy potwierdzić rzeczywiste czasy, koszty i wykorzystanie uwolnionej pracy.}
+{„Na końcu zestawiam, które zmiany mają sens jako kolejny krok dla firmy.”}
+{65 i 10 min są założeniami, nie pomiarami. Wycena czasu nie oznacza automatycznej oszczędności gotówki. Przy łącznej wycenie oba rachunki muszą dotyczyć rozłącznych kosztów.}
+
+\slidenote{\TitleDecision}
+{Odpowiedzieć na pytanie o wdrożenie i podać warunki pilotażu.}
+{„Przy bazowych stawkach nie wdrażałbym pełnego S4. Najpierw zmierzyłbym opłacalność automatyzacji danych i zadbał o wydania FEFO. Politykę C z alertami sprawdziłbym na produktach, gdzie krótka ważność rzeczywiście powoduje straty.”}
+{Zacznij od głównej rekomendacji. Wskaż P1, P3 i P2/P4, a następnie krótko granice modelu i trzy dalsze zastosowania.}
+{Pilotaż P1 mierzy czas cyklu i koszty. FEFO wymaga danych o partiach. Dla C punktem odniesienia jest B z FEFO, z kontrolą kosztu, wycofań i FR.}
+{Należy wdrażać warunkowo wybrane zmiany, zgodnie z mechanizmem i zmierzonym kosztem.}
+{„Dziękuję. W razie pytań mogę pokazać pełne modele konkretnych procesów.”}
+{Dane są syntetyczne, a dostawy pełne i terminowe. Dalsza kalibracja, próby opóźnień i pomiar pracy są możliwościami zastosowania, a nie wykonanymi badaniami.}
+
+\newpage
+\pdfbookmark[0]{Slajdy zapasowe}{backup-slides}
+\section*{Slajdy zapasowe}
+Sięgaj po panel, który odpowiada pytaniu. Wskaż zdarzenie inicjujące, decyzję i odpowiedzialność za wynik.
+
+\slidenote{\TitleBpmnMonitor}
+{Pokazać, jak w BPMN działa obieg i korekta danych P1.}
+{„Po operacjach dnia raporty przechodzą w zestawienie dla zakupów. Niespójność uruchamia korektę u źródła, po której wracamy do kontroli. W TO-BE większość kroków odbywa się w torze systemu, a wyjątek obsługuje planista.”}
+{W obu modelach pokaż zegar, obiekt raportów, romb walidacji i pętlę od korekty do walidacji. W TO-BE wskaż osobne zadanie rejestru partii i dostępu do alertów.}
+{U1 to pobranie i scalenie, U2 rejestr i dostęp do alertów. Arkusz z zagiętym rogiem przedstawia dane wejściowe lub wynik.}
+{Publikacja zestawienia następuje dopiero po uzyskaniu spójnych danych.}
+{„Jeżeli pytanie dotyczy decyzji po otrzymaniu zestawienia, pokażę P2.”}
+{Korektę danych u źródła obsługuje się w procesie biznesowym, poza ilościową symulacją.}
+
+\slidenote{\TitleUmlOrderA}
+{Pokazać w UML stały próg i reakcję na odpowiedź dostawcy.}
+{„Planowanie odczytuje dane, sprawdza pozycję zapasu i przyjmuje jedną z dwóch ścieżek. Po wysłaniu zamówienia rozpatruje odpowiedź dostawcy. Potwierdzenie zapisuje termin dla magazynu.”}
+{Przejdź w lewym torze od początku do rombu. Porównaj \(IP\ge s\) z \(IP<s\). Po prawej pokaż rozpatrzenie zamówienia, a niżej potwierdzenie albo wyjątek.}
+{\(IP\), \(s\) i \(Q\) oznaczają pozycję, próg i stałą ilość w sztukach. \(t+L\) oznacza termin dostawy.}
+{W A próg decyduje, czy złożyć zamówienie, a zapisana wielkość jest stała.}
+{„W kolejnym UML widać dodatkowy tor systemu i decyzję o rekomendacji.”}
+{Równość z progiem należy do ścieżki bez zamówienia.}
+
+\slidenote{\TitleUmlOrderC}
+{Odszukać w UML podział pracy przy dynamicznej rekomendacji.}
+{„System liczy prognozę, projekcję i limit. Zakupy sprawdzają propozycję, a dostawca rozpatruje zamówienie. Brak dodatniej, zaakceptowanej ilości kończy cykl przed wysłaniem.”}
+{Wskaż po kolei trzy tory. Śledź górne czynności systemu, przejście do planisty, romb z \(q>0\) i zgodą, potem gałęzie odpowiedzi dostawcy.}
+{\(q\) jest proponowaną ilością w sztukach. U3–U5 dotyczą prognozy, bezpieczeństwa zapasu oraz jego użyteczności i limitu.}
+{UML odróżnia rekomendację systemu, decyzję człowieka i reakcję dostawcy.}
+{„Po potwierdzeniu rola przechodzi do magazynu przy przyjęciu.”}
+{W modelu ilościowym dodatnie rekomendacje przyjęto automatycznie. Model procesu zachowuje krok weryfikacji.}
+
+\slidenote{\TitleUmlReceipt}
+{Porównać wspólną kontrolę dostawy i zmianę miejsca rejestracji danych.}
+{„W obu stanach przyjazd dostawy uruchamia kontrolę. Po zgodności ilości, jakości i terminu rejestruję partię. Projekt wprowadza centralny rejestr, z którego skorzystają kolejne procesy.”}
+{Porównaj początek w torze magazynu, romb zgodności i osobną ścieżkę jakości. Pokaż zapis partii do rejestru po prawej i aktualizację dla P1 i P4.}
+{Przyjęcie i wydanie mają oddzielne panele. Dane partii obejmują identyfikator i datę ważności.}
+{Spójny zapis ważności jest warunkiem poprawnego FEFO i oceny ryzyka.}
+{„W BPMN mogę wskazać zdarzenie przyjazdu awiza oraz przepływ z dostawcą.”}
+{Niezgodność lub opóźnienie kierują do obsługi odstępstwa. W wynikach ilościowych przyjęto pełne dostawy bez opóźnienia.}
+
+\slidenote{\TitleBpmnReceiptA}
+{Prześledzić drogę od awiza do przyjęcia partii w stanie obecnym.}
+{„Dostawca daje awizo. Magazyn sprawdza zgodność dostawy. Jeśli jest zgodna, rejestruje partię i odświeża zapas. Jeżeli wystąpi problem, sprawa trafia do obsługi odstępstwa.”}
+{Zacznij od puli dostawcy i komunikatu do zdarzenia startowego. Dalej wskaż zadanie kontroli, romb i gałęzie do rejestracji oraz toru jakości.}
+{Komunikat przekracza granicę pul. Data jest przypisana do konkretnej partii. Bramka wybiera ścieżkę na podstawie zgodności oraz terminu.}
+{Tylko zgodna dostawa przechodzi na ścieżkę zwykłego przyjęcia.}
+{„W TO-BE zachowujemy tę kontrolę, zmienia się zapis danych.”}
+{Przepływ wiadomości o dostawie i fizyczne przyjęcie to różne elementy procesu.}
+
+\slidenote{\TitleBpmnReceiptC}
+{Zlokalizować centralny zapis partii w nowym procesie.}
+{„Dostawa nadal wymaga kontroli. Po pozytywnej weryfikacji magazyn zapisuje partię i datę w jednym rejestrze. Stan jest potem dostępny dla monitorowania i oceny ryzyka.”}
+{Pokaż to samo zdarzenie startowe i bramkę co w AS-IS. Wskaż wyróżnione zadanie centralnej rejestracji i obiekt danych przed aktualizacją stanu.}
+{U2 wspiera zweryfikowany rejestr partii. P1 używa informacji do monitorowania, P4 do oceny ważności.}
+{Jakość dat w momencie przyjęcia wpływa na późniejsze wydanie i alerty.}
+{„Niezależny start wydania pokazuje następną część P3.”}
+{Wspólny rejestr jest usprawnieniem modelu procesu. Symulacja nie przypisuje mu niezmierzonego wpływu na liczbę błędów.}
+
+\slidenote{\TitleBpmnIssueA}
+{Pokazać, gdzie w BPMN zapisywany jest utracony popyt.}
+{„Sklep wysyła zamówienie, a sprzedaż zapisuje popyt. Magazyn sprawdza zapas ważny i wydaje go według FIFO. Gdy sprzedaż jest częściowa lub zerowa, niezrealizowaną ilość zapisuje osobna ścieżka.”}
+{Wskaż pulę sklepu i wiadomość, potem rejestrację popytu, bramkę zapasu, wybór ilości i końcową decyzję wydanie pełne albo brak.}
+{\(D\) to popyt, \(A\) ważny zapas, \(Y\) wydana ilość, w sztukach. Ilustracja: \(D=5\) i \(A=3\) daje \(Y=3\) oraz brak 2 szt.}
+{Dane o popycie zawierają także ilości, których magazyn nie wydał.}
+{„Po zmianie ta ścieżka pozostaje, ale magazyn wybiera partie inaczej.”}
+{W modelu nieuzupełniony brak oznacza utracony popyt tego dnia.}
+
+\slidenote{\TitleBpmnIssueC}
+{Wskazać pojedynczą zmianę reguły na porównywalnym BPMN.}
+{„Zamówienie sklepu zaczyna ten sam proces. Dopiero w zadaniu wydania widać zmianę: wśród ważnych partii pierwszeństwo ma wcześniejsza utrata ważności.”}
+{Prześledź rejestrację popytu i kontrolę zapasu. W wyróżnionym zadaniu pokaż FEFO, a w końcowej bramce tę samą obsługę pełnego i częściowego wydania.}
+{Reguła FEFO jest usprawnieniem U6. \(D-Y\) to niezrealizowana liczba sztuk. Przy remisie terminów stosuje się kolejność przyjęcia i identyfikator partii.}
+{Zmiana kolejności wydawania pozostawia tę samą definicję popytu i braków.}
+{„Partie przeterminowane znikają ze stanu jeszcze przed wydaniem, co pokazuje P4.”}
+{Później przyjęta partia może kończyć ważność wcześniej. Właśnie wtedy FIFO i FEFO mogą wybrać różne partie.}
+
+\slidenote{\TitleUmlWithdraw}
+{Potwierdzić, że TO-BE nadal ma pełną poranną ścieżkę wycofania.}
+{„Zmiana polega na dodaniu oceny wieczorem. Rano nadal sprawdza się daty, wycofuje partie po terminie i przekazuje rzeczywistą stratę do ewidencji.”}
+{Zacznij od kontroli jakości. Przy rombie pokaż koniec bez wycofania oraz przejście do magazynu, aktualizacji stanu i finansów.}
+{Koszt wycofania to liczba wycofanych sztuk razy koszt jednostkowy. Partie z dniem utraty ważności równym bieżącemu są już poza ważnym zapasem.}
+{Alert nie zastępuje obowiązkowej kontroli i wycofania.}
+{„Jeśli pytanie dotyczy obu ścieżek w jednej puli, pokażę BPMN.”}
+{Stratę księguje się po wycofaniu, niezależnie od wcześniejszych alertów.}
+
+\slidenote{\TitleBpmnWasteA}
+{Zlokalizować rzeczywistą stratę w BPMN stanu obecnego.}
+{„Zegar uruchamia poranną kontrolę. Przy braku nieważnych partii proces się kończy. W przeciwnym razie partia przechodzi do aktualizacji stanu i utylizacji, a finanse ewidencjonują stratę.”}
+{Wskaż poranne zdarzenie, romb wyboru i przebieg przez tory kontroli jakości, magazynu i finansów. Na końcu pokaż obiekt danych zapisu straty.}
+{Ścieżka jest wewnątrz puli FreshStock. Rejestrowana kwota odpowiada wartości faktycznie wycofanej ilości.}
+{AS-IS rejestruje zrealizowane wycofanie w codziennej pracy.}
+{„W TO-BE do tej samej puli dochodzi wieczorny start oceny ryzyka.”}
+{Wcześniejsza ewidencja alertów nie jest elementem tej ścieżki AS-IS.}
+
+\slidenote{\TitleBpmnWasteC}
+{Odczytać oba niezależne zdarzenia początkowe w pełnym BPMN P4.}
+{„Prawa ścieżka to poranna kontrola i wycofania. Lewa to wieczorne obliczenie po aktualizacji P1. Przy ryzyku udostępniamy alert, a przy jego braku zapisujemy zero.”}
+{Wskaż oba zegary i prześledź każdą ścieżkę osobno do końca. Porównaj obiekt danych migawki z obiektem zapisu straty.}
+{Ryzyko \(>0\) uruchamia przekazanie informacji do P2. \(=0\) oznacza zapis bez alertu. To dwa wyniki wieczornej oceny, niezależnej od porannej ewidencji.}
+{Projekt uzupełnia obowiązkowe wycofania informacją wyprzedzającą o ryzyku.}
+{„Wrócę do rekomendacji lub do wyniku A6, zależnie od pytania.”}
+{Powtarzający się alert może wskazywać tę samą partię. Nie zastępuje zapisu wycofania ani samodzielnie nie zmienia \(q\).}
+
+\newpage
+\pdfbookmark[0]{Skróty, polityki i warianty}{glossary}
+\section*{Skróty, polityki i warianty}
+{\small\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Oznaczenie} & \textbf{Znaczenie}\\
+\midrule
+AS-IS / TO-BE & Stan obecny / stan projektowany.\\
+B2B / SKU & Sprzedaż między firmami / pozycja asortymentowa.\\
+UML / BPMN & Diagram czynności i odpowiedzialności / notacja zdarzeń, zadań i komunikacji biznesowej.\\
+P1–P4 & Monitorowanie, zakupy, przyjęcia i wydania, nadwyżki i straty.\\
+U1–U8 & Kolejno: integracja danych, rejestr partii, prognoza, bufor, projekcja i limit, FEFO, ocena ryzyka, alert.\\
+FIFO / FEFO & Wydanie według kolejności przyjęcia / według najwcześniejszej utraty ważności.\\
+FR / p.p. & Fill Rate, wydane sztuki jako procent zgłoszonego popytu / punkt procentowy.\\
+\(IP\) / \(SS\) & Pozycja zapasu / zapas bezpieczeństwa, w sztukach.\\
+\(s, Q, q\) & Próg A, stała wielkość zamówienia A, rekomendowana wielkość zamówienia, w sztukach.\\
+\(D, A, Y\) w P3 & Popyt, dostępny ważny zapas i ilość wydana, w sztukach.\\
+\(t, L\) & Dzień decyzji i czas dostawy w dniach.\\
+CI 95\% & Przedział ufności 95\%. Przy porównaniach dotyczy średniej różnic w obrębie powtórzeń.\\
+BASE / A6 & Warunki bazowe / osobny stres ekstremalnie krótkiej ważności.\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Polityka lub wariant} & \textbf{Reguła}\\
+\midrule
+A & Stały próg i stała ilość zamówienia.\\
+B & Prognoza i dynamiczny zapas bezpieczeństwa.\\
+C & Projekcja użytecznego zapasu z limitem ilości wynikającym z ważności.\\
+S0 & A + FIFO, odniesienie ilościowe dla AS-IS.\\
+S1 & B + FIFO.\\
+S2 & A + FEFO.\\
+S3 & B + FEFO.\\
+S4 & C + FEFO + alerty P4, pełny wariant projektowany w symulacji.\\
+\bottomrule
+\end{tabularx}}
+
+\end{document}

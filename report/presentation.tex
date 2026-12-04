@@ -4,216 +4,355 @@
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
 \else
   \usepackage{fontspec}
 \fi
 \usepackage[polish]{babel}
-\usepackage{tikz}
+\usepackage{booktabs,tabularx,tikz}
+\input{presentation_titles.tex}
 
-\definecolor{ink}{HTML}{102733}
-\definecolor{muted}{HTML}{465F68}
-\definecolor{teal}{HTML}{006A61}
-\definecolor{lightteal}{HTML}{E5F4F0}
-\definecolor{rust}{HTML}{8A3E1E}
-\definecolor{rulegray}{HTML}{C5D5D8}
+\definecolor{ink}{HTML}{13313D}
+\definecolor{muted}{HTML}{3E5A65}
+\definecolor{teal}{HTML}{07685E}
+\definecolor{wash}{HTML}{E8F4F1}
+\definecolor{rulegray}{HTML}{CAD9DD}
 \setbeamercolor{normal text}{fg=ink,bg=white}
 \setbeamercolor{frametitle}{fg=ink}
 \setbeamercolor{structure}{fg=teal}
 \setbeamercolor{footline}{fg=muted}
+\setbeamercolor{takeaway}{fg=ink,bg=wash}
 \setbeamerfont{frametitle}{size=\Large,series=\bfseries}
-\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{frametitle}{%
-  \vspace{4mm}\insertframetitle\par
-  \vspace{1.5mm}{\color{rulegray}\hrule height .5pt}\vspace{1.5mm}}
+  \vspace{3mm}\insertframetitle\par
+  \vspace{1.3mm}{\color{rulegray}\hrule height .45pt}\vspace{1mm}}
 \setbeamertemplate{footline}{%
-  \hbox to \paperwidth{\hskip8mm\scriptsize FreshStock\hfill
-  \insertframenumber/\inserttotalframenumber\hskip8mm}\vspace{2.8mm}}
-\newcommand{\tagline}[1]{{\small\color{muted}#1}}
+  \hbox to \paperwidth{\hskip7mm\scriptsize
+    \ifnum\value{framenumber}>17 Slajdy zapasowe\else FreshStock\fi
+    \hfill\insertframenumber\hskip7mm}\vspace{2.1mm}}
+
 \newcommand{\highlight}[1]{\textcolor{teal}{\textbf{#1}}}
-\newcommand{\callout}[1]{%
-  \par\smallskip\setbeamercolor{summary}{fg=ink,bg=lightteal}%
-  \begin{beamercolorbox}[sep=2mm,wd=\linewidth]{summary}#1\end{beamercolorbox}}
-\newcommand{\diagram}[2]{%
-  \includegraphics[height=#2,width=\linewidth,keepaspectratio]{../diagrams/exports/#1.pdf}}
+\newcommand{\aside}[1]{{\small\color{muted}#1}}
+\newcommand{\takeaway}[1]{%
+  \par\smallskip\begin{beamercolorbox}[sep=1.6mm,wd=\linewidth]{takeaway}#1\end{beamercolorbox}}
+\newcommand{\model}[2]{%
+  \includegraphics[width=\linewidth,height=#2,keepaspectratio]{../diagrams/exports/#1.pdf}}
+\newcommand{\evidence}[2]{%
+  \includegraphics[width=\linewidth,height=#2,keepaspectratio]{presentation_assets/#1.pdf}}
+\newcommand{\modelpair}[5]{%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.487\textwidth}
+      \centering\textbf{#1}\par\smallskip\model{#2}{#5}
+    \end{column}
+    \begin{column}{.487\textwidth}
+      \centering\highlight{#3}\par\smallskip\model{#4}{#5}
+    \end{column}
+  \end{columns}}
+\newcommand{\backupmodel}[4]{%
+  \begin{frame}{#1}
+    \centering\aside{#2}\par\smallskip
+    \model{#3}{58mm}\par
+    \aside{#4}
+  \end{frame}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \tikzset{
-  activity/.style={draw=teal!55,fill=lightteal,rounded corners=1mm,
-    align=center,font=\small,minimum height=8mm,inner xsep=2mm,inner ysep=1mm},
-  asis/.style={activity,draw=rulegray,fill=black!4},
+  process/.style={draw=teal!55,fill=wash,rounded corners=.9mm,align=center,
+    text width=32mm,minimum height=13mm,font=\small,inner sep=1mm},
   flow/.style={->,draw=teal,thick},
-  edge label/.style={font=\scriptsize,text=muted,fill=white,inner sep=1mm}
+  connection/.style={font=\small,text=muted,fill=white,inner sep=1mm}
 }
 
 \begin{document}
 
-\begin{frame}[plain]
-\vspace{4mm}
-{\large\bfseries\color{teal} FreshStock\par}
-\vspace{5mm}
+\begin{frame}{\TitleProject}
+\leavevmode
 {\LARGE\bfseries Modelowanie i optymalizacja procesów\\[1mm]
 uzupełniania zapasów produktów\\[1mm]
 o ograniczonym terminie przydatności\par}
 \vspace{5mm}
-{\large Porównanie wariantów usprawnienia na podstawie symulacji\par}
+\aside{Projekt z Modelowania procesów biznesowych · studia magisterskie}\par
 \vspace{5mm}
-\callout{Porównujemy koszt pięciu heurystyk przy celu Fill Rate \(\ge 95\%\).}
+\takeaway{\textbf{Które reguły zamawiania i wydawania równoważą koszty, straty i dostępność?}\par
+  Cel obsługi to co najmniej 95\% Fill Rate (FR), czyli udział popytu zrealizowanego w sztukach.}
 \end{frame}
 
-\begin{frame}{Od danych o zapasie do wydań i wycofań}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.28\textwidth}
-\vspace{3mm}
-\textbf{Fikcyjna hurtownia nabiału B2B}\par\medskip
-{\Large\highlight{1}}\ magazyn chłodniczy\par\smallskip
-{\Large\highlight{3}}\ dostawców\par\smallskip
-{\Large\highlight{25}}\ sklepów\par\smallskip
-{\Large\highlight{12}}\ pozycji asortymentu
-\end{column}
-\begin{column}{.69\textwidth}
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \node[activity,text width=29mm] (p1) at (0,1.7)
-    {\textbf{P1}\\Monitorowanie\\zapasu i popytu};
-  \node[activity,text width=29mm] (p2) at (5.4,1.7)
-    {\textbf{P2}\\Planowanie\\i zakupy};
-  \node[activity,text width=29mm] (p3) at (5.4,-1.7)
-    {\textbf{P3}\\Przyjęcia i wydania};
-  \node[activity,text width=29mm] (p4) at (0,-1.7)
-    {\textbf{P4}\\Nadwyżki i straty};
-  \draw[flow] (p1) -- node[edge label,above]{dane} (p2);
-  \draw[flow] (p2.south) -- node[edge label,right,align=left]{potwierdzone\\dostawy} (p3.north);
-  \draw[flow] (p3) -- node[edge label,below]{partie} (p4);
-  \draw[flow] (p3.north west) -- node[edge label,above right]{popyt i stany} (p1.south east);
-  \draw[flow,dashed,rounded corners=1mm] (p4.west) -- (-2.05,-1.7) -- (-2.05,3.0)
-    -- node[edge label,above]{alert TO-BE} (5.4,3.0) -- (p2.north);
-\end{tikzpicture}
-\end{column}
-\end{columns}
+\begin{frame}{\TitleCompany}
+\leavevmode
+{\large\bfseries Hurtownia nabiału · sprzedaż między firmami (B2B)}\par\medskip
+{\Large\highlight{3}} dostawców\hfill
+{\Large\highlight{1}} magazyn chłodniczy\hfill
+{\Large\highlight{25}} sklepów\hfill
+{\Large\highlight{12}} pozycji (SKU)\par
+\vspace{4mm}
+\aside{Trzy przykłady z katalogu. SKU to pozycja asortymentowa.}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+SKU & Produkt & \shortstack{Bazowy popyt\\{[szt./dzień]}} &
+  \shortstack{Czas dostawy\\{[dni]}} & \shortstack{Ważność po\\dostawie [dni]} &
+  \shortstack{Koszt jednostkowy\\{[PLN/szt.]}}\\
+\midrule
+P01 & Mleko świeże & 180 & 1 & 4--6 & 2,80\\
+P02 & Jogurt naturalny & 140 & 2 & 12--18 & 1,70\\
+P07 & Twaróg półtłusty & 80 & 1 & 5--8 & 4,20\\
+\bottomrule
+\end{tabular*}}
+\par\smallskip
+\aside{Katalog i stawki są założeniami. Dzienny popyt i ważność partii wygenerowano syntetycznie.}
 \end{frame}
 
-\begin{frame}{P1 · Przygotowanie danych do decyzji}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-\centering\diagram{p1_as_is}{53mm}
-\end{column}
-\begin{column}{.48\textwidth}
-\centering\diagram{p1_to_be}{53mm}
-\end{column}
-\end{columns}
-\callout{\textbf{65 \(\to\) 10 minut na cykl} przy założonej automatyzacji i wspólnym rejestrze partii.}
+\begin{frame}{\TitleMap}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[process] (p1) at (0,1.35) {\textbf{P1}\\Monitorowanie\\zapasu i popytu};
+  \node[process] (p2) at (7.5,1.35) {\textbf{P2}\\Planowanie\\i zakupy};
+  \node[process] (p3) at (7.5,-1.35) {\textbf{P3}\\Przyjęcia i wydania};
+  \node[process] (p4) at (0,-1.35) {\textbf{P4}\\Nadwyżki i straty};
+  \draw[flow] (p1) -- node[connection,above]{dane o zapasie i popycie} (p2);
+  \draw[flow] (p2.south) -- node[connection,right,align=left]{potwierdzone\\terminy dostaw} (p3.north);
+  \draw[flow] (p3) -- node[connection,below]{stan partii} (p4);
+  \draw[flow] (p3.north west) -- node[connection,above right]{popyt i stany} (p1.south east);
+  \draw[flow,rounded corners=1mm] (p4.west) -- (-2.15,-1.35) -- (-2.15,2.52)
+    -- node[connection,above]{informacja o stratach} (7.5,2.52) -- (p2.north);
+\end{tikzpicture}
+\par\smallskip
+\aside{P1–P4 oznaczają procesy. Dostawy trafiają do magazynu, a wydania do sklepów.}
 \end{frame}
 
-\begin{frame}{P2 · Od stałego progu do rekomendacji zamówienia}
+\begin{frame}{\TitleAsIs}
+\aside{AS-IS to stan obecny. S0 oznacza jego wariant w symulacji.}\par\medskip
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-\centering
-{\large\textbf{AS-IS} · polityka A}\par\medskip
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \node[asis,text width=44mm] (read) at (0,3.8) {Odczytaj pozycję zapasu \(IP\)};
-  \draw[teal!55,fill=white] (0,3.0) -- (1.25,2.4) -- (0,1.8) -- (-1.25,2.4) -- cycle;
-  \node[font=\small] at (0,2.4) {\(IP<s\)?};
-  \node[asis,text width=22mm] (send) at (-1.6,.65) {Zamów\\stałe \(Q\)};
-  \node[asis,text width=22mm] (stop) at (1.6,.65) {Zakończ cykl};
-  \draw[flow] (read) -- (0,3.0);
-  \draw[flow] (-1.25,2.4) -| node[edge label,near end,left]{tak} (send.north);
-  \draw[flow] (1.25,2.4) -| node[edge label,near end,right]{nie} (stop.north);
-\end{tikzpicture}
-\end{column}
-\begin{column}{.48\textwidth}
-\centering
-{\large\textbf{TO-BE} · polityka C}\par\medskip
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \node[activity,text width=53mm] (forecast) at (0,3.8) {Prognoza i zapas bezpieczeństwa\\U3–U4};
-  \node[activity,text width=53mm] (projection) at (0,2.5) {Projekcja FEFO do dnia dostawy};
-  \node[activity,text width=53mm] (cap) at (0,1.35) {Ilość \(q\) z limitem ważności · U5};
-  \node[activity,text width=53mm] (verify) at (0,.2) {Weryfikacja przez planistę};
-  \draw[flow] (forecast) -- (projection);
-  \draw[flow] (projection) -- (cap);
-  \draw[flow] (cap) -- (verify);
-\end{tikzpicture}
-\end{column}
+  \begin{column}{.32\textwidth}
+    {\LARGE\highlight{29\,189,25 PLN}}\par\small roczny koszt
+  \end{column}
+  \begin{column}{.32\textwidth}
+    {\LARGE\highlight{99,822\%}}\par\small Fill Rate
+  \end{column}
+  \begin{column}{.32\textwidth}
+    {\LARGE\highlight{51 szt.}}\par\small roczne wycofania
+  \end{column}
 \end{columns}
 \smallskip
-\tagline{Wybrane kroki decyzji P2. Zamówienie w TO-BE jest wysyłane, gdy \(q>0\) i planista je zatwierdzi.}
+\aside{Średnie z symulacji dla całego asortymentu. Wycofania kosztowały ok. 150 PLN/rok.}
+\vspace{3mm}
+
+{\small\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}lY Y@{}}
+\toprule
+ & \textbf{Przyczyna} & \textbf{Potencjalny skutek}\\
+\midrule
+P1 & Ręczne scalanie raportów & Opóźniona lub niespójna informacja\\
+P2 & Stały próg i wielkość zamówienia & Słaba reakcja na popyt i ważność\\
+P3 & Wydanie według kolejności przyjęcia & Krócej ważna partia może czekać\\
+P4 & Reakcja po utracie ważności & Brak wcześniejszej informacji o ryzyku\\
+\bottomrule
+\end{tabularx}}
 \end{frame}
 
-\begin{frame}{P3 i P4 · Kolejność wydań i ocena ryzyka}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.46\textwidth}
+\begin{frame}{\TitleMonitor}
+\aside{TO-BE to stan projektowany. UML (Unified Modeling Language) pokazuje role i czynności.}\par
+\modelpair{AS-IS · planista}{p1_as_is}{TO-BE · system i planista}{p1_to_be}{54mm}
+\aside{Romb wskazuje decyzję. U1–U8 to usprawnienia. Tu U1 scala dane, a U2 wspiera rejestr partii.}
+\end{frame}
+
+\begin{frame}{\TitleOrderA}
 \centering
-{\large\textbf{P3} · wydanie}\par\medskip
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \node[activity,text width=51mm] (stock) at (0,3.5) {Sprawdź ważny zapas\\po zgłoszeniu popytu};
-  \node[asis,text width=23mm] (fifo) at (-1.62,1.72)
-    {\textbf{AS-IS}\\FIFO\\wg przyjęcia};
-  \node[activity,text width=23mm] (fefo) at (1.62,1.72)
-    {\textbf{TO-BE}\\FEFO\\wg ważności};
-  \node[activity,text width=51mm] (update) at (0,-.06) {Zaktualizuj stan i zapisz brak};
-  \draw[flow] (stock.south) -- ++(0,-.35) -| (fifo.north);
-  \draw[flow] (stock.south) -- ++(0,-.35) -| (fefo.north);
-  \draw[flow] (fifo.south) -- ++(0,-.25) -| (update.north);
-  \draw[flow] (fefo.south) -- ++(0,-.25) -| (update.north);
-\end{tikzpicture}
-\end{column}
-\begin{column}{.51\textwidth}
-\centering
-\diagram{p4_to_be_risk}{51mm}
-\end{column}
+\aside{\textbf{AS-IS · pełny BPMN} (Business Process Model and Notation)}\par
+\model{p2_as_is_bpmn}{54.5mm}\par
+\aside{Koła to zdarzenia, romby to decyzje, przerywane strzałki to komunikaty między pulami.\par
+  \(IP\) to pozycja zapasu, \(s\) próg, \(Q\) stała ilość [szt.]. \(L\) to czas dostawy [dni].}
+\end{frame}
+
+\begin{frame}{\TitleOrderC}
+\begin{columns}[c,onlytextwidth]
+  \begin{column}{.705\textwidth}
+    \centering\model{p2_to_be_bpmn}{67mm}
+  \end{column}
+  \begin{column}{.27\textwidth}
+    \highlight{TO-BE · pełny BPMN}\par\medskip
+    \textbf{System}\par\aside{Prognoza, zapas bezpieczeństwa (SS) i projekcja wydań według ważności (FEFO).}\par\smallskip
+    \textbf{Planista}\par\aside{Sprawdza ilość \(q\) [szt.].}\par\smallskip
+    \textbf{Dostawca}\par\aside{Potwierdza zamówienie. Planista zapisuje termin.}
+  \end{column}
 \end{columns}
-\callout{FEFO daje pierwszeństwo partii z najkrótszą ważnością. Alert P4 informuje planistę o ryzyku.}
 \end{frame}
 
-\begin{frame}{Wyniki bazowe i test krótkiej ważności}
-\tagline{5 wariantów w bazie · 30 wspólnych seedów · 365 dni pomiaru}\par
-\vspace{4mm}
+\begin{frame}{\TitleOrderDetail}
+\begin{columns}[c,onlytextwidth]
+  \begin{column}{.36\textwidth}
+    \centering
+    \includegraphics[height=57mm,trim=42bp 180bp 516bp 100bp,clip]{../diagrams/exports/p2_to_be_bpmn.pdf}
+    \par\aside{TO-BE · fragment toru systemu}
+  \end{column}
+  \begin{column}{.60\textwidth}
+    \highlight{Prognoza i bufor · U3–U4}\par
+    \aside{Oczekiwany popyt i zapas bezpieczeństwa na wahania.}\par\medskip
+    \highlight{Użyteczny zapas · U5}\par
+    \aside{Policz partie dostępne w dniu dostawy \(t+L\). \(t\) to dzień zamówienia, \(L\) to czas dostawy w dniach.}\par\medskip
+    \highlight{Limit ilości · U5}\par
+    \aside{Powiąż \(q\) z popytem w oknie minimalnej ważności. FEFO wydaje najpierw partie o najbliższym końcu ważności.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\TitleIssue}
+\modelpair{AS-IS · FIFO według przyjęcia}{p3_as_is_issue}
+  {TO-BE · FEFO według ważności}{p3_to_be_issue}{53mm}
+\aside{\(D\) to popyt, \(A\) ważny zapas, \(Y\) wydanie [szt.]. Przyjęcie ma osobny start. W TO-BE przyjętą partię zapisuje się we wspólnym rejestrze.}
+\end{frame}
+
+\begin{frame}{\TitleWaste}
+\modelpair{AS-IS · poranne wycofanie}{p4_as_is}
+  {TO-BE · dodatkowa ocena wieczorem}{p4_to_be_risk}{53mm}
+\takeaway{Poranne wycofanie pozostaje. Wieczorna ocena (U7) i alert (U8) pokazują ryzyko.}
+\end{frame}
+
+\begin{frame}{\TitlePolicy}
+\(\displaystyle IP=\text{zapas na stanie}+\text{zamówienia w drodze}\quad [\text{szt.}]\)\par
+\vspace{3mm}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Polityka} & \textbf{Decyzja o ilości}\\
+\midrule
+A · stała & Zamów stałe \(Q\), jeśli pozycja zapasu \(IP\) spadnie poniżej progu \(s\).\\
+B · dynamiczna & Uzupełnij pozycję zapasu do sumy prognozy na czas dostawy i zapasu bezpieczeństwa.\\
+C · z ważnością & Prognozuj użyteczny zapas w dniu dostawy, a ilość ogranicz popytem w oknie ważności.\\
+\bottomrule
+\end{tabularx}}
+\par\vspace{3mm}
+\textbf{Prognoza B/C} · 8 ostatnich obserwacji tego samego dnia tygodnia\par
+\textbf{Zapas bezpieczeństwa (SS)} · zmienność 28 ostatnich błędów prognozy
+\end{frame}
+
+\begin{frame}{\TitleMethod}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-{\large\textbf{Baza · S4 względem S0}}\par\smallskip
-{\LARGE\textcolor{rust}{\textbf{+20,27 tys. PLN}}}\par
-\small roczny koszt\par\medskip
-{\large\textbf{−0,79 p.p.}}\par
-\small Fill Rate
-\end{column}
-\begin{column}{.48\textwidth}
-{\large\textbf{A6 · S4 względem S3}}\par\smallskip
-{\LARGE\highlight{−7,99 tys. PLN}}\par
-\small roczny koszt\par\medskip
-{\large\textbf{−0,44 p.p.}}\par
-\small Fill Rate\par\smallskip
-\small \textbf{3\,451 szt. mniej wycofań}
-\end{column}
+  \begin{column}{.48\textwidth}
+    {\small\renewcommand{\arraystretch}{1.17}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \toprule
+    \textbf{Wariant} & \textbf{Zakupy} & \textbf{Wydanie}\\
+    \midrule
+    S0 · obecny & A & FIFO\\
+    S1 & B & FIFO\\
+    S2 & A & FEFO\\
+    S3 & B & FEFO\\
+    S4 · projekt & C z alertami P4 & FEFO\\
+    \bottomrule
+    \end{tabular*}}
+  \end{column}
+  \begin{column}{.48\textwidth}
+    \textbf{30 niezależnych powtórzeń}\par
+    \aside{Te same losowania dla wariantów w danym powtórzeniu.}\par\smallskip
+    \textbf{84 dni historii · 28 rozgrzewki}\par
+    \textbf{365 dni pomiaru}
+  \end{column}
 \end{columns}
 \vspace{3mm}
-\(\mathrm{FR}=100\%\cdot\dfrac{\text{sztuki wydane}}{\text{sztuki zgłoszone przez sklepy}}\)\par
-\medskip
-\tagline{W A6 skrócono ważność z mnożnikiem 0,4. Każdy przebieg BASE i A6 osiągnął FR \(\ge 95\%\).}
+\(\displaystyle \mathrm{FR}=\frac{\text{sztuki wydane}}{\text{sztuki zgłoszone przez sklepy}}\cdot100\%\)\par\medskip
+\aside{Koszt [PLN] obejmuje utrzymanie zapasu, zamówienia, wycofania i utracony popyt.\par
+Porównano różnice w parach i sprawdzono bilanse zapasu.}
 \end{frame}
 
-\begin{frame}{Próg opłacalności zależy od jednostki rozliczenia}
+\begin{frame}{\TitleBase}
+\aside{Średnie z 30 powtórzeń. Przerywana linia przy 95\% wyznacza cel obsługi.}\par\smallskip
 \centering
-\includegraphics[width=\linewidth,height=42mm,keepaspectratio,trim=0 205bp 0 0,clip]{../results/figures/academic_cost_grid.pdf}
-\par\smallskip
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-\centering \highlight{0,67 PLN} za pozycję SKU
-\end{column}
-\begin{column}{.48\textwidth}
-\centering \highlight{13,03 PLN} za dokument dostawca–dzień
-\end{column}
-\end{columns}
-\par\smallskip
-\tagline{Różnica S4–S0. Pasmo oznacza sparowany 95\% przedział ufności. Pozostałe stawki są bazowe.}
+\evidence{outcomes_base}{43mm}\par
+\takeaway{\textbf{Pełny S4 względem stanu obecnego S0}\par
+  +20,27 tys. PLN/rok \quad −0,79 punktu procentowego FR}
 \end{frame}
 
-\begin{frame}{Rekomendacje wdrożeniowe}
-\callout{\large\bfseries W warunkach bazowych odłożyć pełne wdrożenie S4}
-\vspace{4mm}
-{\large\highlight{P1} \quad Pilotaż automatyzacji}\par
-\tagline{Zmierzyć czas cyklu i zestawić wartość uwolnionej pracy z kosztem wdrożenia.}\par\medskip
-{\large\highlight{P3} \quad FEFO po weryfikacji danych}\par
-\tagline{Sprawdzić daty partii i monitorować wycofania.}\par\medskip
-{\large\highlight{P2/P4} \quad Pilotaż C i alertów przy ryzyku krótkiej ważności}\par
-\tagline{Porównać koszt, FR i wycofania z B + FEFO.}\par
+\begin{frame}{\TitleAStress}
+\aside{A6 to test skrajny. Od rozgrzewki przyjęto 40\% ważności, z zaokrągleniem w dół (min. 1 dzień).}\par\smallskip
+\centering
+\evidence{outcomes_a6}{43mm}\par
+\takeaway{\textbf{S4 względem S3 (dynamiczne zakupy + FEFO)}\par
+  −7,99 tys. PLN/rok \quad 3\,451 szt. mniej wycofań \quad −0,44 p.p. FR}
 \end{frame}
+
+\begin{frame}{\TitleCost}
+\aside{Te same zamówienia, inna wycena. Na linii zera średnie koszty się zrównują.}\par
+\centering
+\evidence{ordering_cost}{50mm}\par
+\smallskip
+\highlight{0,67 PLN} za pozycję SKU\hspace{9mm}
+\highlight{13,03 PLN} za dokument dostawca–dzień\par
+\aside{Poniżej zera tańszy jest S4. Pasmo to sparowany 95\% przedział ufności.}
+\end{frame}
+
+\begin{frame}{\TitleTime}
+\leavevmode
+{\LARGE\highlight{65 → 10 min}}\hspace{4mm}
+\textbf{Założony nakład pracy na cykl}\par
+\vspace{4mm}
+\aside{Stawka 80 PLN/h · wdrożenie 5\,000 PLN · utrzymanie 1\,000 PLN/rok}\par\smallskip
+{\renewcommand{\arraystretch}{1.26}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Cykle w roku} & \textbf{Uwolnione godziny} & \textbf{Bilans wartości, rok 1 [PLN]}\\
+\midrule
+250 & 229,17 & 12\,333,33\\
+365 & 334,58 & 20\,766,67\\
+\bottomrule
+\end{tabular*}}
+\par\vspace{3mm}
+\takeaway{Wartość czasu zależy od tego, jak firma wykorzysta uwolnione godziny.}
+\end{frame}
+
+\begin{frame}{\TitleDecision}
+\takeaway{\textbf{Przy bazowych stawkach odłożyć pełne S4.} Częstsze zamówienia podnoszą koszt mimo mniejszego zapasu i zerowych wycofań.}
+\smallskip
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\highlight{P1 · automatyzacja} & Pilotaż z pomiarem czasu i dodatnim bilansem.\\
+\highlight{P3 · FEFO} & Wdrożenie po sprawdzeniu dat i identyfikatorów partii.\\
+\highlight{P2/P4 · C i alerty} & Pilotaż dla produktów z ryzykiem krótkiej ważności.\\
+\end{tabularx}}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.42\textwidth}
+    \textbf{Granice oceny}\par
+    \aside{Syntetyczny popyt. Dostawy pełne, ze stałym czasem realizacji.}
+  \end{column}
+  \begin{column}{.54\textwidth}
+    \textbf{Dalsze zastosowania}\par
+    \aside{Sprawdzić model na danych hurtowni. Przetestować opóźnienia dostaw. Zmierzyć koszty obsługi zamówień.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\appendix
+
+\begin{frame}{\TitleBpmnMonitor}
+\modelpair{AS-IS · BPMN}{p1_as_is_bpmn}{TO-BE · BPMN}{p1_to_be_bpmn}{60mm}
+\end{frame}
+
+\backupmodel{\TitleUmlOrderA}{AS-IS · UML}{p2_as_is}
+  {Stałe \(Q\) zamawia się przy \(IP<s\). Termin zapisuje się po potwierdzeniu.}
+\backupmodel{\TitleUmlOrderC}{TO-BE · UML}{p2_to_be}
+  {System liczy \(q\) z limitem ważności. Planista zatwierdza zamówienie.}
+
+\begin{frame}{\TitleUmlReceipt}
+\modelpair{AS-IS · przyjęcie}{p3_as_is_receipt}
+  {TO-BE · przyjęcie}{p3_to_be_receipt}{55mm}
+\aside{W obu stanach odchylenia ilości, jakości lub terminu mają ścieżkę wyjątku.}
+\end{frame}
+
+\backupmodel{\TitleBpmnReceiptA}{AS-IS · BPMN}{p3_as_is_receipt_bpmn}
+  {Awizo uruchamia przyjęcie. Zgodna dostawa aktualizuje zapas.}
+\backupmodel{\TitleBpmnReceiptC}{TO-BE · BPMN}{p3_to_be_receipt_bpmn}
+  {Przy zgodnej dostawie partia i jej data trafiają do centralnego rejestru.}
+\backupmodel{\TitleBpmnIssueA}{AS-IS · BPMN}{p3_as_is_issue_bpmn}
+  {Sklep zgłasza popyt. Magazyn wydaje ważne partie według kolejności przyjęcia.}
+\backupmodel{\TitleBpmnIssueC}{TO-BE · BPMN}{p3_to_be_issue_bpmn}
+  {FEFO zmienia kolejność wydań. Niezrealizowany popyt jest zapisywany.}
+\backupmodel{\TitleUmlWithdraw}{TO-BE · UML}{p4_to_be_withdrawal}
+  {Partie po terminie są usuwane przed przyjęciami i wydaniami.}
+\backupmodel{\TitleBpmnWasteA}{AS-IS · BPMN}{p4_as_is_bpmn}
+  {Kontrola rano może zakończyć się wycofaniem i ewidencją rzeczywistej straty.}
+\backupmodel{\TitleBpmnWasteC}{TO-BE · BPMN}{p4_to_be_bpmn}
+  {Poranna kontrola i wieczorna projekcja mają osobne zdarzenia początkowe.}
 
 \end{document}

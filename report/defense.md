@@ -1,19 +1,27 @@
 # FreshStock · przygotowanie do obrony
 
-## Przebieg prezentacji
+Otwórz [prezentację](build/presentation/presentation.pdf) i [ściągawkę dla prezentującego](build/presentation/presentation_notes.pdf). Ściągawka zawiera wskazówki do każdego slajdu, łącznie z zapasowymi. Slajdy główne kończą się rekomendacjami na 17.
 
-1. **Cel.** Porównanie pięciu ustalonych heurystyk uzupełniania i wydawania zapasu przy celu portfelowego Fill Rate co najmniej 95%. Projekt porównuje warianty przy z góry przyjętych parametrach. Nie wyznacza globalnego optimum.
-2. **Firma i model procesów.** Fikcyjna hurtownia nabiału ma jeden magazyn chłodniczy, trzech dostawców, 25 sklepów B2B i 12 SKU. P1 dostarcza dane, P2 decyduje o zamówieniu, P3 przyjmuje i wydaje, P4 odpowiada za wycofania i informację o ryzyku. Obie notacje obejmują P1–P4 w AS-IS i TO-BE. Zdarzenie dostawy i zamówienie klienta niezależnie uruchamiają przyjęcie i wydanie w P3.
-3. **P1.** Na diagramach prześledź ręczne scalanie w AS-IS i automatyczne pobranie danych w TO-BE. Wskaż pętlę korekty i moment publikacji zweryfikowanych danych (U1/U2).
-4. **P2.** Zacznij od decyzji o zamówieniu stałej ilości, gdy pozycja zapasu spada poniżej progu. W TO-BE wskaż prognozę i zapas bezpieczeństwa (U3/U4), a następnie projekcję użytecznego zapasu i limit zamówienia (U5).
-5. **P3 i P4.** Pokaż, kiedy kolejność przyjęcia różni się od kolejności utraty ważności. FEFO daje pierwszeństwo partii o najkrótszej pozostałej ważności (U6). Wycofanie i pomiar rzeczywistej straty pozostają osobne od oceny ryzyka oraz przekazania alertu planowaniu (U7/U8). Polityka C samodzielnie oblicza ilość zamówienia.
-6. **Eksperyment i wyniki.** Porównanie pięciu heurystyk opiera się na 30 sparowanych seedach i 365 dniach pomiaru. FR to udział zrealizowanego popytu. W bazie każdy przebieg przekroczył 95% FR, a S4 względem S0 kosztował o 20 269,57 PLN więcej (CI 95% od 19 999,49 do 20 539,66 PLN) przy spadku FR o 0,7875 p.p. Najniższy średni koszt bazowy miał S2, lecz przedział oszczędności względem S0 obejmował zero. W A6 omów przede wszystkim S4 względem S3. Obniżenie kosztu i wycofań wiązało się ze spadkiem FR.
-7. **Wrażliwość i wartość.** W A1–A5 S4 był droższy we wszystkich warunkach, a oba warianty przekraczały próg FR we wszystkich seedach. Próg opłaty za zamawianie, przy pozostałych bazowych stawkach, wyniósł 0,666 PLN za pozycję SKU lub 13,025 PLN za dokument dostawcy w danym dniu. P1 zwalnia szacunkowo 55 min/cykl, czyli 229,17 h przy 250 cyklach lub 334,58 h przy 365 cyklach. Przy 80 PLN/h, 5 000 PLN wdrożenia i 1 000 PLN rocznego utrzymania wartość netto w roku 1 wynosi 12 333 PLN lub 20 767 PLN. To wycena czasu, której realizacja zależy od wykorzystania uwolnionej pracy.
-8. **Decyzja.** W warunkach bazowych odłożyć pełne wdrożenie S4. Zmierzyć czas P1 w pilotażu i podjąć decyzję o automatyzacji po potwierdzeniu dodatniej ekonomiki. FEFO wdrażać po sprawdzeniu dat partii i kontrolować faktyczne wycofania. Politykę C i alerty rozważyć w pilotażu dla pozycji o krótkiej ważności lub dużej wartości strat. Zachować jako kryteria koszt, FR i straty.
+## Plan główny
+
+| Slajdy | Co pokazać |
+| --- | --- |
+| 1–2 | Cel obsługi 95%, fikcyjna hurtownia nabiału i trzy przykłady parametrów z katalogu. |
+| 3–4 | Obieg informacji P1–P4. Stan obecny S0 kosztował średnio 29 189,25 PLN i wycofał 51,0 szt. w rok przy FR 99,822%. Potem wskaż cztery przyczyny problemów. |
+| 5 | Na UML porównaj ręczne i automatyczne przygotowanie danych. W obu wariantach pokaż walidację, korektę i publikację do zakupów. |
+| 6–8 | Przejdź przez pełny BPMN P2 przed i po zmianie. Następnie na powiększeniu wyróżnij prognozę, użyteczny zapas i limit ważności. |
+| 9–10 | Na UML wskaż wybór partii według FIFO lub FEFO. Oddziel poranne wycofania od wieczornego alertu ryzyka. |
+| 11–12 | Porównaj reguły A, B i C i objaśnij wskaźnik realizacji popytu (Fill Rate). Pięć wariantów porównano w 30 niezależnych powtórzeniach, na wspólnych realizacjach losowych w obrębie powtórzenia. |
+| 13–14 | Odczytaj roczny koszt, Fill Rate i wycofania w bazie oraz w teście A6. Zacznij od wartości bezwzględnych. |
+| 15–16 | Odczytaj oba progi opłaty za zamawianie. W wycenie P1 założono 65 min na cykl przed zmianą i 10 min po zmianie. |
+| 17 | Odłóż pełne S4 przy bazowych stawkach. Wskaż warunki pilotażu P1, FEFO oraz C z alertami. |
+
+Slajdy 18–28 zawierają dodatkowe modele UML i BPMN. Przy pytaniach o przyjęcie dostawy otwórz 21–23, przy pytaniach o wycofanie oraz odrębną ocenę ryzyka otwórz 26–28.
 
 ## Pytania o interpretację
 
-- **Jak porównano warianty?** S0 stosuje A/FIFO, S1 B/FIFO, S2 A/FEFO, S3 B/FEFO, a S4 C/FEFO z migawkami ryzyka. Przy tym samym seedzie warianty korzystają ze wspólnych danych losowych. Na przebieg przypadają 84 dni historii, 28 dni rozgrzewki i 365 dni pomiaru. Przedziały t dla różnic liczy się z par w obrębie seedów.
+- **Jak porównano warianty?** S0 stosuje A/FIFO, S1 B/FIFO, S2 A/FEFO, S3 B/FEFO, a S4 C/FEFO z migawkami ryzyka. Na przebieg przypadają 84 dni historii, 28 dni rozgrzewki i 365 dni pomiaru. Przedziały t dla różnic liczy się z par w obrębie powtórzeń.
+- **Czy pełne S4 opłaca się w bazie?** S4 kosztuje o 20 269,57 PLN więcej od S0 (95% przedział ufności 19 999,49–20 539,66 PLN). Fill Rate spada o 0,7875 p.p., choć każdy przebieg przekracza 95%. S2 osiągnął najniższy średni koszt, ale przedział dla różnicy S2–S0 obejmuje zero.
 
 - **Po co A6?** To test stresowy ze z góry ustaloną ważnością równą maksimum z jednego dnia i części całkowitej 40% pierwotnej ważności, od rozgrzewki. Przy tym samym popycie co w bazie S4 kosztował średnio 64 371 PLN, S3 72 359 PLN, a S0 230 453 PLN. W A6 względem S3 wariant S4 obniżył koszt o 7 987,55 PLN (CI 95% od 7 585,34 do 8 389,76 PLN oszczędności) oraz wycofania o 3 450,8 szt., ale obniżył FR o 0,442 p.p. Względem S0 S4 obniżył koszt o 166 082 PLN i podniósł FR o 0,340 p.p. Dane A6 uzasadniają sprawdzenie polityki w szczególnie trudnych warunkach.
 - **Czy alerty mierzą straty?** W A6 w S4 wystąpiło 4 628 dodatnich migawek ryzyka w układzie seed–dzień–SKU. Ta sama partia może występować w więcej niż jednej migawce. Wycofania stanowią osobną miarę. W A6 limit ważności zmniejszył zamówienie w 9 876 decyzjach S4, a projekcja obejmowała dodatnie wycofanie w 4 071 decyzjach. Prognozowanie ryzyka przez P4 i projekcja zamówienia przez C to osobne obliczenia.

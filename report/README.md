@@ -25,8 +25,11 @@ W katalogu report uruchom:
 New-Item -ItemType Directory -Force build, build/presentation | Out-Null
 tectonic -o build --keep-logs main.tex
 tectonic -o build/presentation --keep-logs presentation.tex
+tectonic -o build/presentation --keep-logs presentation_notes.tex
 ~~~
 
-Sprawdzono Tectonic 0.17.0. Jeśli przenośna kopia znajduje się w build/tectonic-tool, użyj .\build\tectonic-tool\tectonic.exe w miejsce tectonic. Narzędzie przy pierwszej kompilacji może pobrać pakiety i fonty. W środowisku TeX Live lub MiKTeX alternatywą jest latexmk -pdf -outdir=build main.tex i latexmk -xelatex -outdir=build/presentation presentation.tex z wymaganymi pakietami i fontami.
+Sprawdzono Tectonic 0.17.0. Jeśli przenośna kopia znajduje się w build/tectonic-tool, użyj .\build\tectonic-tool\tectonic.exe w miejsce tectonic. Narzędzie przy pierwszej kompilacji może pobrać pakiety i fonty. W środowisku TeX Live lub MiKTeX użyj `latexmk -pdf -outdir=build main.tex` i `latexmk -xelatex -outdir=build/presentation presentation.tex presentation_notes.tex` z wymaganymi pakietami i fontami.
 
-Raport ma postać build/main.pdf, a edytowalne źródło slajdów to presentation.tex. Prezentacja PDF jest w build/presentation/presentation.pdf. Materiał do obrony znajduje się w defense.md. PDF-y i dane osobowe znajdują się w ignorowanym katalogu build. Zawartość wejściowa uczelni pozostaje w materials_local/.
+Raport ma postać `build/main.pdf`. Źródła prezentacji i ściągawki to `presentation.tex` i `presentation_notes.tex` ze wspólnymi tytułami w `presentation_titles.tex`. Pliki do obrony to `build/presentation/presentation.pdf` i `build/presentation/presentation_notes.pdf`. Skrócony plan i odpowiedzi na pytania są w [defense.md](defense.md). Gotowe dokumenty PDF i dane osobowe znajdują się w ignorowanym katalogu `build/`. Zawartość wejściowa uczelni pozostaje w `materials_local/`.
+
+Do złożenia prezentacji wystarczą istniejące eksporty diagramów i trzy wykresy w `presentation_assets/`. Wykresy można odtworzyć z gotowych tabel CSV bez uruchamiania symulacji. Uruchom w katalogu głównym repozytorium polecenie `.\.venv\Scripts\python.exe -B report/presentation_assets/generate_figures.py`.

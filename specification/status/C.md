@@ -1,5 +1,39 @@
 # Agent C
 
+## Przebudowa prezentacji i ściągawka do obrony
+
+**STATUS: COMPLETED** (2026-12-04, baza `d5a64cb`). Nowy układ ma 17 slajdów głównych i 11 zapasowych w formacie 16:9. Stan obecny i wyniki S0 poprzedzają usprawnienia. Pełne BPMN P2 w AS-IS i TO-BE mają osobne slajdy, a rekomendacja zakupowa ma dodatkowe powiększenie toru systemu. Wykorzystano 21 pełnych arkuszy wektorowych (11 UML i 10 BPMN), mapę P1–P4 oraz powiększenie BPMN. Trzy wykresy mają łącznie osiem paneli. Ściągawka ma 10 stron, 28 wpisów zsynchronizowanych ze slajdami, zakładki PDF i słownik.
+
+### Wyniki przywołane podczas obrony
+
+- Bazowy S0 to 29 189,25 PLN/rok, 99,822% Fill Rate oraz średnio 51,0 szt. wycofań. Pełny S4 daje zerowe wycofania w bazie przy wzroście kosztu o 20 269,57 PLN i spadku Fill Rate o 0,7875 p.p.
+- W A6 przy ważności skróconej do 40% wariant S4 względem S3 obniżył koszt o 7 987,55 PLN i wycofania o 3 450,8 szt., przy spadku Fill Rate o 0,4422 p.p.
+- Progi zrównania średnich kosztów to ok. 0,6664 PLN za pozycję lub 13,03 PLN za dokument dostawca–dzień. Dla P1 zachowano założenie 65 i 10 min na cykl. Przy 80 PLN/h warunkowy bilans wartości pierwszego roku to 12 333,33 PLN przy 250 cyklach i 20 766,67 PLN przy 365 cyklach.
+
+### Pliki
+
+- Edytowalne źródła `report/presentation.tex`, `report/presentation_titles.tex`, `report/presentation_notes.tex`.
+- `report/presentation_assets/generate_figures.py` oraz wykresy `ordering_cost.pdf`, `outcomes_a6.pdf`, `outcomes_base.pdf` w tym katalogu.
+- `report/defense.md`, `report/README.md`, `specification/status/C.md`.
+- Lokalne PDF-y `report/build/presentation/presentation.pdf` i `report/build/presentation/presentation_notes.pdf`. Kopia poprzednich ośmiu slajdów jest w `report/build/presentation/previous/presentation-before-2026-12-04-d0b1ab2f.pdf`, z zachowanym skrótem SHA-256 `d0b1ab2f9796f1a8ea33acdc2f8052ca09a6f2cea881cd25183a739a7bba0770`.
+
+### Wykonane polecenia i sprawdzenia
+
+- `.\.venv\Scripts\python.exe -B report/presentation_assets/generate_figures.py` odtworzył trzy wykresy z istniejących CSV. W katalogu `report/` Tectonic 0.17.0 skompilował oba pliki poleceniami `tectonic --only-cached -o build/presentation/rebuild --keep-logs presentation.tex` i `tectonic --only-cached -o build/presentation/rebuild --keep-logs presentation_notes.tex`. Wyniki obu kompilacji to kod 0. Logi TeX są wolne od przepełnień, brakujących glifów i niezdefiniowanych odwołań. Pozostały komunikat Fontconfig i informacja o pominięciu tagów wejściowych PDF.
+- Lokalne skrypty `render_check.py` i `verify_content.py` w `report/build/presentation/rebuild/` uruchomiono poleceniem `python -X utf8 -B`. PyMuPDF wyrenderował i zweryfikowano wizualnie wszystkie 28 slajdów i wszystkie 10 stron ściągawki. Zweryfikowano 28 tytułów, numerację, zakładki i siedem pól na każdy wpis. Sprawdzono trzy wiersze produktów, trzy KPI S0, 24 wartości na wykresach, dwie sparowane różnice kosztu z przedziałami i zmianą FR, oba progi oraz dwa warianty wyceny P1. Listy renderów są w podkatalogach `slides/` oraz `notes/`.
+- Końcowe pliki sprawdzono po skopiowaniu z katalogu kompilacji. SHA-256 prezentacji `03e34973b217558fb871755264a369ebdea4e5e1a5c5dcbf4669701c56c44cca`. SHA-256 ściągawki `124b7ff069950d45b1c631e7f3aaca168f18fb0a5521248084cfc0b8ad7d6036`.
+- `git status --short --branch` na wejściu pokazał czyste `main`. `git diff --check` dał kod 0. `git diff --exit-code HEAD -- analysis src config results diagrams report/main.tex report/sections report/inputs tests run.py` dał kod 0. Skrót zweryfikowanego PDF raportu pozostał `79c9d8553a1c6933ee50aa50b2b20f5493a94e17902ee9db70c5cc276b15d1c9`. Kontrolę wykonano na gotowych wynikach bez nowych przebiegów symulacji.
+
+### Przekazanie do D
+
+Brak otwartych problemów w zakresie dokumentów do obrony. Ograniczenia modelu pozostają opisane w raporcie i materiałach do obrony. Można wykonać commit `docs: rebuild FreshStock defense presentation and speaker guide`. W katalogu głównym dodaj wskazane pliki źródłowe i wykresy przez polecenie poniżej i sprawdź indeks przez `git diff --cached --name-only`.
+
+```powershell
+git add -- report/README.md report/defense.md report/presentation.tex report/presentation_titles.tex report/presentation_notes.tex report/presentation_assets/generate_figures.py report/presentation_assets/ordering_cost.pdf report/presentation_assets/outcomes_a6.pdf report/presentation_assets/outcomes_base.pdf specification/status/C.md
+```
+
+Po commicie użytkownik przekazuje D stabilny commit i oba lokalne PDF-y. Agent D może wtedy przeprowadzić końcową kontrolę regresji według części re-review w `prompts/08_fixes.md`. D czeka na commit, pozostałe prace A i B są już zintegrowane.
+
 ## Końcowa redakcja raportu i prezentacji
 
 **STATUS: COMPLETED** (2026-12-01, baza `b17e43f`). Pakiet do końcowej kontroli regresji obejmuje złożone PDF-y i zmiany w źródłach redakcyjnych.

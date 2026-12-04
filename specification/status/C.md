@@ -1,5 +1,37 @@
 # Agent C
 
+## Końcowa redakcja raportu pod kątem przedmiotu
+
+**STATUS: COMPLETED** (2026-12-04, baza `1d9ebf5`). Raport skrócono z 40 do 37 stron PDF, w tym z 31 do 28 przed aneksem. Aneks ma nadal 9 stron. Zachowano tytuł, parametry składu, wszystkie modele i analizy.
+
+### Diagnoza i zmiany
+
+- GlowBox ma 11 stron, z czego sześć zawiera diagramy. Krótki opis firmy przechodzi w modele czterech procesów, a listy problemów i usprawnień objaśniają ich przewidywany wpływ. Dla FreshStock przyjęto ten sposób prowadzenia odbiorcy przez decyzje i problemy. Ilościowa weryfikacja pozostaje częścią raportu.
+- Opisy P1–P4 podkreślają różnice stanów, decyzje i role. Szczegóły widoczne na modelach pozostają w diagramach. Strukturę i legendę zestawiono na jednej stronie. Zachowano katalog 12 SKU, interesariuszy, macierz przyczyn, skutków i sposobów oceny, U1–U8 oraz tabelę ryzyk.
+- Trzy polityki mają osobne objaśnienia z definicjami zmiennych i jednostek. Opis Python przedstawia stan partii, cykl dnia i moment decyzji. Zamiast liczby technicznych rekordów podano sprawdzone reguły biznesowe i bilanse. Roczne nakłady P1 opisano raz w analizie wartościowej.
+- Wyniki opisują konsekwencje biznesowe, a dokładne wartości i przedziały pozostają w tabelach. Tabelę i wykres A1–A5 połączono na jednej stronie. Zestawiono wykresy popytu i zapasu, dopracowano podział części A6, wyceny P1 i bibliografii. Rekomendacje i ograniczenia pozostają zgodne z odbiorem akademickim.
+
+### Kontrola
+
+- W katalogu `report/` polecenie `tectonic --only-cached -o build/course-editorial --keep-logs main.tex` zakończyło się kodem 0. Log TeX nie zawiera przepełnień, brakujących znaków ani niezdefiniowanych odwołań. Pozostały komunikaty Tectonic o Fontconfig i tagach importowanych PDF.
+- Skrypty `inspect_pdf.py` i `verify_final.py` uruchomiono lokalnym `python -X utf8 -B`. Obejrzano render wszystkich 11 stron GlowBox, 40 stron raportu wejściowego i 37 stron raportu końcowego. Kontrola potwierdziła 29 osadzonych wektorów, identyczne rozmiary etykiet diagramów (minimum 8,34 pt) i 11 stron poziomych. Raport obejmuje osiem modeli UML i osiem BPMN w 21 arkuszach.
+- Sześć wymagań prowadzącej ma odrębne wpisy w spisie i pokrycie w §§1–5 oraz §§7–9. Sprawdzono numerację 29 rysunków, 18 tabel, 31 linków spisu, osiem odsyłaczy procesowych i 23 cele indeksu, cztery pozycje bibliograficzne oraz wzory. Zweryfikowano 64 wiersze z tabel analitycznych i 12 pozycji katalogu. Kontrola treści nie wykazała placeholderów.
+- Kluczowe liczby, wnioski i założenia zgadzają się z 28 slajdami i 10 stronami ściągawki. Materiały obrony odnoszą się do numeracji slajdów, więc aktualizacja odsyłaczy nie była potrzebna.
+- `git diff --check` przeszedł. W `src/`, `config/`, `analysis/`, `data/`, `tests/`, `results/`, `diagrams/` i materiałach obrony brak zmian względem bazowego commita. `Get-FileHash` potwierdził zgodność 16/16 skrótów surowych wyników BASE i A1–A5 z lokalnym rejestrem. Pliki A6 zachowały daty pierwotnego uruchomienia. Nie uruchamiano nowych eksperymentów.
+- Gotowy raport `report/build/main.pdf`, SHA-256 `e3402925c812838c27d551ba944d715c818f7da1e6d94f98b57931e3abb677c8`. Kopia bazowa `report/build/course-editorial/main-before-79c9d855.pdf`. Log, skrypty i rendery w `report/build/course-editorial/`.
+
+### Pliki i przekazanie
+
+Zmieniono `report/main.tex`, `report/sections/academic_bibliography.tex`, `report/sections/academic_diagram_layout.tex`, `report/sections/academic_economics.tex`, `report/sections/academic_method.tex`, `report/sections/academic_processes.tex`, `report/sections/academic_results.tex` i ten status. PDF-y pozostają lokalne. Indeks Git zachowuje wcześniejszy wpis dotyczący kompilacji prezentacji.
+
+Brak otwartych problemów redakcyjnych. Można wykonać commit `docs: refine FreshStock report for process modeling`. Przed zatwierdzeniem należy sprawdzić, czy wcześniejszy wpis o prezentacji ma trafić do odrębnego commita. Po przygotowaniu indeksu dodaj wskazane pliki i sprawdź `git diff --cached --name-only`.
+
+```powershell
+git add -- report/main.tex report/sections/academic_bibliography.tex report/sections/academic_diagram_layout.tex report/sections/academic_economics.tex report/sections/academic_method.tex report/sections/academic_processes.tex report/sections/academic_results.tex specification/status/C.md
+```
+
+Agent D może sprawdzić raport po commicie według części re-review w `prompts/08_fixes.md`. Kontrola D czeka na stabilny commit. Do oddania służy lokalny `report/build/main.pdf`.
+
 ## Przebudowa prezentacji i ściągawka do obrony
 
 **STATUS: COMPLETED** (2026-12-04, baza `d5a64cb`). Nowy układ ma 17 slajdów głównych i 11 zapasowych w formacie 16:9. Stan obecny i wyniki S0 poprzedzają usprawnienia. Pełne BPMN P2 w AS-IS i TO-BE mają osobne slajdy, a rekomendacja zakupowa ma dodatkowe powiększenie toru systemu. Wykorzystano 21 pełnych arkuszy wektorowych (11 UML i 10 BPMN), mapę P1–P4 oraz powiększenie BPMN. Trzy wykresy mają łącznie osiem paneli. Ściągawka ma 10 stron, 28 wpisów zsynchronizowanych ze slajdami, zakładki PDF i słownik.
@@ -22,6 +54,7 @@
 - `.\.venv\Scripts\python.exe -B report/presentation_assets/generate_figures.py` odtworzył trzy wykresy z istniejących CSV. W katalogu `report/` Tectonic 0.17.0 skompilował oba pliki poleceniami `tectonic --only-cached -o build/presentation/rebuild --keep-logs presentation.tex` i `tectonic --only-cached -o build/presentation/rebuild --keep-logs presentation_notes.tex`. Wyniki obu kompilacji to kod 0. Logi TeX są wolne od przepełnień, brakujących glifów i niezdefiniowanych odwołań. Pozostały komunikat Fontconfig i informacja o pominięciu tagów wejściowych PDF.
 - Lokalne skrypty `render_check.py` i `verify_content.py` w `report/build/presentation/rebuild/` uruchomiono poleceniem `python -X utf8 -B`. PyMuPDF wyrenderował i zweryfikowano wizualnie wszystkie 28 slajdów i wszystkie 10 stron ściągawki. Zweryfikowano 28 tytułów, numerację, zakładki i siedem pól na każdy wpis. Sprawdzono trzy wiersze produktów, trzy KPI S0, 24 wartości na wykresach, dwie sparowane różnice kosztu z przedziałami i zmianą FR, oba progi oraz dwa warianty wyceny P1. Listy renderów są w podkatalogach `slides/` oraz `notes/`.
 - Końcowe pliki sprawdzono po skopiowaniu z katalogu kompilacji. SHA-256 prezentacji `03e34973b217558fb871755264a369ebdea4e5e1a5c5dcbf4669701c56c44cca`. SHA-256 ściągawki `124b7ff069950d45b1c631e7f3aaca168f18fb0a5521248084cfc0b8ad7d6036`.
+- Ponowna kompilacja prezentacji z commita `1d9ebf5` poleceniem `tectonic --only-cached -o build/presentation/pdf-export --keep-logs presentation.tex` w katalogu `report/` zakończyła się kodem 0. Porównanie renderów potwierdziło identyczny wygląd wszystkich 28 slajdów. Gotowy PDF ma SHA-256 `43f8d75da7db381a2925579c6b428bfd173c44d9e94857244573989bdc21af79`. Zachowano kopię poprzedniego PDF w `report/build/presentation/previous/presentation-before-rebuild-03e34973.pdf`.
 - `git status --short --branch` na wejściu pokazał czyste `main`. `git diff --check` dał kod 0. `git diff --exit-code HEAD -- analysis src config results diagrams report/main.tex report/sections report/inputs tests run.py` dał kod 0. Skrót zweryfikowanego PDF raportu pozostał `79c9d8553a1c6933ee50aa50b2b20f5493a94e17902ee9db70c5cc276b15d1c9`. Kontrolę wykonano na gotowych wynikach bez nowych przebiegów symulacji.
 
 ### Przekazanie do D

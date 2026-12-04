@@ -1,7 +1,7 @@
 \section{Metodyka symulacji i walidacja}
 \label{sec:method}
 \subsection{Projekt eksperymentu}
-Eksperyment porównuje pięć ustalonych heurystyk przy danym katalogu, popycie, kosztach i progu obsługi. Zakres optymalizacji ogranicza się do wyboru spośród tych wariantów, bez strojenia parametrów. W modelu partie mają określoną liczbę pełnych dni ważności po dostawie, zgodnie z ujęciem zapasów o ustalonej ważności wyróżnianym w literaturze \cite{nahmias}.
+Optymalizacja polega na porównaniu pięciu ustalonych wariantów przy wspólnych założeniach. Parametry reguł są stałe w obrębie danego warunku. Każda partia ma określoną liczbę pełnych dni ważności po dostawie, zgodnie z klasyfikacją zapasów nietrwałych~\cite{nahmias}.
 
 \begin{table}[ht]\centering
 \caption{Warianty uzupełniania i wydawania.}
@@ -15,7 +15,7 @@ S4 & C: projekcja i limit ważności & FEFO & włączony\\\bottomrule
 \end{tabular}
 \end{table}
 
-Każdy przebieg ma 84 dni historii, 28 dni rozgrzewki i 365 dni pomiaru. W bazie wykonano 150 przebiegów, czyli 30 wspólnych ustawień generatora (seedów 0--29) dla pięciu wariantów. A1--A5 to 300 przebiegów S0/S4, a A6 to 90 przebiegów S0/S3/S4. W każdej parze wariantów użyto wspólnych losowań popytu i potencjalnej ważności (common random numbers, CRN). Seed jest jednostką replikacji. Parametry firmy i rozkłady są syntetyczne.
+Każdy przebieg obejmuje 84 dni historii, 28 dni rozgrzewki i 365 dni pomiaru. W każdym warunku wykonano 30 niezależnych powtórzeń. W danym powtórzeniu warianty korzystają ze wspólnych losowań popytu i potencjalnej ważności (CRN). Daje to 150 przebiegów bazowych (S0--S4), 300 dla A1--A5 (S0 i S4) oraz 90 dla A6 (S0, S3 i S4).
 
 Popyt \(D_{i,t}\) ma rozkład Poissona warunkowo względem intensywności
 \[
@@ -23,33 +23,38 @@ Popyt \(D_{i,t}\) ma rozkład Poissona warunkowo względem intensywności
  \left[1+A_i\cos\!\left(2\pi(d_t-\phi_i)/365\right)\right]G_t,\qquad
  G_t\sim\mathrm{Gamma}(25,1/25).
 \]
-\(d_t\) jest dniem roku, \(W\) mnożnikiem dnia tygodnia, \(A_i\) amplitudą, a \(\phi_i\) fazą sezonowości SKU. Szok \(G_t\) jest wspólny dla SKU danego dnia. Bazowa ważność potencjalnej dostawy jest losowana jednostajnie z całkowitego zakresu danego SKU. Pierwszy niedopuszczalny dzień wydania to dzień dostawy plus ważność.
+Indeks \(i\) oznacza SKU, \(t\) dzień symulacji, a \(\mu_i\) bazowy popyt w szt./dzień. \(d_t\) jest dniem roku, \(W\) mnożnikiem dnia tygodnia, \(A_i\) amplitudą, a \(\phi_i\) fazą sezonowości w dniach. Szok \(G_t\) jest wspólny dla wszystkich SKU danego dnia. Bazową ważność losuje się jednostajnie z pełnych dni przewidzianych dla produktu. Od dnia dostawy powiększonego o ważność partia nie nadaje się do wydania.
 
-Rano magazyn wycofuje nieważne partie i przyjmuje pełną dostawę, następnie wydaje towar. Popyt przewyższający dostępny zapas przepada. Wieczorem aktualizuje się historię popytu, oblicza alert w S4, ustala zamówienie i zapisuje stan. Zamówienie z wieczora dnia \(t\) dociera rano \(t+L\). Rozgrzewka ustala stan początkowy pomiaru. Ostatni stan i dostawy w drodze raportuje się bez sztucznego rozliczania przyszłych dostaw.
+Symulator w Pythonie śledzi stan i ważność każdej partii oraz zamówienia w drodze. Rano wycofuje przeterminowane partie i przyjmuje pełne dostawy. Magazyn wydaje \(Y=\min(D,A)\), gdzie \(D\) to zgłoszony popyt, a \(A\) to ważny zapas, wszystkie w sztukach. Niezrealizowany popyt \(D-Y\) przepada. Wieczorem model aktualizuje historię, oblicza alert w S4, wyznacza zamówienie i zapisuje stan. Zamówienie z dnia \(t\) dociera rano \(t+L\). Pomiar zaczyna się po rozgrzewce, a na końcu odnotowuje stan i niedostarczone zamówienia bez rozliczania przyszłych dostaw.
 \subsection{Decyzje o zamówieniu i wskaźniki}
-Pozycja \(IP\) obejmuje stan na koniec dnia i dostawy w drodze. W A średnia \(\bar D\) i odchylenie próbki \(s_D\) pochodzą z historii. Zamówienie \(Q=\lceil2\bar D\rceil\) następuje, gdy \(IP<\lceil\bar DL+zs_D\sqrt L\rceil\), gdzie \(z=1{,}645\). B i C stosują średnią z ośmiu ostatnich obserwacji tego samego dnia tygodnia. Prognozy jednodniowe ocenia się względem obserwacji dostępnych po ich sporządzeniu, zgodnie z zasadą oceny prognozy poza zbiorem danych użytych do jej obliczenia \cite{hyndman}. Zapas bezpieczeństwa \(SS=zs_e\sqrt L\) wykorzystuje odchylenie próbki z 28 ostatnich dostępnych błędów. W B zamówienie wynosi \(\lceil\max(0,\sum_{h=1}^{L}\widehat D_{t+h|t}+SS-IP)\rceil\).
+Pozycja zapasu \(IP\) to stan na koniec dnia plus dostawy w drodze, w sztukach.
 
-C projektuje stan \(I_{\mathrm{proj}}\) przed popytem w dniu dostawy, uwzględniając wcześniejsze wydania FEFO, dostawy w drodze i wygaśnięcia. Potwierdzonym dostawom o nieznanej ważności przypisuje minimum katalogowe \(m\). Ilość ogranicza prognozowany popyt w oknie minimalnej ważności.
+\textbf{A. Stały próg.} Z historii oblicza się średnią \(\bar D\) i odchylenie standardowe próbki \(s_D\) dziennego popytu. Zamówienie \(Q=\lceil2\bar D\rceil\) następuje, gdy \(IP<\lceil\bar DL+zs_D\sqrt L\rceil\), gdzie \(L\) to czas dostawy w dniach, a \(z=1{,}645\) ustala wielkość bufora.
+
+\textbf{B. Uzupełnianie według prognozy.} Prognoza \(\widehat D_{t+h|t}\) to liczba sztuk na dzień \(t+h\), obliczona w dniu \(t\) jako średnia ośmiu ostatnich obserwacji tego dnia tygodnia. Zapas bezpieczeństwa \(SS=zs_e\sqrt L\) wykorzystuje odchylenie standardowe próbki \(s_e\) z 28 ostatnich dostępnych błędów jednodniowych. Błąd sprawdza się po zaobserwowaniu popytu~\cite{hyndman}. Ilość \(q_B\) uzupełnia prognozowany popyt na czas dostawy z buforem.
+\[
+ q_B=\left\lceil\max\!\left(0,\sum_{h=1}^{L}\widehat D_{t+h|t}+SS-IP\right)\right\rceil.
+\]
+
+\textbf{C. Uzupełnianie z uwzględnieniem ważności.} Reguła stosuje prognozę i bufor jak w B. Szacuje użyteczny zapas \(I_{\mathrm{proj}}\) rano w dniu dostawy, po wcześniejszych wydaniach FEFO, uwzględnieniu dostaw w drodze i wycofaniu nieważnych partii, przed obsługą popytu. Dla dostawy o nieznanej ważności przyjmuje minimum katalogowe \(m\) w dniach. Ilość \(q_C\) ogranicza prognozowany popyt w tym okresie ważności.
 \[
  q_C=\min\!\left(
  \left\lceil\max(0,\widehat D_{t+L|t}+SS-I_{\mathrm{proj}})\right\rceil,\;
  \left\lfloor\sum_{h=L}^{L+m-1}\widehat D_{t+h|t}\right\rfloor\right).
 \]
-Heurystyki korzystają z danych dostępnych do chwili decyzji. Alert P4 jest osobną projekcją zagrożenia dla aktualnych partii i służy komunikacji. Prognoza oraz \(z\) wpływają na decyzję, a próg FR weryfikuje się na wynikach.
+Reguły korzystają z danych dostępnych do chwili decyzji. System wyznacza osobną projekcję dla alertu P4. Osiągnięcie progu FR sprawdza się na wynikach.
 
 \begin{description}
 \item[Obsługa] FR to \(100\sum Y/\sum D\) dla sprzedaży \(Y\) i popytu \(D\). Częstość braków ma w mianowniku SKU-dni z dodatnim popytem. Wskaźniki portfela opierają się na sumach właściwych liczników i mianowników.
-\item[Zapas i straty] WR to \(100\sum E/(I_{\mathrm{open},0}+\sum R)\) dla wycofań \(E\) i dostaw \(R\). Zapas stanowi średnią dziennych stanów zamknięcia. Rotacja portfela dzieli wartość sprzedaży w koszcie jednostkowym przez średnią wartość zapasu.
+\item[Zapas i straty] Udział wycofań WR to \(100\sum E/(I_{\mathrm{open},0}+\sum R)\), gdzie \(E\) to wycofania, \(R\) to dostawy, a \(I_{\mathrm{open},0}\) to zapas na początku pomiaru, w sztukach. Średni zapas liczy się ze stanów na koniec dnia. Rotacja portfela dzieli wartość wydanych sztuk według kosztu jednostkowego przez średnią wartość zapasu.
 \item[Prognozy] MAE to średni błąd bezwzględny dla SKU-dni. WAPE dzieli sumę błędów bezwzględnych przez sumę popytu, a Bias dzieli sumę prognoza minus popyt przez sumę popytu. Przy zerowym mianowniku wskaźnik jest nieokreślony.
-\item[Koszty] Zamykanie zapasu kosztuje za sztukodzień, wycofanie według wartości sztuki, zamawianie za dodatnią pozycję, a braki według części wartości niezaspokojonego popytu. W bazie stawki to odpowiednio 0,01 PLN/szt./dzień, 100\% wartości, 10 PLN/pozycję oraz 35\% wartości braku.
+\item[Koszty] Podstawą opłaty jest stan na koniec dnia (0,01 PLN/szt./dzień), wycofanie (100\% kosztu jednostkowego), dodatnia pozycja zamówienia (10 PLN) oraz niezrealizowany popyt (35\% wartości braku).
 \end{description}
 \subsection{Kontrole modelu i interpretacja statystyczna}
-Kontrole formalne i logiczne modeli procesów opisano w sekcji~\ref{sec:model-validation}.
+Po weryfikacji diagramów (sekcja~\ref{sec:model-validation}) sprawdzono kompletność przebiegów, bilanse zapasu i popytu, terminy dostaw i zamówienia w drodze. Uzgodniono koszty ze zdarzeniami i potwierdzono zgodność popytu w porównaniach. W A6 sprawdzono także zgodność popytu z bazą oraz regułę skrócenia ważności każdej potencjalnej dostawy.
 
-W danych symulacji sprawdzono kompletność 707\,400, 1\,414\,800 i 424\,440 wierszy dziennych odpowiednio dla BASE, A1--A5 i A6, unikatowe klucze, zgodność kalendarza i przypisanie SKU. Walidacja objęła równość popytu między porównywanymi scenariuszami, terminy dostaw, bilanse zapasu i popytu oraz końcowy stan zamówień w drodze. Zdarzenia odtworzone z rejestrów dziennych i zakupowych uzgodniono ze składnikami rocznego kosztu portfela przy bazowych stawkach. A6 ma osobną zweryfikowaną konfigurację. Porównano pełny popyt A6 z BASE oraz ważność każdej potencjalnej dostawy z zatwierdzoną transformacją.
-
-Dla wyniku \(x\) obliczono 95-procentowy przedział t dla średniej,
+Dla wyniku \(x\) obliczono 95-procentowy przedział t dla średniej \(\bar x\), gdzie \(s_x\) to odchylenie standardowe próbki, \(n\) liczba powtórzeń, a \(t_{0{,}975;\,n-1}\) kwantyl rozkładu t.
 \[
  \bar x \pm t_{0{,}975;\,n-1}\frac{s_x}{\sqrt n},\qquad n=30.
 \]
-W porównaniach sparowanych \(x=x_{\mathrm{po}}-x_{\mathrm{przed}}\) oblicza się dla tego samego seeda. Wzrost kosztu ma znak dodatni, wzrost FR ma znak dodatni, a ujemna zmiana WR oznacza niższy wskaźnik wycofań. Różnice FR i WR są w punktach procentowych (p.p.). Przedziały pokazują niepewność średniej w ramach modelu i przyjętego rozkładu. Przedziały marginalne nie uwzględniają korekty na wielokrotne porównania. Dni i SKU składają się na obserwacje portfelowe jednego seeda.
+W porównaniu sparowanym \(x=x_{\mathrm{po}}-x_{\mathrm{przed}}\) liczy się w obrębie tego samego powtórzenia. Znak dodatni oznacza wzrost miary, a zmiany FR i WR podano w punktach procentowych (p.p.). Przedział opisuje niepewność średniej w modelu. Jednostką jest powtórzenie całego portfela, obejmujące wszystkie dni i SKU. Przedziały nie uwzględniają korekty na wielokrotne porównania.

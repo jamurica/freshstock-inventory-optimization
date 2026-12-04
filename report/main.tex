@@ -19,9 +19,11 @@
 \input{build/title-local.tex}
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
+\newcommand{\AcademicPlotGraphic}[1]{%
+  \includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{../results/figures/academic_#1.pdf}}
 \newcommand{\AcademicPlot}[2]{%
   \begin{figure}[htbp]\centering
-  \includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{../results/figures/academic_#1.pdf}
+  \AcademicPlotGraphic{#1}
   \caption{#2}
   \end{figure}}
 \begin{document}
@@ -53,6 +55,8 @@ Miejsce i rok & Łódź, 2026
 \FloatBarrier
 \input{sections/academic_economics.tex}
 \FloatBarrier
+\begin{samepage}
 \input{sections/academic_bibliography.tex}
+\end{samepage}
 \input{sections/academic_diagram_appendix.tex}
 \end{document}

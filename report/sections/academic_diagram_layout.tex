@@ -51,8 +51,13 @@
   \clearpage
 }
 
-\newcommand{\AcademicContextDiagrams}{%
-  \AcademicLandscapeDiagram{organization}{Struktura organizacyjna FreshStock i odpowiedzialność działów.}
+\newcommand{\AcademicContextDiagrams}[1]{%
+  \begin{academiclandscapepage}
+    \vspace*{\fill}
+    \noindent\AcademicDiagram{organization}{Struktura organizacyjna FreshStock i odpowiedzialność działów.}{\linewidth}{0.93\textheight}\par
+    \medskip
+    #1\par
+  \end{academiclandscapepage}
   \AcademicPortraitDiagram{process_map}{Mapa procesów FreshStock i przepływy między P1--P4.}
 }
 

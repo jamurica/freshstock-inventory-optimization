@@ -1,31 +1,32 @@
 \section{Ekonomika wdrożenia i wrażliwość kosztowa}
 \subsection{Wycena tych samych zdarzeń magazynowych}
-Dla każdego seeda zsumowano dzienne stany zamknięcia, wartość wycofań i wartość braków z okresu pomiaru. Zamówienia uzgodniono z dodatnimi pozycjami rejestru zakupowego. W drugim wariancie opłata za dokument dostawca--dzień zastępuje opłatę za pozycję SKU. Dokument grupuje pozycje według dostawcy z katalogu i daty zamówienia. Obie wyceny wykorzystują te same zdarzenia, więc dostawy, wycofania i FR pozostają takie same.
+Koszty wyceniono ponownie na podstawie tych samych stanów, wycofań, braków i zamówień. Jeden wariant nalicza opłatę za każdą dodatnią pozycję SKU, drugi za dokument obejmujący zamówienia do jednego dostawcy z danego dnia. Zmienia się rachunek kosztów, a dostawy, wycofania i FR pozostają takie same.
 
-Dla stawki \(x\) różnica średniego kosztu między S4 i S0 jest liniowa, \(\Delta(x)=a+bx\), a próg średnich wynosi \(-a/b\) przy \(b\ne0\). Pozostałe stawki są bazowe. Przedział 95\% w każdym punkcie dotyczy różnicy w tej wycenie, obliczonej przed agregacją dla każdego seeda.
-\begin{table}[ht]\centering
-\caption{Wybrane punkty siatek wyceny, średnie i sparowane 95\% CI. Stawki oznaczają PLN za pozycję lub dokument, PLN za sztukodzień albo ułamek wartości braku.}
+Dla badanej stawki \(x\) różnica średnich kosztów S4 i S0 wynosi \(\Delta(x)=a+bx\). Składnik \(a\) to różnica przy stawce zerowej, a \(b\) określa jej zmianę na jednostkę stawki. Koszty zrównują się przy \(-a/b\) dla \(b\ne0\). Pozostałe stawki są bazowe. Przedziały 95\% obliczono z różnic sparowanych dla każdej stawki.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\captionof{table}{Wybrane punkty siatek wyceny, średnie i sparowane 95\% CI. Stawki oznaczają PLN za pozycję lub dokument, PLN za sztukodzień albo ułamek wartości braku.}
 \small\begin{tabular}{lrrrrr}\CostGrid\end{tabular}
-\end{table}
-\FloatBarrier
+\end{minipage}\end{center}
 
-Przy koszcie za pozycję SKU średnie S4 i S0 zrównują się przy około 0,6664 PLN. S4 jest tańszy przy niższej stawce, a na korzyść S0 działa rosnąca stawka. Dlatego wynik bazowy przy 10 PLN jest szczególnie wrażliwy na koszt obsługi zamówienia. Przy rozliczaniu za unikatowy dokument dostawca--dzień punkt równowagi wynosi około 13,03 PLN za dokument. Przy 10 PLN różnica zmienia znak i jest niewielka wobec kosztów rocznych. Zmiana modelu księgowania wymaga sprawdzenia, czy koszty w praktyce naliczają się na poziomie dokumentu, pozycji lub obu czynności.
+Próg wynosi około 0,6664 PLN za pozycję SKU lub 13,03 PLN za dokument dostawca--dzień. S4 jest średnio tańszy poniżej danego progu. Przy stawce 10 PLN za pozycję przewagę ma S0. Przy 10 PLN za dokument przewaga przechodzi na S4, ale różnica jest niewielka wobec kosztów rocznych. Decyzja wymaga ustalenia, jaka część pracy przypada na dokument, a jaka na pozycję.
 
-Przy wzroście kosztu utrzymania mniejszy średni zapas S4 zwiększa jego względną korzyść. Przecięcie występuje przy około 0,058 PLN/szt./dzień. Zmiana współczynnika braków w siatce 0,10--1,00 nie odwraca wyniku przy bazowych opłatach za pozycję. Wykres obejmuje pełną siatkę jednoczynnikową, a tabele dodatkowe zawierają wszystkie średnie i przedziały.
-\AcademicPlot{cost_grid}{Zmiana wycenionego kosztu S4 minus S0. Pasmo to sparowany 95\% CI przy każdej stawce. Panele kosztu zamawiania stosują alternatywne jednostki rozliczenia.}
-\FloatBarrier
+Wyższa stawka za utrzymanie sprzyja S4, który utrzymuje mniejszy zapas. Próg wynosi około 0,058 PLN/szt./dzień. Przy bazowej opłacie za pozycję S0 zachowuje przewagę w całym badanym zakresie współczynnika kosztu braków (0,10--1,00).
+\begin{center}\begin{minipage}{\linewidth}\centering
+\AcademicPlotGraphic{cost_grid}
+\captionof{figure}{Zmiana kosztu S4 minus S0. Pasmo to sparowany 95\% CI przy każdej stawce. Panele kosztu zamawiania stosują alternatywne jednostki rozliczenia.}
+\end{minipage}\end{center}
 
 \subsection{Analiza wartościowa czasu pracy P1}
+\label{sec:p1-value}
 Skrócenie cyklu z 65 do 10 min według założeń z tabeli~\ref{tab:p1-task-times} uwalnia 55 min pracy. Roczny nakład spada z 270,83 do 41,67 h przy 250 cyklach albo z 395,42 do 60,83 h przy 365 cyklach (cykl codzienny). Założono 5\,000 PLN kosztu jednorazowego i 1\,000 PLN rocznego utrzymania oraz stawki 60, 80 albo 100 PLN/h.
 
-Jeśli \(H\) to uwolnione godziny, a \(r\) to stawka, wartość roczna netto wynosi \(Hr-1\,000\), bilans roku 1 wynosi \(Hr-6\,000\), a prosty zwrot to \(5\,000/(Hr-1\,000)\) lat przy dodatnim rocznym wyniku netto.
-\begin{table}[ht]\centering
-\caption{Ilustracyjna analiza wartości P1. Brutto oznacza wycenę uwolnionego czasu, a netto odejmuje roczne utrzymanie.}
+Przy \(H\) uwolnionych godzinach rocznie i stawce \(r\) w PLN/h wartość roczna netto wynosi \(Hr-1\,000\), a bilans pierwszego roku \(Hr-6\,000\) PLN. Prosty okres zwrotu to \(5\,000/(Hr-1\,000)\) lat przy dodatniej wartości rocznej netto.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\captionof{table}{Ilustracyjna analiza wartości P1. Brutto oznacza wycenę uwolnionego czasu, a netto odejmuje roczne utrzymanie.}
 \small\begin{tabular}{rrrrrrr}\WorkValue\end{tabular}
-\end{table}
-\FloatBarrier
+\end{minipage}\end{center}
 
-Próg bilansu w roku 1 dla samego P1 to 26,18 PLN/h (250 cykli) albo 17,93 PLN/h (365). Przy pokryciu także bazowego wzrostu kosztu zapasów S4 względem S0 wynosi odpowiednio 114,63 i 78,51 PLN/h. Łączny rachunek wymaga rozłączności kosztów i wykorzystania uwolnionego czasu. Jeśli opłata za obsługę zamówień obejmuje tę samą pracę, oba rachunki prowadzi się osobno. Wpływ na wynik finansowy zależy od faktycznej zmiany zadań lub kosztów.
+Próg bilansu w pierwszym roku dla samego P1 to 26,18 PLN/h przy 250 cyklach albo 17,93 PLN/h przy 365. Po doliczeniu bazowego wzrostu kosztu S4 wynosi odpowiednio 114,63 i 78,51 PLN/h. Rachunki można połączyć, jeśli obejmują różne koszty i firma wykorzysta uwolnioną pracę. Wartość czasu przełoży się na wynik finansowy dopiero po zmianie zadań lub faktycznych kosztów.
 
 \subsection{Rekomendacja biznesowa}
 \begin{enumerate}

@@ -1,5 +1,15 @@
 # Agent D
 
+## Definitywna kontrola dokumentacji do oddania
+
+**STATUS: COMPLETED. Werdykt GO do oddania i obrony.** Kontrola 4 grudnia 2026 r. na commicie `3333682771655c0df3fd2a25585fd978366571e7` względem ostatniego pozytywnego `75287ed2a722d3c35b46c942582661a4c33f9cac`. Szczegóły w `reviews/submission_final_review.md`.
+
+W raporcie potwierdzono sześć wymagań prowadzącej oraz 8 modeli UML i 8 BPMN. Obejrzano wszystkie 37 stron raportu (28 + 9), 28 slajdów (17 + 11) i 10 stron ściągawki. Wszystkie trzy składy odtworzono w TEMP z identycznym tekstem i rastrem. `defense.md` jest zgodny z aktualną prezentacją. Potwierdzono 64 wiersze tabel, 24 wartości wykresów, wyniki sparowane, progi i wycenę P1. Pytest 26/26, PlantUML kod 0, BPMN 10/10 i 3/3 wykresy prezentacyjne o identycznym SHA-256. Kod, konfiguracja, modele i wyniki są zgodne z ostatnio ocenioną wersją. Pełne przebiegi zachowują ważność.
+
+Uwaga LOW dotyczy skrótu o rombach jako decyzjach w slajdach 5–6 i ściągawce. Raport i modele pokazują też złączenia alternatyw. `specification/progress.md` pozostaje historyczną listą do aktualizacji po integracji przez użytkownika. Żadne z tych ustaleń nie blokuje oddania. Gotowe pliki to `report/build/main.pdf` i `report/build/presentation/presentation.pdf`. Materiał do przygotowania to `report/build/presentation/presentation_notes.pdf` i `report/defense.md`.
+
+Można commitować oba pliki D jako `docs: record FreshStock final submission review`. Użyj `git add -- reviews/submission_final_review.md specification/status/D.md` i sprawdź `git diff --cached --name-only`. Następnie przekaż lokalny raport i przygotuj obronę na slajdach 1–17 ze slajdami 18–28 do pytań. Kolejny agent i prompt nie są potrzebne.
+
 ## Końcowa kontrola regresji redakcyjnej
 
 **STATUS: COMPLETED. Werdykt GO.** Kontrola 2026-12-01 na commicie `75287ed2a722d3c35b46c942582661a4c33f9cac`, względem pozytywnie ocenionego `91e171c` z recenzją zapisaną w `74719ad`. Szczegóły są w `reviews/editorial_final_review.md`.

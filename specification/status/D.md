@@ -1,5 +1,11 @@
 # Agent D
 
+## Ponowne sprawdzenie zgodności prezentacji z raportem
+
+**STATUS: COMPLETED. GO dla prezentacji.** Kontrola 4 grudnia 2026 r. na commicie `86ec7858c8dbd3e22e46cb1e50ccbeeb01cae22c`. Prezentację przygotowano w `1d9ebf5`, a ostatnią redakcję raportu zapisano w `3333682`. `git diff` i odczyt aktualnych PDF-ów potwierdziły zgodność założeń, wyników i rekomendacji. Wektory wszystkich 21 arkuszy modeli osadzone w obu PDF-ach są zgodne z aktualnymi eksportami. Ponowna kontrola potwierdziła 24/24 wartości na wykresach BASE i A6, wyniki sparowane, progi zamawiania i wycenę P1. Zalecenie ze slajdu 17 odpowiada §9.3 raportu.
+
+Do obrony użyj istniejącego `report/build/presentation/presentation.pdf`. Uwaga LOW o skrótowej legendzie pozostaje redakcyjna. Zmiana dotyczy tylko niniejszego statusu, który można zatwierdzić jako `docs: confirm FreshStock presentation matches final report`. Kolejny agent i etap poprawek nie są potrzebne.
+
 ## Definitywna kontrola dokumentacji do oddania
 
 **STATUS: COMPLETED. Werdykt GO do oddania i obrony.** Kontrola 4 grudnia 2026 r. na commicie `3333682771655c0df3fd2a25585fd978366571e7` względem ostatniego pozytywnego `75287ed2a722d3c35b46c942582661a4c33f9cac`. Szczegóły w `reviews/submission_final_review.md`.

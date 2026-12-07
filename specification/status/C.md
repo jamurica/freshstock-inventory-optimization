@@ -168,3 +168,15 @@ Można commitować poprawki jako `fix(report): resolve final review findings`. P
 Można commitować wskazane źródła i agregaty jako feat: analyze FreshStock scenarios and document results. W katalogu głównym wykonaj git add -- analysis/ report/main.tex report/sections/ report/README.md report/defense.md results/tables/ results/figures/ specification/status/C.md, sprawdź git diff --cached --name-only, następnie zatwierdź tylko zamierzony zakres. Surowe wyniki pozostają lokalnie. Skompiluj raport zgodnie z report/README.md w środowisku z LaTeX-em i sprawdź wszystkie strony.
 
 Agent A może zintegrować tryb plots przez analysis.visualizations.generate_plots(full_dir, sensitivity_dir, output_dir). Funkcja zapisuje tables/ i figures/ pod output_dir. Może pracować niezależnie od kompilacji. Agent D z prompts/07_D_final_review.md czeka na stabilny commit zakresu C oraz zakończenie integracji A, jeżeli ma ją objąć recenzją. Kontrola PDF przez D zależy od dostępności kompilacji.
+
+## Podpis autora w prezentacji
+
+**STATUS: COMPLETED** (2026-12-07).
+
+- Dodano „Jakub Mirowski” do stopki wszystkich slajdów, obok numeru strony. Na stronie tytułowej nazwisko jest większe od pozostałych elementów podtytułu: „Modelowanie Procesów Biznesowych | Jakub Mirowski | Informatyka stosowana”.
+- Zmienione pliki: `report/presentation.tex` oraz ten plik statusu.
+- Walidacja: `tectonic -o build\presentation --keep-logs presentation.tex` w `report/` zakończone kodem 0; PDF ma 28 stron i ekstrakcja tekstu potwierdza nazwisko na każdej. Weryfikacja typografii PDF potwierdziła większy rozmiar nazwiska na stronie tytułowej. `git diff --check` bez błędów.
+- Ograniczenia: kompilator zgłosił niekrytyczne ostrzeżenie Fontconfig i informację o pominięciu tagów wejściowych PDF. Plik PDF jest lokalnym wynikiem z `report/build/`, nie śledzonym przez Git.
+- Można wykonać commit po sprawdzeniu zakresu. Proponowana nazwa: `docs(presentation): add author attribution to slides`.
+- Następny krok użytkownika: sprawdź `git status --short` i wyrenderowaną prezentację; jeśli akceptujesz, dodaj wyłącznie powyższe dwa pliki i zatwierdź.
+- Następny agent: D, po stabilnym commicie; prompt `prompts/07_D_final_review.md`. Nie uruchamiać go równolegle przed commitem ani nie rozpoczynać dalszego etapu bez zgody użytkownika.
